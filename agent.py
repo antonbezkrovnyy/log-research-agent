@@ -23,7 +23,7 @@ LEEF_HEAD = re.compile(r"^LEEF:[\d.]+\|")
 KV_KEY = re.compile(r"(?:^|\s)(?P<key>[A-Za-z0-9_.-]+)=")
 
 
-class Field(BaseModel):
+class LogField(BaseModel):
     name: str
     value: str
     note: str | None = None
@@ -32,10 +32,10 @@ class Field(BaseModel):
 class Decomposed(BaseModel):
     line: str
     wrapper: Literal["syslog", "none"]
-    envelope: list[Field]
+    envelope: list[LogField]
     payload: str
     payload_format: Literal["cef", "leef", "kv", "csv", "freeform"]
-    payload_fields: list[Field]
+    payload_fields: list[LogField]
 
 
 def match_tag(rest: str):
@@ -46,7 +46,7 @@ def match_tag(rest: str):
     return None
 
 
-def split_kv(text: str) -> list[Field] | None:
+def split_kv(text: str) -> list[LogField] | None:
     matches = list(KV_KEY.finditer(text))
     if len(matches) < 2:
         return None
@@ -56,7 +56,7 @@ def split_kv(text: str) -> list[Field] | None:
         value = text[m.end() : end].rstrip(" ")
         if value == "":
             return None
-        fields.append(Field(name=m.group("key"), value=value))
+        fields.append(LogField(name=m.group("key"), value=value))
     return fields
 
 
@@ -66,7 +66,7 @@ def split_cef(payload: str) -> list[Field]:
         "cef_version", "device_vendor", "device_product", "device_version",
         "signature_id", "name", "severity",
     ]
-    fields = [Field(name=n, value=v) for n, v in zip(header_names, parts[:7], strict=False)]
+    fields = [LogField(name=n, value=v) for n, v in zip(header_names, parts[:7], strict=False)]
     extension = "|".join(parts[7:]) if len(parts) > 7 else ""
     kv = split_kv(extension)
     if kv:
@@ -93,42 +93,42 @@ def payload_fields(payload: str, fmt: str) -> list[Field]:
     if fmt in ("leef", "kv"):
         return split_kv(payload) or []
     if fmt == "csv":
-        return [Field(name=f"col_{i:02d}", value=v) for i, v in enumerate(payload.split(","))]
+        return [LogField(name=f"col_{i:02d}", value=v) for i, v in enumerate(payload.split(","))]
     return []
 
 
 def recognize(line: str) -> Decomposed:
     rest = line.rstrip("\n")
-    envelope: list[Field] = []
+    envelope: list[LogField] = []
     wrapper = "none"
 
     m = PRI.match(rest)
     if m:
         wrapper = "syslog"
         pri = int(m.group("pri"))
-        envelope.append(Field(name="pri", value=m.group("pri")))
-        envelope.append(Field(name="facility", value=str(pri // 8), note="derived: pri // 8"))
-        envelope.append(Field(name="severity", value=str(pri % 8), note="derived: pri % 8"))
+        envelope.append(LogField(name="pri", value=m.group("pri")))
+        envelope.append(LogField(name="facility", value=str(pri // 8), note="derived: pri // 8"))
+        envelope.append(LogField(name="severity", value=str(pri % 8), note="derived: pri % 8"))
         rest = m.group("rest").lstrip(" ")
         m = TS.match(rest)
         if m:
-            envelope.append(Field(name="timestamp", value=m.group("ts")))
+            envelope.append(LogField(name="timestamp", value=m.group("ts")))
             rest = m.group("rest").lstrip(" ")
             if not (CEF_HEAD.match(rest) or LEEF_HEAD.match(rest)):
                 tm = match_tag(rest)
                 if not tm:
                     hm = HOST.match(rest)
                     if hm:
-                        envelope.append(Field(name="host", value=hm.group("host")))
+                        envelope.append(LogField(name="host", value=hm.group("host")))
                         rest = hm.group("rest").lstrip(" ").lstrip(":").lstrip(" ")
                         if not (CEF_HEAD.match(rest) or LEEF_HEAD.match(rest)):
                             tm = match_tag(rest)
                 if tm:
                     tag = tm.group("tag").rstrip(" ")
-                    envelope.append(Field(name="tag", value=tag))
+                    envelope.append(LogField(name="tag", value=tag))
                     pid = re.search(r"\[(\d+)\]", tag)
                     if pid:
-                        envelope.append(Field(name="tag_pid", value=pid.group(1)))
+                        envelope.append(LogField(name="tag_pid", value=pid.group(1)))
                     rest = tm.group("rest").lstrip(" ")
 
     fmt = classify_payload(rest)
