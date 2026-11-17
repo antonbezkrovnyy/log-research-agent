@@ -25,7 +25,7 @@ def make_model() -> ChatOpenAI:
         base_url=os.getenv("PARSER_AI_BASE_URL", "https://api.neuraldeep.ru/v1"),
         api_key=os.getenv("PARSER_AI_API_KEY"),
         temperature=0,
-        max_tokens=2_048,
+        max_tokens=8_192,
     )
 
 
