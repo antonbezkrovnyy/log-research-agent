@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "patterns": [
+    {
+      "name": "CEF_EXTENSION_LABELED_PAIR",
+      "pattern": "(?<ext_key>[A-Za-z][A-Za-z0-9_]*)(?<ext_eq>=)(?<ext_value>[^\\s=][^=]*?)(?=(?: +[A-Za-z][A-Za-z0-9_]*=)|$)",
+      "description": "Атомарный элемент extension-части CEF (Common Event Format): ровно одна пара «ключ=значение». Ключ ext_key начинается с латинской буквы и состоит из букв, цифр и подчёркиваний — это покрывает короткие стандартные ключи (src, dst, proto, spt, dpt, act, cnt, in, dmac, smac, dvc, dvchost, TrendMicroDsTenant) и нумерованные пользовательские ключи с парными метками (cn1, cn3, cs1…cs6, cn1Label, cs1Label и т. п.). Знак «=» вынесен в отдельную структурную группу ext_eq. Значение ext_value начинается с символа, который не является пробелом и не является «=», и лениво продолжается до позиции, за которой следует либо пробел(ы) и следующий ключ вида «имя=», либо конец строки. Благодаря этому значения с внутренними пробелами («DF 0», «ACK PSH», «DPI Stream Position», «DPI Packet Position») не обрезаются по первому пробелу, а кавычки внутри значения («\"4-3CmdInjection\"», «\"CVE-2001-0333\"», «\"1XSS attack\"») остаются частью значения. Разделительные пробелы между парами в захват не входят, поэтому их можно объявить отдельными структурными capture и достичь полного покрытия байт.",
+      "purpose": "Переиспользуемое распознавание одной пары «ключ=значение» из extension-части CEF, пригодное для вложенного разбора payload и для описания разделителей отдельными структурными capture.",
+      "tags": [
+        "cef",
+        "common-event-format",
+        "extension",
+        "key-value",
+        "labeled-custom-field",
+        "cn-label",
+        "cs-label",
+        "named-captures"
+      ],
+      "examples": [
+        "cn1=36233",
+        "cs3=DF 0",
+        "cs1=\"4-3CmdInjection\"",
+        "cs5Label=DPI Stream Position",
+        "dvchost=NVISAASDEVWEB01.devnvi.oscorpint.com"
+      ],
+      "non_examples": [
+        "CEF:0|Trend Micro|Deep Security Agent|50.0.1364|1005934|Identified Suspicious Command Injection Attack|10|",
+        "cs1Label",
+        "src",
+        "ключ=значение",
+        "cn1="
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CEF_HEADER_NAMED",
+      "pattern": "(?<cef_prefix>CEF:)%{INT:cef_version}(?<pipe1>\\|)(?<device_vendor>[^|]*)(?<pipe2>\\|)(?<device_product>[^|]*)(?<pipe3>\\|)(?<device_version>[^|]*)(?<pipe4>\\|)(?<device_event_class_id>[^|]*)(?<pipe5>\\|)(?<event_name>[^|]*)(?<pipe6>\\|)%{INT:severity}(?<pipe7>\\|)",
+      "description": "Атомарный заголовок CEF (Common Event Format) с именованными capture-группами для префикса, версии, семи pipe-разделителей и шести текстовых полей между ними. Формат: CEF:0|vendor|product|version|event_class_id|event_name|severity|. Все литералы и pipe-разделители представлены отдельными capture, поэтому при использовании внутри более крупного Grok-шаблона каждый байт заголовка покрыт терминально. Числовые версия и severity используют стандартный Grok-атом INT; текстовые поля допускают пустые значения и любые символы, кроме pipe.",
+      "purpose": "Переиспользуемое распознавание заголовка CEF до начала extension, с сохранением структурных разделителей отдельно от значений; пригодно для вложенного разбора syslog payload и для проверки full_coverage.",
+      "tags": [
+        "cef",
+        "common-event-format",
+        "header",
+        "syslog-payload",
+        "named-captures",
+        "structural-separators"
+      ],
+      "examples": [
+        "CEF:0|Trend Micro|Deep Security Manager|50.0.3021|1908|AWS Account Synchronization Requested|3|",
+        "CEF:0|Trend Micro|Deep Security Manager|50.0.3021|1909|AWS Account Synchronization Finished|3|"
+      ],
+      "non_examples": [
+        "CEF:0|Trend Micro|Deep Security Manager|50.0.3021|1908|AWS Account Synchronization Requested|3",
+        "CEF:0|vendor|product|version|event|name|severity|src=1.2.3.4"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CISCOFW_HEX_HASH",
+      "pattern": "0x(?:[0-9A-Fa-f]+)",
+      "description": "Шестнадцатеричный идентификатор (хеш/код) в нотации 0x..., который сетевые устройства семейства Cisco ASA/PIX печатают в квадратных скобках после счётчика срабатываний правила: [0x6921d058, 0x00000000].",
+      "purpose": "Атомарный переиспользуемый элемент для извлечения двух hex-кодов (обычно идентификатор соединения/правила и связанный с ним код) из сообщений вида %ASA-4-106100 и подобных.",
+      "tags": [
+        "cisco",
+        "asa",
+        "pix",
+        "firewall",
+        "hex",
+        "hash",
+        "connection-id",
+        "acl-hit"
+      ],
+      "examples": [
+        "0x6921d058",
+        "0x00000000",
+        "0x7b71e4d1",
+        "0x0"
+      ],
+      "non_examples": [
+        "6921d058",
+        "0x",
+        "0xZZZZ",
+        "192.168.1.1",
+        "0X1A2B"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CISCO_ACCESS_GROUP_QUOTED",
+      "pattern": "(?<acl_sep> by access-group \\\")(?<acl_name>[^\\\"]+)(?<acl_close>\\\")",
+      "description": "Атомарный хвост сообщения сетевого экрана семейства Cisco ASA/PIX, который указывает, каким правилом/группой доступа обработан пакет: литерал « by access-group », открывающая двойная кавычка, имя группы доступа без кавычек и закрывающая двойная кавычка. Разделители и кавычки выделены в отдельные именованные capture, а имя группы — в самостоятельное значение, чтобы каждый байт разбирался терминально.",
+      "purpose": "Переиспользуемое извлечение ссылки на именованную access-group из сообщений о разрешённом или отклонённом трафике (например 106023) перед возможным дополнительным хвостом с hex-кодами; помогает не смешивать структурные литералы с именем политики.",
+      "tags": [
+        "cisco",
+        "asa",
+        "pix",
+        "firewall",
+        "access-group",
+        "acl",
+        "policy",
+        "quoted",
+        "structural"
+      ],
+      "examples": [
+        " by access-group \"outside\"",
+        " by access-group \"inside_access_in\"",
+        " by access-group \"acl-global\""
+      ],
+      "non_examples": [
+        "access-group outside",
+        " by access-group outside",
+        " by access-list \"outside\"",
+        " by access-group \"\""
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CISCO_ASA_IFACE_ENDPOINT",
+      "pattern": "(?<interface_name>[^:\\s]+):(?<endpoint_ip>%{IP})(?:/(?<endpoint_port>%{INT}))?",
+      "description": "Атомарный элемент адресации в сообщениях межсетевого экрана: имя логического интерфейса (зоны) без пробелов и двоеточий, затем двоеточие-разделитель, затем IP-адрес и необязательный суффикс «/порт». Встречается парами (источник и назначение) в сообщениях о разрешённом или отклонённом доступе, например в записях о денай-событиях с указанием access-group.",
+      "purpose": "Переиспользуемое извлечение пары «интерфейс:адрес/порт» для сообщений вида «src inside:10.0.0.1/1234 dst outside:8.8.8.8/53» без привязки к конкретному идентификатору сообщения; позволяет отделить имя зоны от адреса и порта, не используя широкий DATA.",
+      "tags": [
+        "cisco",
+        "asa",
+        "pix",
+        "firewall",
+        "endpoint",
+        "interface",
+        "ip",
+        "port",
+        "access-group",
+        "src-dst"
+      ],
+      "examples": [
+        "outside:77.53.224.176/25000",
+        "VQE#2-Lab:13.253.52.235/55896",
+        "inside:162.124.242.221/62391",
+        "dmz:10.1.1.5"
+      ],
+      "non_examples": [
+        "77.53.224.176/25000",
+        "src VQE#2-Lab:13.253.52.235",
+        "0x0",
+        "access-group \"inside\""
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CISCO_ICMP_TYPE_CODE_ANNOTATION",
+      "pattern": "(?<icmp_open>\\()(?<icmp_kw_type>type )(?<icmp_type>%{INT})(?<icmp_sep_code>, code )(?<icmp_code>%{INT})(?<icmp_close>\\))",
+      "description": "Атомарное дополнение «(type N, code N)» к адресной паре источника и назначения в сообщениях сетевого экрана семейства Cisco ASA/PIX. Состоит из открывающей круглой скобки, ключевого слова «type », десятичного номера ICMP-типа, разделителя «, code », десятичного номера ICMP-кода и закрывающей круглой скобки. Все литералы, пробелы и знаки препинания вынесены в отдельные именованные capture, чтобы при использовании внутри более крупного grok-шаблона каждый байт оставался терминально покрытым.",
+      "purpose": "Переиспользуемое извлечение пары «ICMP type / ICMP code» из записей о разрешённом или отклонённом ICMP-трафике (например сообщения 106014, 106023, 313001/313004/313005), где эта аннотация следует сразу за парой src/dst и предшествует остатку сообщения (by access-group, on interface и т.п.). Позволяет не описывать вручную скобки и запятую в каждом шаблоне и отделить числовые значения от структурных литералов.",
+      "tags": [
+        "cisco",
+        "asa",
+        "pix",
+        "firewall",
+        "icmp",
+        "type",
+        "code",
+        "annotation",
+        "structural"
+      ],
+      "examples": [
+        "(type 3, code 3)",
+        "(type 8, code 0)",
+        "(type 11, code 2)"
+      ],
+      "non_examples": [
+        "type 3 code 3",
+        "(type 3)",
+        "(type 3; code 3)",
+        "(type three, code three)",
+        "type=3, code=3"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "HYPHENATED_SPACED_KEY_LABEL",
+      "pattern": "[A-Za-z][A-Za-z0-9]*(?:[- ][A-Za-z0-9]+)*: ",
+      "description": "Атомарная текстовая метка поля в списках «Label: value», разделённых запятыми, где имя поля может состоять из нескольких слов, разделённых одиночными пробелами, и может содержать дефис с цифрами внутри слова (например SHA-256, MD-5). Паттерн: слово из латиницы/цифр, начинающееся с буквы, затем любое число продолжений вида «дефис или пробел + буквенно-цифровой фрагмент», и завершающие двоеточие с ровно одним пробелом.",
+      "purpose": "Переиспользуемое распознавание имени поля (label) отдельно от значения, когда метка содержит внутренние пробелы и дефисно-цифровые обозначения алгоритмов; позволяет размечивать метку как структурный литерал в записях вида 'Local Host IP: 1.2.3.4,Remote Host MAC: ...' и не путать её с KV-ключом без пробелов.",
+      "tags": [
+        "kv",
+        "label",
+        "field-name",
+        "comma-separated",
+        "hyphenated",
+        "algorithm-name",
+        "structural",
+        "appliance-log"
+      ],
+      "examples": [
+        "Local Host IP: ",
+        "Remote Host Name: ",
+        "End Time: ",
+        "User Name: ",
+        "SHA-256: ",
+        "MD-5: "
+      ],
+      "non_examples": [
+        "SHA-256:",
+        "MD-5:",
+        "Local Host IP : ",
+        "key=value, ",
+        "45: ",
+        "Protocol:\tX"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "HYPHENATED_SPACED_KEY_LABEL_OPT_SPACE",
+      "pattern": "[A-Za-z][A-Za-z0-9]*(?:[- ][A-Za-z0-9]+)*: ?",
+      "description": "Атомарная текстовая метка поля в списках «Label: value» или «Label:value», разделённых запятыми, когда имя поля может состоять из нескольких слов через одиночные пробелы и содержать дефисно-цифровые обозначения (SHA-256, MD-5), а после двоеточия пробел может как присутствовать, так и отсутствовать (в частности, в последней позиции строки, где значение пусто). Паттерн: слово из латиницы/цифр, начинающееся с буквы, любое число продолжений вида «дефис или пробел + буквенно-цифровой фрагмент», завершающие двоеточие и необязательный одиночный пробел. Ключ регистрируется потому, что вариант без обязательного пробела после двоеточия встречается в той же семье записей и не покрывается строгим HYPHENATED_SPACED_KEY_LABEL.",
+      "purpose": "Переиспользуемое распознавание имени поля отдельно от значения в позиционно упорядоченных списках «метка: значение», когда завершающая метка обрывается на двоеточии без пробела, а предыдущие метки содержат внутренние пробелы и дефисы; позволяет держать метку структурным литералом и не смешивать её с пустым значением (например, «MD-5:» в конце строки).",
+      "tags": [
+        "kv",
+        "label",
+        "field-name",
+        "comma-separated",
+        "hyphenated",
+        "algorithm-name",
+        "optional-space",
+        "trailing-label",
+        "structural",
+        "appliance-log"
+      ],
+      "examples": [
+        "MD-5:",
+        "SHA-256:",
+        "Local Host IP: ",
+        "End Time: ",
+        "User Name: "
+      ],
+      "non_examples": [
+        "MD-5",
+        "SHA-256",
+        "Local Host IP : ",
+        "key=value, ",
+        "45: ",
+        "Protocol:\tX",
+        "MD-5:  extra"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "SPACED_KEY_LABEL",
+      "pattern": "[A-Za-z][A-Za-z0-9]*(?: [A-Za-z][A-Za-z0-9]*)*: ",
+      "description": "Атомарная текстовая метка поля, состоящая из одного или нескольких слов латиницы/цифр, разделённых одиночными пробелами, за которой следуют двоеточие и ровно один пробел. Используется в записях вида 'Label: value, Label: value', где имя поля может содержать внутренние пробелы (Prefilter Policy, Primary Detection Engine и подобные), из-за чего строгий KV-разбор с ключом без пробелов неприменим.",
+      "purpose": "Переиспользуемое распознавание имени поля (label) в списках пар 'метка: значение', разделённых запятыми; позволяет размечать метку как структурный литерал отдельно от значения.",
+      "tags": [
+        "kv",
+        "label",
+        "field-name",
+        "comma-separated",
+        "appliance-log",
+        "structural"
+      ],
+      "examples": [
+        "Protocol: ",
+        "Prefilter Policy: ",
+        "SecIntMatchingIP: ",
+        "DNSResponseType: ",
+        "IngressInterface: "
+      ],
+      "non_examples": [
+        "Protocol:",
+        "Prefilter Policy : ",
+        "45: ",
+        "key=value, ",
+        "Label:\tvalue"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "SYSLOG_APP_TAG_COLON",
+      "pattern": "(?<app_tag>[A-Za-z0-9_.\\-]+)(?<tag_colon>: )",
+      "description": "Атомарная пара «метка программы syslog + разделитель»: имя программы (латиница, цифры, подчёркивание, точка, дефис) и сразу за ним литерал «двоеточие + пробел». В отличие от реестрового SYSLOGPROG, не допускает PID-суффикса в квадратных скобках и не включает разделитель внутрь значения, поэтому метка процесса и двоеточие с пробелом остаются раздельными capture: имя пригодно для роли value, а «: » — для роли structural. Это позволяет разбирать записи вида «Jul 26 21:18:57 host SymantecServer: …», где после имени программы через «: » начинается тело сообщения произвольного вложенного формата.",
+      "purpose": "Переиспользуемое распознавание имени программы syslog вместе с отделённым разделителем «: » перед payload, чтобы payload можно было разбирать вложенным ParserSpec и не смешивать метку процесса с телом сообщения.",
+      "tags": [
+        "syslog",
+        "app-tag",
+        "program-name",
+        "tag",
+        "payload-separator",
+        "named-captures",
+        "structural-separator"
+      ],
+      "examples": [
+        "SymantecServer: ",
+        "sshd: ",
+        "cron: ",
+        "deepsecurity: "
+      ],
+      "non_examples": [
+        "SymantecServer",
+        "SymantecServer:",
+        ": ",
+        "Jul 26: ",
+        "ssh[123]: "
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    }
+  ]
+}

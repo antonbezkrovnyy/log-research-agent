@@ -1,0 +1,238 @@
+{
+  "manifest": {
+    "run_id": "quality-recheck-v1",
+    "resume": 0,
+    "mode": "hybrid",
+    "registry": "data/quality_recheck_parser_registry.json",
+    "files": [
+      {
+        "path": "data/artifact_cisco_firewall.log",
+        "dataset_id": "quality-recheck-v1:artifact_cisco_firewall"
+      },
+      {
+        "path": "data/artifact_edr_av.log",
+        "dataset_id": "quality-recheck-v1:artifact_edr_av"
+      },
+      {
+        "path": "data/artifact_juniper.log",
+        "dataset_id": "quality-recheck-v1:artifact_juniper"
+      },
+      {
+        "path": "data/artifact_paloalto.log",
+        "dataset_id": "quality-recheck-v1:artifact_paloalto"
+      }
+    ]
+  },
+  "completed_files": [
+    {
+      "path": "data/artifact_cisco_firewall.log",
+      "dataset_id": "quality-recheck-v1:artifact_cisco_firewall",
+      "rows": 1763,
+      "fate_counts": {
+        "covered": 1763,
+        "unknown": 0,
+        "ambiguous": 0,
+        "error": 0
+      },
+      "steps": [
+        {
+          "action": "new_root",
+          "parser_id": "sha256:2ebbcd861e9359d3fb0cf5c40c414967d01f70b23416dd48e5c3db1e7bcc55bb",
+          "family_id": "sha256:2ebbcd861e9359d3fb0cf5c40c414967d01f70b23416dd48e5c3db1e7bcc55bb",
+          "covered": 22,
+          "reason_code": null
+        },
+        {
+          "action": "new_root",
+          "parser_id": "sha256:247b47cf4fb2e6a4716ab59d6046e03a23f7343c71aa7157af66575dc5941c0a",
+          "family_id": "sha256:247b47cf4fb2e6a4716ab59d6046e03a23f7343c71aa7157af66575dc5941c0a",
+          "covered": 913,
+          "reason_code": null
+        },
+        {
+          "action": "extend",
+          "parser_id": "sha256:47cd3d473f5a87d211b4ef8e67e57ae2e2f436cc8b54238d52e785b6746cca2b",
+          "family_id": "sha256:2ebbcd861e9359d3fb0cf5c40c414967d01f70b23416dd48e5c3db1e7bcc55bb",
+          "covered": 8,
+          "reason_code": null
+        },
+        {
+          "action": "new_root",
+          "parser_id": "sha256:6c2111db280e4d17a6bf1ceb24cedf54621cd164ec5034f3f70b42dc4f955ebd",
+          "family_id": "sha256:6c2111db280e4d17a6bf1ceb24cedf54621cd164ec5034f3f70b42dc4f955ebd",
+          "covered": 48,
+          "reason_code": null
+        },
+        {
+          "action": "extend",
+          "parser_id": "sha256:d1cf4ba29f4425520ddc807b264dff8a4aeb27654bece2d21304e3f768449c8d",
+          "family_id": "sha256:247b47cf4fb2e6a4716ab59d6046e03a23f7343c71aa7157af66575dc5941c0a",
+          "covered": 746,
+          "reason_code": null
+        },
+        {
+          "action": "new_root",
+          "parser_id": "sha256:3d6f4071c18afb686b35197ee5895e66c3fc31efdfffb3205cc3ec4805d10528",
+          "family_id": "sha256:3d6f4071c18afb686b35197ee5895e66c3fc31efdfffb3205cc3ec4805d10528",
+          "covered": 22,
+          "reason_code": null
+        },
+        {
+          "action": "new_root",
+          "parser_id": "sha256:73147bd4254b05cc497032d9796e5cdf54b6b6f4fe023cae91fa9d4efc79310b",
+          "family_id": "sha256:73147bd4254b05cc497032d9796e5cdf54b6b6f4fe023cae91fa9d4efc79310b",
+          "covered": 4,
+          "reason_code": null
+        }
+      ],
+      "seconds": 677.47295
+    },
+    {
+      "path": "data/artifact_edr_av.log",
+      "dataset_id": "quality-recheck-v1:artifact_edr_av",
+      "rows": 2129,
+      "fate_counts": {
+        "covered": 2129,
+        "unknown": 0,
+        "ambiguous": 0,
+        "error": 0
+      },
+      "steps": [
+        {
+          "action": "rejected",
+          "parser_id": null,
+          "family_id": null,
+          "covered": 1132,
+          "reason_code": "semantic profile lacks observed captures: cef.extension.TrendMicroDsFrameType.assignment, cef.extension.TrendMicroDsFrameType.key, cef.extension.TrendMicroDsFrameType.value, cef.extension.TrendMicroDsTenant.assignment, cef.extension.TrendMicroDsTenant.key, cef.extension.TrendMicroDsTenantId.assignment, cef.extension.TrendMicroDsTenantId.key, cef.extension.act.assignment, cef.extension.act.key, cef.extension.act.value, cef.extension.cn1.assignment, cef.extension.cn1.key, cef.extension.cn1.value, cef.extension.cn1Label.assignment, cef.extension.cn1Label.key, cef.extension.cn1Label.value, cef.extension.cn3.assignment, cef.extension.cn3.key, cef.extension.cn3.value, cef.extension.cn3Label.assignment, cef.extension.cn3Label.key, cef.extension.cn3Label.value, cef.extension.cnt.assignment, cef.extension.cnt.key, cef.extension.cnt.value, cef.extension.cs1.assignment, cef.extension.cs1.key, cef.extension.cs1.value, cef.extension.cs1Label.assignment, cef.extension.cs1Label.key, cef.extension.cs1Label.value, cef.extension.cs2.assignment, cef.extension.cs2.key, cef.extension.cs2.value, cef.extension.cs2Label.assignment, cef.extension.cs2Label.key, cef.extension.cs2Label.value, cef.extension.cs3.assignment, cef.extension.cs3.key, cef.extension.cs3.value, cef.extension.cs3Label.assignment, cef.extension.cs3Label.key, cef.extension.cs3Label.value, cef.extension.cs5.assignment, cef.extension.cs5.key, cef.extension.cs5.value, cef.extension.cs5Label.assignment, cef.extension.cs5Label.key, cef.extension.cs5Label.value, cef.extension.cs6.assignment, cef.extension.cs6.key, cef.extension.cs6.value, cef.extension.cs6Label.assignment, cef.extension.cs6Label.key, cef.extension.cs6Label.value, cef.extension.dmac.assignment, cef.extension.dmac.key, cef.extension.dmac.value, cef.extension.dpt.assignment, cef.extension.dpt.key, cef.extension.dpt.value, cef.extension.dst.assignment, cef.extension.dst.key, cef.extension.dst.value, cef.extension.dvc.assignment, cef.extension.dvc.key, cef.extension.dvc.value, cef.extension.dvchost.assignment, cef.extension.dvchost.key, cef.extension.dvchost.value, cef.extension.in.assignment, cef.extension.in.key, cef.extension.in.value, cef.extension.msg.assignment, cef.extension.msg.key, cef.extension.proto.assignment, cef.extension.proto.key, cef.extension.proto.value, cef.extension.separator_1, cef.extension.separator_10, cef.extension.separator_11, cef.extension.separator_12, cef.extension.separator_13, cef.extension.separator_14, cef.extension.separator_15, cef.extension.separator_16, cef.extension.separator_17, cef.extension.separator_18, cef.extension.separator_19, cef.extension.separator_2, cef.extension.separator_20, cef.extension.separator_21, cef.extension.separator_22, cef.extension.separator_23, cef.extension.separator_24, cef.extension.separator_25, cef.extension.separator_26, cef.extension.separator_27, cef.extension.separator_28, cef.extension.separator_3, cef.extension.separator_4, cef.extension.separator_5, cef.extension.separator_6, cef.extension.separator_7, cef.extension.separator_8, cef.extension.separator_9, cef.extension.smac.assignment, cef.extension.smac.key, cef.extension.smac.value, cef.extension.spt.assignment, cef.extension.spt.key, cef.extension.spt.value, cef.extension.src.assignment, cef.extension.src.key, cef.extension.suser.assignment, cef.extension.suser.key, cef.extension.target.assignment, cef.extension.target.key, cef.extension.xff.assignment, cef.extension.xff.key, cef.extension.xff.value, cef.marker, cef.pipe_0, cef.pipe_1, cef.pipe_2, cef.pipe_3, cef.pipe_4, cef.pipe_5, cef.pipe_6"
+        },
+        {
+          "action": "rejected",
+          "parser_id": null,
+          "family_id": null,
+          "covered": 1132,
+          "reason_code": "semantic profile lacks observed captures: cef.extension.TrendMicroDsFrameType.value, cef.extension.act.value, cef.extension.cn1.value, cef.extension.cn1Label.value, cef.extension.cn3.value, cef.extension.cn3Label.value, cef.extension.cnt.value, cef.extension.cs1.value, cef.extension.cs1Label.value, cef.extension.cs2.value, cef.extension.cs2Label.value, cef.extension.cs3.value, cef.extension.cs3Label.value, cef.extension.cs5.value, cef.extension.cs5Label.value, cef.extension.cs6.value, cef.extension.cs6Label.value, cef.extension.dmac.value, cef.extension.dpt.value, cef.extension.dst.value, cef.extension.dvc.value, cef.extension.dvchost.value, cef.extension.in.value, cef.extension.proto.value, cef.extension.smac.value, cef.extension.spt.value, cef.extension.xff.value"
+        },
+        {
+          "action": "rejected",
+          "parser_id": null,
+          "family_id": null,
+          "covered": 1132,
+          "reason_code": "semantic profile lacks observed captures: cef.extension.TrendMicroDsFrameType.assignment, cef.extension.TrendMicroDsFrameType.key, cef.extension.TrendMicroDsFrameType.value, cef.extension.act.assignment, cef.extension.act.key, cef.extension.act.value, cef.extension.cn1.assignment, cef.extension.cn1.key, cef.extension.cn1.value, cef.extension.cn1Label.assignment, cef.extension.cn1Label.key, cef.extension.cn1Label.value, cef.extension.cn3.assignment, cef.extension.cn3.key, cef.extension.cn3.value, cef.extension.cn3Label.assignment, cef.extension.cn3Label.key, cef.extension.cn3Label.value, cef.extension.cnt.assignment, cef.extension.cnt.key, cef.extension.cnt.value, cef.extension.cs1.assignment, cef.extension.cs1.key, cef.extension.cs1.value, cef.extension.cs1Label.assignment, cef.extension.cs1Label.key, cef.extension.cs1Label.value, cef.extension.cs2.assignment, cef.extension.cs2.key, cef.extension.cs2.value, cef.extension.cs2Label.assignment, cef.extension.cs2Label.key, cef.extension.cs2Label.value, cef.extension.cs3.assignment, cef.extension.cs3.key, cef.extension.cs3.value, cef.extension.cs3Label.assignment, cef.extension.cs3Label.key, cef.extension.cs3Label.value, cef.extension.cs5.assignment, cef.extension.cs5.key, cef.extension.cs5.value, cef.extension.cs5Label.assignment, cef.extension.cs5Label.key, cef.extension.cs5Label.value, cef.extension.cs6.assignment, cef.extension.cs6.key, cef.extension.cs6.value, cef.extension.cs6Label.assignment, cef.extension.cs6Label.key, cef.extension.cs6Label.value, cef.extension.dmac.assignment, cef.extension.dmac.key, cef.extension.dmac.value, cef.extension.dpt.assignment, cef.extension.dpt.key, cef.extension.dpt.value, cef.extension.dst.assignment, cef.extension.dst.key, cef.extension.dst.value, cef.extension.dvc.assignment, cef.extension.dvc.key, cef.extension.dvc.value, cef.extension.dvchost.assignment, cef.extension.dvchost.key, cef.extension.dvchost.value, cef.extension.in.assignment, cef.extension.in.key, cef.extension.in.value, cef.extension.proto.assignment, cef.extension.proto.key, cef.extension.proto.value, cef.extension.separator_10, cef.extension.separator_11, cef.extension.separator_12, cef.extension.separator_13, cef.extension.separator_14, cef.extension.separator_15, cef.extension.separator_16, cef.extension.separator_17, cef.extension.separator_18, cef.extension.separator_19, cef.extension.separator_20, cef.extension.separator_21, cef.extension.separator_22, cef.extension.separator_23, cef.extension.separator_24, cef.extension.separator_25, cef.extension.separator_26, cef.extension.separator_27, cef.extension.separator_28, cef.extension.separator_6, cef.extension.separator_7, cef.extension.separator_8, cef.extension.separator_9, cef.extension.smac.assignment, cef.extension.smac.key, cef.extension.smac.value, cef.extension.spt.assignment, cef.extension.spt.key, cef.extension.spt.value, cef.extension.xff.assignment, cef.extension.xff.key, cef.extension.xff.value"
+        },
+        {
+          "action": "rejected",
+          "parser_id": null,
+          "family_id": null,
+          "covered": 1132,
+          "reason_code": "semantic profile lacks observed captures: cef.extension.TrendMicroDsFrameType.assignment, cef.extension.TrendMicroDsFrameType.key, cef.extension.TrendMicroDsFrameType.value, cef.extension.act.assignment, cef.extension.act.key, cef.extension.act.value, cef.extension.cn1.assignment, cef.extension.cn1.key, cef.extension.cn1.value, cef.extension.cn1Label.assignment, cef.extension.cn1Label.key, cef.extension.cn1Label.value, cef.extension.cn3.assignment, cef.extension.cn3.key, cef.extension.cn3.value, cef.extension.cn3Label.assignment, cef.extension.cn3Label.key, cef.extension.cn3Label.value, cef.extension.cnt.assignment, cef.extension.cnt.key, cef.extension.cnt.value, cef.extension.cs1.assignment, cef.extension.cs1.key, cef.extension.cs1.value, cef.extension.cs1Label.assignment, cef.extension.cs1Label.key, cef.extension.cs1Label.value, cef.extension.cs2.assignment, cef.extension.cs2.key, cef.extension.cs2.value, cef.extension.cs2Label.assignment, cef.extension.cs2Label.key, cef.extension.cs2Label.value, cef.extension.cs3.assignment, cef.extension.cs3.key, cef.extension.cs3.value, cef.extension.cs3Label.assignment, cef.extension.cs3Label.key, cef.extension.cs3Label.value, cef.extension.cs5.assignment, cef.extension.cs5.key, cef.extension.cs5.value, cef.extension.cs5Label.assignment, cef.extension.cs5Label.key, cef.extension.cs5Label.value, cef.extension.cs6.assignment, cef.extension.cs6.key, cef.extension.cs6.value, cef.extension.cs6Label.assignment, cef.extension.cs6Label.key, cef.extension.cs6Label.value, cef.extension.dmac.assignment, cef.extension.dmac.key, cef.extension.dmac.value, cef.extension.dpt.assignment, cef.extension.dpt.key, cef.extension.dpt.value, cef.extension.dst.assignment, cef.extension.dst.key, cef.extension.dst.value, cef.extension.dvc.assignment, cef.extension.dvc.key, cef.extension.dvc.value, cef.extension.dvchost.assignment, cef.extension.dvchost.key, cef.extension.dvchost.value, cef.extension.in.assignment, cef.extension.in.key, cef.extension.in.value, cef.extension.proto.assignment, cef.extension.proto.key, cef.extension.proto.value, cef.extension.separator_10, cef.extension.separator_11, cef.extension.separator_12, cef.extension.separator_13, cef.extension.separator_14, cef.extension.separator_15, cef.extension.separator_16, cef.extension.separator_17, cef.extension.separator_18, cef.extension.separator_19, cef.extension.separator_20, cef.extension.separator_21, cef.extension.separator_22, cef.extension.separator_23, cef.extension.separator_24, cef.extension.separator_25, cef.extension.separator_26, cef.extension.separator_27, cef.extension.separator_28, cef.extension.separator_6, cef.extension.separator_7, cef.extension.separator_8, cef.extension.separator_9, cef.extension.smac.assignment, cef.extension.smac.key, cef.extension.smac.value, cef.extension.spt.assignment, cef.extension.spt.key, cef.extension.spt.value, cef.extension.xff.assignment, cef.extension.xff.key, cef.extension.xff.value"
+        },
+        {
+          "action": "new_root",
+          "parser_id": "sha256:306d828cc26500cf33d35c2d71ca641491d1585b1fdf90515f94f669e06e02db",
+          "family_id": "sha256:306d828cc26500cf33d35c2d71ca641491d1585b1fdf90515f94f669e06e02db",
+          "covered": 875,
+          "reason_code": null
+        },
+        {
+          "action": "rejected",
+          "parser_id": null,
+          "family_id": null,
+          "covered": 257,
+          "reason_code": "semantic profile lacks observed captures: cef.extension.msg.value, cef.extension.suser.value, cef.extension.xff.value"
+        },
+        {
+          "action": "rejected",
+          "parser_id": null,
+          "family_id": null,
+          "covered": 257,
+          "reason_code": "semantic profile lacks observed captures: cef.extension.msg.value, cef.extension.suser.value, cef.extension.xff.value"
+        },
+        {
+          "action": "rejected",
+          "parser_id": null,
+          "family_id": null,
+          "covered": 257,
+          "reason_code": "semantic profile lacks observed captures: cef.extension.TrendMicroDsFrameType.assignment, cef.extension.TrendMicroDsFrameType.key, cef.extension.TrendMicroDsTenant.assignment, cef.extension.TrendMicroDsTenant.key, cef.extension.TrendMicroDsTenantId.assignment, cef.extension.TrendMicroDsTenantId.key, cef.extension.act.assignment, cef.extension.act.key, cef.extension.cn1.assignment, cef.extension.cn1.key, cef.extension.cn1Label.assignment, cef.extension.cn1Label.key, cef.extension.cn3.assignment, cef.extension.cn3.key, cef.extension.cn3Label.assignment, cef.extension.cn3Label.key, cef.extension.cnt.assignment, cef.extension.cnt.key, cef.extension.cs1.assignment, cef.extension.cs1.key, cef.extension.cs1Label.assignment, cef.extension.cs1Label.key, cef.extension.cs2.assignment, cef.extension.cs2.key, cef.extension.cs2Label.assignment, cef.extension.cs2Label.key, cef.extension.cs3.assignment, cef.extension.cs3.key, cef.extension.cs3Label.assignment, cef.extension.cs3Label.key, cef.extension.cs5.assignment, cef.extension.cs5.key, cef.extension.cs5Label.assignment, cef.extension.cs5Label.key, cef.extension.cs6.assignment, cef.extension.cs6.key, cef.extension.cs6Label.assignment, cef.extension.cs6Label.key, cef.extension.dmac.assignment, cef.extension.dmac.key, cef.extension.dpt.assignment, cef.extension.dpt.key, cef.extension.dst.assignment, cef.extension.dst.key, cef.extension.dvc.assignment, cef.extension.dvc.key, cef.extension.dvchost.assignment, cef.extension.dvchost.key, cef.extension.in.assignment, cef.extension.in.key, cef.extension.msg.assignment, cef.extension.msg.key, cef.extension.msg.value, cef.extension.proto.assignment, cef.extension.proto.key, cef.extension.separator_1, cef.extension.separator_10, cef.extension.separator_11, cef.extension.separator_12, cef.extension.separator_13, cef.extension.separator_14, cef.extension.separator_15, cef.extension.separator_16, cef.extension.separator_17, cef.extension.separator_18, cef.extension.separator_19, cef.extension.separator_2, cef.extension.separator_20, cef.extension.separator_21, cef.extension.separator_22, cef.extension.separator_23, cef.extension.separator_24, cef.extension.separator_25, cef.extension.separator_26, cef.extension.separator_27, cef.extension.separator_28, cef.extension.separator_3, cef.extension.separator_4, cef.extension.separator_5, cef.extension.separator_6, cef.extension.separator_7, cef.extension.separator_8, cef.extension.separator_9, cef.extension.smac.assignment, cef.extension.smac.key, cef.extension.spt.assignment, cef.extension.spt.key, cef.extension.src.assignment, cef.extension.src.key, cef.extension.suser.assignment, cef.extension.suser.key, cef.extension.suser.value, cef.extension.xff.assignment, cef.extension.xff.key, cef.extension.xff.value, cef.marker, cef.pipe_0, cef.pipe_1, cef.pipe_2, cef.pipe_3, cef.pipe_4, cef.pipe_5, cef.pipe_6"
+        },
+        {
+          "action": "rejected",
+          "parser_id": null,
+          "family_id": null,
+          "covered": 257,
+          "reason_code": "semantic profile lacks observed captures: cef.extension.msg.value, cef.extension.suser.value, cef.extension.xff.value"
+        },
+        {
+          "action": "rejected",
+          "parser_id": null,
+          "family_id": null,
+          "covered": 212,
+          "reason_code": "split_required: incompatible payload alternatives"
+        },
+        {
+          "action": "rejected",
+          "parser_id": null,
+          "family_id": null,
+          "covered": 257,
+          "reason_code": "semantic profile lacks observed captures: cef.extension.msg.value, cef.extension.suser.value, cef.extension.xff.value"
+        },
+        {
+          "action": "new_root",
+          "parser_id": "sha256:03360d94ff0832d581920dc7a8d7449da1a0388aad1145718ccc3ebbf96ea28f",
+          "family_id": "sha256:03360d94ff0832d581920dc7a8d7449da1a0388aad1145718ccc3ebbf96ea28f",
+          "covered": 257,
+          "reason_code": null
+        },
+        {
+          "action": "new_root",
+          "parser_id": "sha256:f8594e98038a5486275429e5f8d87530da41d538941319bbfd0f5562ed683e32",
+          "family_id": "sha256:f8594e98038a5486275429e5f8d87530da41d538941319bbfd0f5562ed683e32",
+          "covered": 128,
+          "reason_code": null
+        },
+        {
+          "action": "extend",
+          "parser_id": "sha256:99303a6dd9153d48055bde1474e312e66eccc82107e65eeac091f1420922d1b4",
+          "family_id": "sha256:f8594e98038a5486275429e5f8d87530da41d538941319bbfd0f5562ed683e32",
+          "covered": 815,
+          "reason_code": null
+        },
+        {
+          "action": "new_root",
+          "parser_id": "sha256:d441cef56441e1bf9901cd7b9ac0e53acec99f5700f5c9ad113c8407bc3b5c9f",
+          "family_id": "sha256:d441cef56441e1bf9901cd7b9ac0e53acec99f5700f5c9ad113c8407bc3b5c9f",
+          "covered": 54,
+          "reason_code": null
+        }
+      ],
+      "seconds": 1706.838284
+    },
+    {
+      "path": "data/artifact_juniper.log",
+      "dataset_id": "quality-recheck-v1:artifact_juniper",
+      "rows": 26,
+      "fate_counts": {
+        "covered": 26,
+        "unknown": 0,
+        "ambiguous": 0,
+        "error": 0
+      },
+      "steps": [
+        {
+          "action": "reuse",
+          "parser_id": "sha256:d441cef56441e1bf9901cd7b9ac0e53acec99f5700f5c9ad113c8407bc3b5c9f",
+          "family_id": "sha256:d441cef56441e1bf9901cd7b9ac0e53acec99f5700f5c9ad113c8407bc3b5c9f",
+          "covered": 26,
+          "reason_code": null
+        }
+      ],
+      "seconds": 4.771712
+    }
+  ],
+  "aggregate": {
+    "covered": 3918,
+    "unknown": 0,
+    "ambiguous": 0,
+    "error": 0
+  },
+  "updated_at": "2026-11-21T06:59:03.006294+00:00"
+}

@@ -1,0 +1,253 @@
+{
+  "unique_observations": 4834,
+  "latest_candidates": 10,
+  "union_quality_covered": 4833,
+  "match_count_distribution": {
+    "1": 2932,
+    "2": 954,
+    "3": 947
+  },
+  "observations_with_overlap": 1901,
+  "observations_without_quality_match": 1,
+  "overlap_pairs": [
+    {
+      "left": "sha256:c594fc693623176282064e9fd1d1b608ce97c8e9d9198c0e223bec2381f38986",
+      "right": "sha256:d441cef56441e1bf9901cd7b9ac0e53acec99f5700f5c9ad113c8407bc3b5c9f",
+      "same_family": false,
+      "overlap": 1026
+    },
+    {
+      "left": "sha256:99303a6dd9153d48055bde1474e312e66eccc82107e65eeac091f1420922d1b4",
+      "right": "sha256:c594fc693623176282064e9fd1d1b608ce97c8e9d9198c0e223bec2381f38986",
+      "same_family": false,
+      "overlap": 943
+    },
+    {
+      "left": "sha256:99303a6dd9153d48055bde1474e312e66eccc82107e65eeac091f1420922d1b4",
+      "right": "sha256:d441cef56441e1bf9901cd7b9ac0e53acec99f5700f5c9ad113c8407bc3b5c9f",
+      "same_family": false,
+      "overlap": 943
+    },
+    {
+      "left": "sha256:03360d94ff0832d581920dc7a8d7449da1a0388aad1145718ccc3ebbf96ea28f",
+      "right": "sha256:306d828cc26500cf33d35c2d71ca641491d1585b1fdf90515f94f669e06e02db",
+      "same_family": false,
+      "overlap": 875
+    },
+    {
+      "left": "sha256:73147bd4254b05cc497032d9796e5cdf54b6b6f4fe023cae91fa9d4efc79310b",
+      "right": "sha256:c594fc693623176282064e9fd1d1b608ce97c8e9d9198c0e223bec2381f38986",
+      "same_family": false,
+      "overlap": 4
+    },
+    {
+      "left": "sha256:73147bd4254b05cc497032d9796e5cdf54b6b6f4fe023cae91fa9d4efc79310b",
+      "right": "sha256:d441cef56441e1bf9901cd7b9ac0e53acec99f5700f5c9ad113c8407bc3b5c9f",
+      "same_family": false,
+      "overlap": 4
+    }
+  ],
+  "records": [
+    {
+      "parser_id": "sha256:03360d94ff0832d581920dc7a8d7449da1a0388aad1145718ccc3ebbf96ea28f",
+      "family_id": "sha256:03360d94ff0832d581920dc7a8d7449da1a0388aad1145718ccc3ebbf96ea28f",
+      "revision": 1,
+      "evidence_count": 257,
+      "replay_quality_covered": 1132,
+      "issues": {
+        "incomplete_raw_coverage": 3702
+      },
+      "anchors": {
+        "CEF": 1132
+      },
+      "invalid_spans": 0,
+      "broad_values": 0,
+      "broad_bytes_fraction": 0.0,
+      "evidence_datasets": {
+        "quality-recheck-v1:artifact_edr_av": 257
+      }
+    },
+    {
+      "parser_id": "sha256:d1cf4ba29f4425520ddc807b264dff8a4aeb27654bece2d21304e3f768449c8d",
+      "family_id": "sha256:247b47cf4fb2e6a4716ab59d6046e03a23f7343c71aa7157af66575dc5941c0a",
+      "revision": 2,
+      "evidence_count": 1659,
+      "replay_quality_covered": 1659,
+      "issues": {
+        "incomplete_raw_coverage": 3175
+      },
+      "anchors": {
+        "106023": 1659
+      },
+      "invalid_spans": 0,
+      "broad_values": 0,
+      "broad_bytes_fraction": 0.0,
+      "evidence_datasets": {
+        "quality-recheck-v1:artifact_cisco_firewall": 1659
+      }
+    },
+    {
+      "parser_id": "sha256:47cd3d473f5a87d211b4ef8e67e57ae2e2f436cc8b54238d52e785b6746cca2b",
+      "family_id": "sha256:2ebbcd861e9359d3fb0cf5c40c414967d01f70b23416dd48e5c3db1e7bcc55bb",
+      "revision": 2,
+      "evidence_count": 30,
+      "replay_quality_covered": 30,
+      "issues": {
+        "incomplete_raw_coverage": 4804
+      },
+      "anchors": {
+        "106100": 30
+      },
+      "invalid_spans": 0,
+      "broad_values": 0,
+      "broad_bytes_fraction": 0.0,
+      "evidence_datasets": {
+        "quality-recheck-v1:artifact_cisco_firewall": 30
+      }
+    },
+    {
+      "parser_id": "sha256:306d828cc26500cf33d35c2d71ca641491d1585b1fdf90515f94f669e06e02db",
+      "family_id": "sha256:306d828cc26500cf33d35c2d71ca641491d1585b1fdf90515f94f669e06e02db",
+      "revision": 1,
+      "evidence_count": 875,
+      "replay_quality_covered": 875,
+      "issues": {
+        "incomplete_raw_coverage": 3959
+      },
+      "anchors": {
+        "CEF": 875
+      },
+      "invalid_spans": 0,
+      "broad_values": 0,
+      "broad_bytes_fraction": 0.0,
+      "evidence_datasets": {
+        "quality-recheck-v1:artifact_edr_av": 875
+      }
+    },
+    {
+      "parser_id": "sha256:3d6f4071c18afb686b35197ee5895e66c3fc31efdfffb3205cc3ec4805d10528",
+      "family_id": "sha256:3d6f4071c18afb686b35197ee5895e66c3fc31efdfffb3205cc3ec4805d10528",
+      "revision": 1,
+      "evidence_count": 22,
+      "replay_quality_covered": 22,
+      "issues": {
+        "incomplete_raw_coverage": 4812
+      },
+      "anchors": {
+        "106023": 22
+      },
+      "invalid_spans": 0,
+      "broad_values": 0,
+      "broad_bytes_fraction": 0.0,
+      "evidence_datasets": {
+        "quality-recheck-v1:artifact_cisco_firewall": 22
+      }
+    },
+    {
+      "parser_id": "sha256:6c2111db280e4d17a6bf1ceb24cedf54621cd164ec5034f3f70b42dc4f955ebd",
+      "family_id": "sha256:6c2111db280e4d17a6bf1ceb24cedf54621cd164ec5034f3f70b42dc4f955ebd",
+      "revision": 1,
+      "evidence_count": 48,
+      "replay_quality_covered": 48,
+      "issues": {
+        "incomplete_raw_coverage": 4786
+      },
+      "anchors": {
+        "106023": 48
+      },
+      "invalid_spans": 0,
+      "broad_values": 0,
+      "broad_bytes_fraction": 0.0,
+      "evidence_datasets": {
+        "quality-recheck-v1:artifact_cisco_firewall": 48
+      }
+    },
+    {
+      "parser_id": "sha256:73147bd4254b05cc497032d9796e5cdf54b6b6f4fe023cae91fa9d4efc79310b",
+      "family_id": "sha256:73147bd4254b05cc497032d9796e5cdf54b6b6f4fe023cae91fa9d4efc79310b",
+      "revision": 1,
+      "evidence_count": 4,
+      "replay_quality_covered": 4,
+      "issues": {
+        "incomplete_raw_coverage": 4830
+      },
+      "anchors": {
+        "IPSSI": 4
+      },
+      "invalid_spans": 0,
+      "broad_values": 0,
+      "broad_bytes_fraction": 0.0,
+      "evidence_datasets": {
+        "quality-recheck-v1:artifact_cisco_firewall": 4
+      }
+    },
+    {
+      "parser_id": "sha256:99303a6dd9153d48055bde1474e312e66eccc82107e65eeac091f1420922d1b4",
+      "family_id": "sha256:f8594e98038a5486275429e5f8d87530da41d538941319bbfd0f5562ed683e32",
+      "revision": 2,
+      "evidence_count": 943,
+      "replay_quality_covered": 943,
+      "issues": {
+        "incomplete_raw_coverage": 3891
+      },
+      "anchors": {
+        "MAC": 943
+      },
+      "invalid_spans": 0,
+      "broad_values": 0,
+      "broad_bytes_fraction": 0.0,
+      "evidence_datasets": {
+        "quality-recheck-v1:artifact_edr_av": 943
+      }
+    },
+    {
+      "parser_id": "sha256:c594fc693623176282064e9fd1d1b608ce97c8e9d9198c0e223bec2381f38986",
+      "family_id": "sha256:c594fc693623176282064e9fd1d1b608ce97c8e9d9198c0e223bec2381f38986",
+      "revision": 1,
+      "evidence_count": 916,
+      "replay_quality_covered": 1942,
+      "issues": {
+        "structured_value_capture": 1133,
+        "incomplete_raw_coverage": 1759
+      },
+      "anchors": {
+        "IPSSI": 4,
+        "MAC": 943,
+        "CSV:TRAFFIC:105": 171,
+        "CSV:TRAFFIC:115": 745,
+        "null": 53,
+        "RT_FLOW": 26
+      },
+      "invalid_spans": 0,
+      "broad_values": 0,
+      "broad_bytes_fraction": 0.0,
+      "evidence_datasets": {
+        "quality-recheck-v1:artifact_paloalto": 916
+      }
+    },
+    {
+      "parser_id": "sha256:d441cef56441e1bf9901cd7b9ac0e53acec99f5700f5c9ad113c8407bc3b5c9f",
+      "family_id": "sha256:d441cef56441e1bf9901cd7b9ac0e53acec99f5700f5c9ad113c8407bc3b5c9f",
+      "revision": 1,
+      "evidence_count": 80,
+      "replay_quality_covered": 1026,
+      "issues": {
+        "incomplete_raw_coverage": 3807,
+        "structured_value_capture": 1
+      },
+      "anchors": {
+        "IPSSI": 4,
+        "MAC": 943,
+        "null": 53,
+        "RT_FLOW": 26
+      },
+      "invalid_spans": 0,
+      "broad_values": 0,
+      "broad_bytes_fraction": 0.0,
+      "evidence_datasets": {
+        "quality-recheck-v1:artifact_edr_av": 54,
+        "quality-recheck-v1:artifact_juniper": 26
+      }
+    }
+  ]
+}
