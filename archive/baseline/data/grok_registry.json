@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "patterns": [
+    {
+      "name": "CISCOFW106023_BODY_ANYIF",
+      "pattern": "(?<action>\\w+)(?<sep1> )(?<protocol>\\w+)(?<src_kw> src )(?<src_interface>[^\\s:]+)(?<sc1>:)(?<src_ip>[0-9.]+)(?<sc2>/)(?<src_port>\\d+)(?<dst_kw> dst )(?<dst_interface>[^\\s:]+)(?<dc1>:)(?<dst_ip>[0-9.]+)(?<dc2>/)(?<dst_port>\\d+)(?<ag_kw> by access-group \")(?<policy_id>[^\"]+)(?<q1>\" \\[)(?<hashcode1>[^,\\]]+)(?<comma>, )(?<hashcode2>[^\\]]+)(?<br>\\])",
+      "description": "Cisco ASA/PIX syslog 106023 message body (deny-by-access-group) with full byte coverage: ACTION SP PROTOCOL ' src ' SRC_IFACE ':' SRC_IP '/' SRC_PORT ' dst ' DST_IFACE ':' DST_IP '/' DST_PORT ' by access-group \"' POLICY '\"' ' [' HASH1 ', ' HASH2 ']'. Every literal delimiter (spaces, colons, slashes, quote-bracket, comma, closing bracket) is captured in its own named group so no bytes are left unexplained. Interface names are matched as [^\\s:]+ so tg names containing '#', '-', '.', '/' and digits (e.g. VQE#2-Lab, dmz-1, GigabitEthernet0/1) are supported, unlike the legacy CISCOFW106023 pattern which relies on greedy/non-greedy DATA and leaves quote and delimiter bytes uncovered. IPs are matched as [0-9.]+ (dotted quad only, no hostname), ports as digits. Action/protocol are not restricted to a fixed list.",
+      "purpose": "Reusable grok element to parse the payload of Cisco ASA message 106023 (traffic denied by access-group) together with a Cisco ASA syslog header parser, guaranteeing 100% byte coverage of the message body and correct handling of interface names with special characters.",
+      "tags": [
+        "cisco",
+        "asa",
+        "pix",
+        "firewall",
+        "syslog",
+        "106023",
+        "deny",
+        "access-group",
+        "acl",
+        "payload",
+        "full-coverage",
+        "interface-name"
+      ],
+      "examples": [
+        "Deny tcp src VQE#2-Lab:13.253.52.235/55896 dst outside:77.53.224.176/25000 by access-group \"VQE#2-Lab\" [0x0, 0x0]",
+        "Deny udp src dmz-1:106.75.210.212/50021 dst outside:92.50.201.204/50024 by access-group \"outside_access_in\" [0x9701e64b, 0x0]"
+      ],
+      "non_examples": [
+        "Deny tcp src inside:192.168.1.1 dst outside:10.0.0.1 by access-group \"inside\" [0x1, 0x0]",
+        "Built inbound TCP connection 12345 for outside:1.2.3.4/5678 to inside:5.6.7.8/80",
+        "%ASA-4-106023: Deny tcp src inside:1.1.1.1/1 dst outside:2.2.2.2/2 by access-group \"inside\" [0x0, 0x0]"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CISCOFW106023_FULL",
+      "pattern": "(?<action>\\w+)(?<sep4> )(?<protocol>\\w+)(?<sep5> src )(?<src_interface>\\w+)(?<sep6>:)(?<src_ip>[\\d.]+)(?<sep7>/)(?<src_port>\\d+)(?<sep8> dst )(?<dst_interface>\\w+)(?<sep9>:)(?<dst_ip>[\\d.]+)(?<sep10>/)(?<dst_port>\\d+)(?<sep11> by access-group \")(?<policy_id>[^\"]+)(?<sep12>\" \\[)(?<hashcode1>[^,]+)(?<sep13>, )(?<hashcode2>[^\\]]+)(?<sep14>\\])",
+      "description": "Cisco ASA syslog message 106023: firewall denies traffic by access-group. Format: ACTION PROTOCOL src INTERFACE:IP/PORT dst INTERFACE:IP/PORT by access-group \"POLICY\" [HASH1, HASH2]. Captures action, protocol, src/dst interface, IP, port, policy_id, and two hash codes with full byte coverage.",
+      "purpose": "Parse Cisco ASA %ASA-4-106023 deny-by-access-group syslog message body with full byte coverage including all structural delimiters.",
+      "tags": [
+        "cisco",
+        "asa",
+        "firewall",
+        "deny",
+        "access-group",
+        "106023",
+        "full-coverage"
+      ],
+      "examples": [
+        "Deny udp src inside:106.75.210.212/50021 dst outside:92.50.201.204/50024 by access-group \"inside\" [0x9701e64b, 0x0]",
+        "Deny tcp src inside:192.168.1.1/443 dst outside:10.0.0.1/80 by access-group \"acl_out\" [0xabc12345, 0x0]"
+      ],
+      "non_examples": [
+        "Deny udp src inside:106.75.210.212 dst outside:92.50.201.204 by access-group \"inside\" [0x1, 0x0]",
+        "random text without structure"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CISCOFW106023_HYPHEN",
+      "pattern": "(?<action>\\w+)(?<sep4> )(?<protocol>\\w+)(?<sep5> src )(?<src_interface>[\\w-]+)(?<sep6>:)(?<src_ip>[\\d.]+)(?<sep7>/)(?<src_port>\\d+)(?<sep8> dst )(?<dst_interface>[\\w-]+)(?<sep9>:)(?<dst_ip>[\\d.]+)(?<sep10>/)(?<dst_port>\\d+)(?<sep11> by access-group \")(?<policy_id>[^\"]+)(?<sep12>\" \\[)(?<hashcode1>[^,]+)(?<sep13>, )(?<hashcode2>[^\\]]+)(?<sep14>\\])",
+      "description": "Cisco ASA syslog message 106023: firewall denies traffic by access-group. Format: ACTION PROTOCOL src INTERFACE:IP/PORT dst INTERFACE:IP/PORT by access-group \"POLICY\" [HASH1, HASH2]. Captures action, protocol, src/dst interface (supporting hyphens in names like dmz-1), IP, port, policy_id, and two hash codes with full byte coverage.",
+      "purpose": "Parse Cisco ASA %ASA-4-106023 deny-by-access-group syslog message body with full byte coverage. Supports interface names containing hyphens (e.g. dmz-1, inside-backup).",
+      "tags": [
+        "cisco",
+        "asa",
+        "firewall",
+        "deny",
+        "access-group",
+        "106023",
+        "full-coverage",
+        "interface-hyphen"
+      ],
+      "examples": [
+        "Deny tcp src outside:244.70.247.139/40210 dst dmz-1:67.176.4.60/33351 by access-group \"outside_access_in\" [0x0, 0x0]",
+        "Deny udp src inside:106.75.210.212/50021 dst outside:92.50.201.204/50024 by access-group \"inside\" [0x9701e64b, 0x0]"
+      ],
+      "non_examples": [
+        "Deny udp src inside:106.75.210.212 dst outside:92.50.201.204 by access-group \"inside\" [0x1, 0x0]",
+        "random text without structure"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CISCOFW106100_BODY_FULLCOVER",
+      "pattern": "(?<ciscotag>%\\w+-\\d+-\\d+)(?<tag_sep>: )(?<msg_prefix>access-list )(?<policy_id>\\S+)(?<sp1> )(?<action>\\w+)(?<sp2> )(?<protocol>\\w+)(?<sp3> )(?<src_interface>[^/\\s]+)(?<sl1>/)(?<src_ip>[\\d.]+)(?<lp1>\\()(?<src_port>\\d+)(?<rp1>\\))(?<arrow> -> )(?<dst_interface>[^/\\s]+)(?<sl2>/)(?<dst_ip>[\\d.]+)(?<lp2>\\()(?<dst_port>\\d+)(?<rp2>\\))(?<hit_prefix> hit-cnt )(?<hit_count>\\d+)(?<sp4> )(?<interval>first hit|\\d+-second interval)(?<hash_open> \\[)(?<hashcode1>[^,\\]]+)(?<hash_sep>, )(?<hashcode2>[^\\]]+)(?<hash_close>\\])",
+      "description": "Message body of a Cisco ASA/PIX firewall syslog 106100 (access-list access denied) with 100% byte coverage: '%FACILITY-SEVERITY-MSGID: access-list POLICY_ID ACTION PROTOCOL SRC_IFACE/SRC_IP(SRC_PORT) -> DST_IFACE/DST_IP(DST_PORT) hit-cnt N INTERVAL [HASH1, HASH2]'. Every literal delimiter is captured in its own named group: tag_sep (': '), msg_prefix ('access-list '), inter-token spaces sp1..sp4, src/dst slash sl1/sl2, parentheses lp1/rp1/lp2/rp2, arrow (' -> '), hit_prefix (' hit-cnt '), hash_open (' ['), hash_sep (', '), hash_close (']'). Interface names are matched as [^/\\s]+ so names with '_', '-', '#', '.', digits (e.g. PUB_DMZ, dmz-1, VQE#2-Lab, GigabitEthernet0/1) work; the '/' followed by '(' disambiguates the interface from the IP and port. action and protocol are free-form words (denied/Deny/permitted/deny, tcp/udp/icmp) so the element is not limited to one variant. The interval alternation accepts 'first hit' and 'N-second interval'. Designed to be appended after a Cisco syslog header (RFC3164 with optional year, e.g. '<PRI>Feb 12 2023 13:00:30 HOST : ') so the ciscotag and the whole body are captured without leaving separator bytes unexplained.",
+      "purpose": "Reusable grok building block for parsing the payload of Cisco ASA 106100 'access-list ... denied ... hit-cnt ... [hash, hash]' firewall events with full byte coverage, so it can be combined with any Cisco/ASA syslog header parser (including variants that add a year to the timestamp and a ' : ' separator before the tag).",
+      "tags": [
+        "cisco",
+        "asa",
+        "pix",
+        "firewall",
+        "syslog",
+        "106100",
+        "access-list",
+        "acl",
+        "denied",
+        "hit-cnt",
+        "payload",
+        "full-coverage",
+        "interface-name"
+      ],
+      "examples": [
+        "%ASA-4-106100: access-list CSM_FW_ACL_ denied tcp Outside/131.9.85.43(14015) -> PUB_DMZ/191.189.210.52(22) hit-cnt 1 first hit [0x6921d058, 0x00000000]",
+        "%ASA-4-106100: access-list outside_access_in Deny udp Outside/1.2.3.4(53) -> DMZ/5.6.7.8(5000) hit-cnt 4 300-second interval [0x1, 0x0]"
+      ],
+      "non_examples": [
+        "%ASA-4-106023: Deny tcp src outside:1.1.1.1/1 dst inside:2.2.2.2/2 by access-group \"outside\" [0x0, 0x0]",
+        "access-list CSM_FW_ACL_ denied tcp Outside/131.9.85.43(14015) -> PUB_DMZ/191.189.210.52(22) hit-cnt 1 first hit",
+        "Built inbound TCP connection 123 for outside:1.2.3.4/5678 to inside:5.6.7.8/80"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CISCO_ASA_MSGID",
+      "pattern": "%%{WORD:facility}-%{INT:severity}-%{INT:msg_id}",
+      "description": "Cisco ASA syslog message identifier in the format %FACILITY-SEVERITY-MNEMONIC, e.g. %ASA-4-106100. The leading percent sign is a literal character, not a grok reference.",
+      "purpose": "Extract facility name, severity level, and numeric message ID from Cisco ASA syslog messages.",
+      "tags": [
+        "cisco",
+        "asa",
+        "syslog",
+        "message-id",
+        "severity",
+        "facility"
+      ],
+      "examples": [
+        "%ASA-4-106100",
+        "%ASA-6-302015",
+        "%ASA-1-105004"
+      ],
+      "non_examples": [
+        "ASA-4-106100",
+        "%ASA-4-",
+        "random text",
+        "%ASA-4-abc"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    }
+  ]
+}

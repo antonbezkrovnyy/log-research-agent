@@ -1,0 +1,287 @@
+[
+  {
+    "cluster_id": 1,
+    "size": 26,
+    "samples": [
+      {
+        "line_number": 1,
+        "min_distance": 0.0,
+        "raw": "<132>Feb 12 2023 13:00:30 10.11.200.67 : %ASA-4-106100: access-list CSM_FW_ACL_ denied tcp Outside/131.9.85.43(14015) -> PUB_DMZ/191.189.210.52(22) hit-cnt 1 first hit [0x6921d058, 0x00000000]"
+      },
+      {
+        "line_number": 1631,
+        "min_distance": 0.75,
+        "raw": "<174>Mar 13 2023 18:14:07 10.18.255.1 : %ASA-6-106100: access-list inside denied tcp inside/123.73.110.229(57898) -> outside/9.203.37.80(9997) hit-cnt 1 300-second interval [0xd820e56a, 0x0]"
+      },
+      {
+        "line_number": 31,
+        "min_distance": 0.6206896551724138,
+        "raw": "<133>Mar 13 2023 18:13:24 J0061fw01-P/Internet : %ASA-5-106100: access-list global denied tcp outside/5.59.80.74(43637) -> outside/25.3.42.116(1853) hit-cnt 1 first hit [0x373e5141, 0x00000000]"
+      },
+      {
+        "line_number": 5,
+        "min_distance": 0.5185185185185186,
+        "raw": "<132>Feb 12 2023 13:20:42 10.10.124.188 : %ASA-4-106100: access-list acl-global denied tcp outside/1.10.231.61(46594) -> entportal-qa-vip/99.19.59.214(13443) hit-cnt 1 first hit [0x7b71e4d1, 0x0]"
+      },
+      {
+        "line_number": 17,
+        "min_distance": 0.33333333333333337,
+        "raw": "<132>Feb 12 2023 13:21:47 10.121.224.132 : %ASA-4-106100: access-list acl-global denied tcp inside/194.132.15.94(32158) -> outside/81.48.153.176(443) hit-cnt 1 first hit [0x7b71e4d1, 0x0]"
+      }
+    ]
+  },
+  {
+    "cluster_id": 2,
+    "size": 903,
+    "samples": [
+      {
+        "line_number": 21,
+        "min_distance": 0.0,
+        "raw": "<132>Feb 12 2023 13:21:55: %ASA-4-106023: Deny tcp src VQE#2-Lab:13.253.52.235/55896 dst outside:77.53.224.176/25000 by access-group \"VQE#2-Lab\" [0x0, 0x0]"
+      },
+      {
+        "line_number": 40,
+        "min_distance": 0.6666666666666667,
+        "raw": "<164>Aug 09 2022 00:52:39: %ASA-4-106023: Deny udp src outside:107.46.188.177/56759 dst dmz-1:56.227.7.19/500 by access-group \"outside_access_in\" [0x0, 0x0]"
+      },
+      {
+        "line_number": 1655,
+        "min_distance": 0.6086956521739131,
+        "raw": "<180>Feb 24 2024 02:03:36: %ASA-4-106023: Deny tcp src outside:110.79.128.154/49376 dst DMZ:46.42.85.29/4018 by access-group \"outside_access_in\" [0x0, 0x0]"
+      },
+      {
+        "line_number": 307,
+        "min_distance": 0.5454545454545454,
+        "raw": "<164>Feb 01 2023 07:14:56: %ASA-4-106023: Deny tcp src outside:107.220.246.249/44858 dst dmz-1:66.155.240.146/10324 by access-group \"outside_access_in\" [0x0, 0x0]"
+      },
+      {
+        "line_number": 507,
+        "min_distance": 0.5454545454545454,
+        "raw": "<164>Jul 23 2022 09:01:47: %ASA-4-106023: Deny tcp src outside:14.203.170.97/50397 dst dmz-1:164.202.2.40/6914 by access-group \"outside_access_in\" [0x0, 0x0]"
+      }
+    ]
+  },
+  {
+    "cluster_id": 3,
+    "size": 10,
+    "samples": [
+      {
+        "line_number": 25,
+        "min_distance": 0.0,
+        "raw": "<132>Mar 13 2023 18:13:23 10.10.124.188 : %ASA-4-106023: Deny tcp src inside:162.124.242.221/62391 dst outside:237.54.9.164/7680 by access-group \"inside\" [0xb9ad77a1, 0x0]"
+      },
+      {
+        "line_number": 29,
+        "min_distance": 0.56,
+        "raw": "<132>Mar 13 2023 18:14:39 10.16.41.67 : %ASA-4-106023: Deny udp src ENGINEERING_DMZ:127.3.227.110/48978 dst outside:194.43.238.23/53 by access-group \"GLOBAL-IN\" [0xa4fd81ea, 0x0]"
+      },
+      {
+        "line_number": 1756,
+        "min_distance": 0.56,
+        "raw": "<188>Mar 13 2023 18:14:02 tismtlinternetfw1 : %ASA-4-106023: Deny tcp src INSIDE:26.176.59.111/58283 dst OUTSIDE:122.200.130.94/9997 by access-group \"INSIDE_ACL\" [0x0, 0x0]"
+      },
+      {
+        "line_number": 27,
+        "min_distance": 0.4347826086956522,
+        "raw": "<132>Mar 13 2023 18:13:56 10.10.124.188 : %ASA-4-106023: Deny udp src inside:106.75.210.212/50021 dst outside:92.50.201.204/50024 by access-group \"inside\" [0x9701e64b, 0x0]"
+      },
+      {
+        "line_number": 1758,
+        "min_distance": 0.36363636363636365,
+        "raw": "<188>Mar 13 2023 18:14:35 TOR-IOC-ASA : %ASA-4-106023: Deny tcp src INSIDE:5.148.105.246/50889 dst OUTSIDE:159.40.77.231/443 by access-group \"INSIDE_ACL\" [0x0, 0x0]"
+      }
+    ]
+  },
+  {
+    "cluster_id": 4,
+    "size": 40,
+    "samples": [
+      {
+        "line_number": 104,
+        "min_distance": 0.0,
+        "raw": "<164>Aug 15 2023 14:27:31: %ASA-4-106023: Deny icmp src dmz-1:236.160.249.1 dst outside:234.65.116.28 (type 3, code 3) by access-group \"dmz_access_in\" [0x0, 0x0]"
+      },
+      {
+        "line_number": 142,
+        "min_distance": 0.5714285714285714,
+        "raw": "<164>Aug 20 2022 01:23:55: %ASA-4-106023: Deny icmp src outside:180.192.185.175 dst dmz-1:252.48.8.127 (type 8, code 0) by access-group \"outside_access_in\" [0x0, 0x0]"
+      },
+      {
+        "line_number": 549,
+        "min_distance": 0.5185185185185186,
+        "raw": "<164>Mar 03 2023 05:09:10: %ASA-4-106023: Deny icmp src outside:138.51.131.39 dst dmz-1:87.187.14.178 (type 3, code 13) by access-group \"outside_access_in\" [0x0, 0x0]"
+      },
+      {
+        "line_number": 107,
+        "min_distance": 0.26086956521739135,
+        "raw": "<164>Aug 15 2023 14:27:32: %ASA-4-106023: Deny icmp src dmz-1:119.81.139.93 dst outside:89.4.125.19 (type 3, code 3) by access-group \"dmz_access_in\" [0x0, 0x0]"
+      },
+      {
+        "line_number": 110,
+        "min_distance": 0.26086956521739135,
+        "raw": "<164>Aug 15 2023 14:27:34: %ASA-4-106023: Deny icmp src dmz-1:14.57.64.78 dst outside:83.76.182.104 (type 3, code 3) by access-group \"dmz_access_in\" [0x0, 0x0]"
+      }
+    ]
+  },
+  {
+    "cluster_id": 5,
+    "size": 2,
+    "samples": [
+      {
+        "line_number": 201,
+        "min_distance": 0.0,
+        "raw": "<164>Aug 26 2022 19:33:08: %ASA-4-106023: Deny protocol 47 src outside:132.219.121.176 dst dmz-1:241.117.15.217 by access-group \"outside_access_in\" [0x0, 0x0]"
+      },
+      {
+        "line_number": 202,
+        "min_distance": 0.21052631578947367,
+        "raw": "<164>Aug 26 2022 19:33:08: %ASA-4-106023: Deny protocol 47 src outside:34.143.223.251 dst dmz-1:254.76.253.122 by access-group \"outside_access_in\" [0x0, 0x0]"
+      }
+    ]
+  },
+  {
+    "cluster_id": 6,
+    "size": 744,
+    "samples": [
+      {
+        "line_number": 853,
+        "min_distance": 0.0,
+        "raw": "<172>Apr 02 2023 12:35:44 10.52.255.1 : %PIX-4-106023: Deny tcp src inside:116.31.220.11/61449 dst outside:13.220.35.77/7680 by access-group \"inside\""
+      },
+      {
+        "line_number": 1098,
+        "min_distance": 0.6086956521739131,
+        "raw": "<172>Feb 10 2023 00:56:05 10.52.255.1 : %PIX-4-106023: Deny udp src outside:111.40.231.130/58914 dst inside:128.28.200.34/50777 by access-group \"outside\""
+      },
+      {
+        "line_number": 1425,
+        "min_distance": 0.5454545454545454,
+        "raw": "<172>Mar 22 2023 14:39:42 10.52.255.1 : %PIX-4-106023: Deny tcp src outside:113.121.159.46/55840 dst hosts:162.91.202.160/4433 by access-group \"outside\""
+      },
+      {
+        "line_number": 1522,
+        "min_distance": 0.5454545454545454,
+        "raw": "<172>Mar 27 2023 13:02:16 10.52.255.1 : %PIX-4-106023: Deny udp src inside:214.116.198.170/137 dst outside:65.180.179.245/137 by access-group \"inside\""
+      },
+      {
+        "line_number": 871,
+        "min_distance": 0.47619047619047616,
+        "raw": "<172>Apr 02 2023 13:07:58 10.52.255.1 : %PIX-4-106023: Deny udp src outside:168.222.174.87/5843 dst sghosts:245.240.49.201/18031 by access-group \"outside\""
+      }
+    ]
+  },
+  {
+    "cluster_id": 7,
+    "size": 22,
+    "samples": [
+      {
+        "line_number": 867,
+        "min_distance": 0.0,
+        "raw": "<172>Apr 02 2023 13:06:22 10.52.255.1 : %PIX-4-106023: Deny icmp src outside:101.77.108.9 dst signal:209.244.189.148 (type 8, code 0) by access-group \"outside\""
+      },
+      {
+        "line_number": 1021,
+        "min_distance": 0.46153846153846156,
+        "raw": "<172>Feb 06 2023 13:33:01 10.52.255.1 : %PIX-4-106023: Deny icmp src outside:16.200.121.237 dst inside:212.95.58.70 (type 11, code 0) by access-group \"outside\""
+      },
+      {
+        "line_number": 1603,
+        "min_distance": 0.46153846153846156,
+        "raw": "<172>Mar 30 2023 12:02:23 10.52.255.1 : %PIX-4-106023: Deny icmp src outside:148.4.207.104 dst inside:157.78.113.152 (type 0, code 0) by access-group \"outside\""
+      },
+      {
+        "line_number": 1368,
+        "min_distance": 0.4,
+        "raw": "<172>Feb 26 2023 13:02:53 10.52.255.1 : %PIX-4-106023: Deny icmp src outside:127.79.92.230 dst inside:242.87.137.84 (type 0, code 0) by access-group \"outside\""
+      },
+      {
+        "line_number": 1177,
+        "min_distance": 0.33333333333333337,
+        "raw": "<172>Feb 12 2023 14:07:02 10.52.255.1 : %PIX-4-106023: Deny icmp src outside:108.223.199.97 dst inside:66.54.39.15 (type 11, code 0) by access-group \"outside\""
+      }
+    ]
+  },
+  {
+    "cluster_id": 8,
+    "size": 4,
+    "samples": [
+      {
+        "line_number": 1627,
+        "min_distance": 0.0,
+        "raw": "<174>Feb 12 2023 06:03:31: %ASA-6-106100: access-list signallb denied udp signallb/215.13.22.79(57367) -> inside/199.62.156.176(3544) hit-cnt 5 300-second interval [0xcd895a67, 0x0]"
+      },
+      {
+        "line_number": 1628,
+        "min_distance": 0.19999999999999996,
+        "raw": "<174>Feb 12 2023 06:03:31: %ASA-6-106100: access-list signallb denied udp signallb/215.137.188.170(57367) -> inside/121.44.54.105(3544) hit-cnt 5 300-second interval [0xcd895a67, 0x0]"
+      },
+      {
+        "line_number": 1629,
+        "min_distance": 0.19999999999999996,
+        "raw": "<174>Feb 12 2023 06:03:31: %ASA-6-106100: access-list signallb denied udp signallb/30.143.211.147(57367) -> inside/17.48.19.215(3544) hit-cnt 5 300-second interval [0xcd895a67, 0x0]"
+      },
+      {
+        "line_number": 1630,
+        "min_distance": 0.19999999999999996,
+        "raw": "<174>Feb 12 2023 06:03:31: %ASA-6-106100: access-list signallb denied udp signallb/94.161.144.165(57367) -> inside/81.79.229.136(3544) hit-cnt 5 300-second interval [0xcd895a67, 0x0]"
+      }
+    ]
+  },
+  {
+    "cluster_id": 9,
+    "size": 8,
+    "samples": [
+      {
+        "line_number": 1748,
+        "min_distance": 0.0,
+        "raw": "<188>Feb 12 2023 13:22:47 tismtlinternetfw1 : %ASA-4-106023: Deny icmp src OUTSIDE:0.33.18.22 dst INSIDE:170.217.223.242 (type 11, code 0) by access-group \"OUTSIDE_ACL\" [0x0, 0x0]"
+      },
+      {
+        "line_number": 1749,
+        "min_distance": 0.16666666666666663,
+        "raw": "<188>Feb 12 2023 13:22:47 tismtlinternetfw1 : %ASA-4-106023: Deny icmp src OUTSIDE:16.223.196.122 dst INSIDE:25.207.206.155 (type 11, code 0) by access-group \"OUTSIDE_ACL\" [0x0, 0x0]"
+      },
+      {
+        "line_number": 1750,
+        "min_distance": 0.16666666666666663,
+        "raw": "<188>Feb 12 2023 13:22:47 tismtlinternetfw1 : %ASA-4-106023: Deny icmp src OUTSIDE:170.112.161.76 dst INSIDE:158.253.216.139 (type 11, code 0) by access-group \"OUTSIDE_ACL\" [0x0, 0x0]"
+      },
+      {
+        "line_number": 1751,
+        "min_distance": 0.16666666666666663,
+        "raw": "<188>Feb 12 2023 13:22:47 tismtlinternetfw1 : %ASA-4-106023: Deny icmp src OUTSIDE:181.29.119.158 dst INSIDE:42.72.109.75 (type 11, code 0) by access-group \"OUTSIDE_ACL\" [0x0, 0x0]"
+      },
+      {
+        "line_number": 1752,
+        "min_distance": 0.16666666666666663,
+        "raw": "<188>Feb 12 2023 13:22:47 tismtlinternetfw1 : %ASA-4-106023: Deny icmp src OUTSIDE:210.121.176.234 dst INSIDE:231.40.54.6 (type 11, code 0) by access-group \"OUTSIDE_ACL\" [0x0, 0x0]"
+      }
+    ]
+  },
+  {
+    "cluster_id": 10,
+    "size": 4,
+    "samples": [
+      {
+        "line_number": 1760,
+        "min_distance": 0.0,
+        "raw": "<45>Feb 23 12:47:35 j0050fp02-1 IPSSI: Protocol: TCP, SrcIP: 139.49.191.241, OriginalClientIP: ::, DstIP: 159.134.77.244, SrcPort: 49231, DstPort: 4356, TCPFlags: 0x0, IngressInterface: s1p2, IngressZone: PDC2_Internet, DE: Primary Detection Engine (64f951e6-9f47-11e5-bd5f-b27fd67bca13), Policy: oscorp Access Control Policy, ConnectType: Start, AccessControlRuleName: Unknown, AccessControlRuleAction: Block, AccessControlRuleReason: IP Block, Prefilter Policy: Unknown, InitiatorPackets: 1, ResponderPackets: 0, InitiatorBytes: 60, ResponderBytes: 0, DNSResponseType: No Error, Sinkhole: Unknown, SecIntMatchingIP: Destination, IPReputationSICategory: Malware, URLCategory: Unknown, URLReputation: Risk unknown"
+      },
+      {
+        "line_number": 1762,
+        "min_distance": 0.09375,
+        "raw": "<45>Feb 23 12:47:35 j0050fp02-1 IPSSI: Protocol: TCP, SrcIP: 73.242.64.180, OriginalClientIP: ::, DstIP: 59.10.148.233, SrcPort: 49231, DstPort: 4356, TCPFlags: 0x0, IngressInterface: s1p2, IngressZone: PDC2_Internet, DE: Primary Detection Engine (64f951e6-9f47-11e5-bd5f-b27fd67bca13), Policy: acme Access Control Policy, ConnectType: Start, AccessControlRuleName: Unknown, AccessControlRuleAction: Block, AccessControlRuleReason: IP Block, Prefilter Policy: Unknown, InitiatorPackets: 1, ResponderPackets: 0, InitiatorBytes: 60, ResponderBytes: 0, DNSResponseType: No Error, Sinkhole: Unknown, SecIntMatchingIP: Destination, IPReputationSICategory: Malware, URLCategory: Unknown, URLReputation: Risk unknown"
+      },
+      {
+        "line_number": 1763,
+        "min_distance": 0.09375,
+        "raw": "<45>Feb 23 12:47:35 j0050fp02-1 IPSSI: Protocol: TCP, SrcIP: 89.192.127.144, OriginalClientIP: ::, DstIP: 168.102.97.82, SrcPort: 49231, DstPort: 4356, TCPFlags: 0x0, IngressInterface: s1p2, IngressZone: PDC2_Internet, DE: Primary Detection Engine (64f951e6-9f47-11e5-bd5f-b27fd67bca13), Policy: umbrella Access Control Policy, ConnectType: Start, AccessControlRuleName: Unknown, AccessControlRuleAction: Block, AccessControlRuleReason: IP Block, Prefilter Policy: Unknown, InitiatorPackets: 1, ResponderPackets: 0, InitiatorBytes: 60, ResponderBytes: 0, DNSResponseType: No Error, Sinkhole: Unknown, SecIntMatchingIP: Destination, IPReputationSICategory: Malware, URLCategory: Unknown, URLReputation: Risk unknown"
+      },
+      {
+        "line_number": 1761,
+        "min_distance": 0.06349206349206349,
+        "raw": "<45>Feb 23 12:47:35 j0050fp02-1 IPSSI: Protocol: TCP, SrcIP: 217.47.166.139, OriginalClientIP: ::, DstIP: 52.58.196.26, SrcPort: 49231, DstPort: 4356, TCPFlags: 0x0, IngressInterface: s1p2, IngressZone: PDC2_Internet, DE: Primary Detection Engine (64f951e6-9f47-11e5-bd5f-b27fd67bca13), Policy: oscorp Access Control Policy, ConnectType: Start, AccessControlRuleName: Unknown, AccessControlRuleAction: Block, AccessControlRuleReason: IP Block, Prefilter Policy: Unknown, InitiatorPackets: 1, ResponderPackets: 0, InitiatorBytes: 60, ResponderBytes: 0, DNSResponseType: No Error, Sinkhole: Unknown, SecIntMatchingIP: Destination, IPReputationSICategory: Malware, URLCategory: Unknown, URLReputation: Risk unknown"
+      }
+    ]
+  }
+]
