@@ -1,0 +1,6 @@
+data/all_files_parser_registry.json filter=lfs diff=lfs merge=lfs -text
+data/edr_av_coherence_result.json filter=lfs diff=lfs merge=lfs -text
+data/parser_registry.json filter=lfs diff=lfs merge=lfs -text
+data/quality_recheck_parser_registry.json filter=lfs diff=lfs merge=lfs -text
+archive/hybrid-negative/data/cisco_hybrid_result.json filter=lfs diff=lfs merge=lfs -text
+archive/coherence-no-scope/data/cisco_coherence_result.json filter=lfs diff=lfs merge=lfs -text
