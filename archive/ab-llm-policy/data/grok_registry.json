@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "patterns": [
+    {
+      "name": "ASA_IFACE_IPV4",
+      "pattern": "(?:[^\\s/:]+):%{IPV4}",
+      "description": "Атомарный элемент: имя сетевого интерфейса/зоны (непустой токен без пробелов, ':' и '/'), затем ':', затем IPv4-адрес без порта. Обычно используется после ключевых слов src/dst в межсетевых syslog-сообщениях.",
+      "purpose": "Переиспользуемое распознавание пары интерфейс:IPv4 без порта в syslog-сообщениях межсетевых экранов (Cisco ASA и подобных), где адрес не сопровождается '/порт'.",
+      "tags": [
+        "cisco",
+        "asa",
+        "firewall",
+        "iface",
+        "interface",
+        "ipv4",
+        "endpoint",
+        "src",
+        "dst",
+        "syslog"
+      ],
+      "examples": [
+        "dmz-1:236.160.249.1",
+        "outside:234.65.116.28",
+        "inside:10.0.0.1"
+      ],
+      "non_examples": [
+        "dmz-1:236.160.249.1/80",
+        "outside 234.65.116.28",
+        "outside:234.65.116.28/25000",
+        "dmz-1/236.160.249.1"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "ASA_IFACE_IPV4_PORT",
+      "pattern": "(?:[^\\s/:]+):%{IPV4}/%{INT}",
+      "description": "Атомарный элемент: имя сетевого интерфейса/зоны (непустой токен без пробелов, ':' и '/'), затем ':', IPv4-адрес, '/' и целочисленный порт. Обычно используется парами после ключевых слов src/dst.",
+      "purpose": "Переиспользуемое распознавание пары интерфейс:IPv4/порт в межсетевых syslog-сообщениях (Cisco ASA и подобных), где адрес и порт склеены через ':' и '/'.",
+      "tags": [
+        "cisco",
+        "asa",
+        "firewall",
+        "iface",
+        "ipv4",
+        "port",
+        "endpoint",
+        "src",
+        "dst"
+      ],
+      "examples": [
+        "VQE#2-Lab:13.253.52.235/55896",
+        "outside:77.53.224.176/25000",
+        "inside:162.124.242.221/62391"
+      ],
+      "non_examples": [
+        "access-list outside_access_in",
+        "13.253.52.235 55896",
+        "outside:77.53.224.176",
+        "outside/77.53.224.176/25000"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CISCO_ICMP_TYPE_CODE",
+      "pattern": "\\(type %{INT:icmp_type}, code %{INT:icmp_code}\\)",
+      "description": "Атомарный фрагмент Cisco-совместимого syslog о ICMP: открывающая круглая скобка, литерал 'type ' и целое поле icmp_type, разделитель ', code ', целое поле icmp_code и закрывающая круглая скобка. Формат соответствует паре type/code в сообщениях межсетевых экранов, где она идёт отдельным блоком в конце описания пакета.",
+      "purpose": "Переиспользуемое распознавание блока '(type N, code N)' в сообщениях Cisco ASA/PIX и подобных firewall-логах без привязки к конкретному ID сообщения. Позволяет не дублировать inline-regex и отдельно извлекать ICMP type и code.",
+      "tags": [
+        "cisco",
+        "asa",
+        "pix",
+        "firewall",
+        "icmp",
+        "type",
+        "code",
+        "syslog",
+        "parenthesized"
+      ],
+      "examples": [
+        "(type 8, code 0)",
+        "(type 11, code 0)",
+        "(type 3, code 3)"
+      ],
+      "non_examples": [
+        "type 8, code 0",
+        "(type=8, code=0)",
+        "(type 8 code 0)",
+        "(type 8, code 0) by access-group"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "IFACE_IPV4_PORT_PAREN",
+      "pattern": "(?:[^\\s/]+)/%{IPV4}\\(%{INT}\\)",
+      "description": "Атомарный элемент: имя сетевого интерфейса/зоны (непустой токен без пробелов и '/'), затем '/', IPv4-адрес, открывающая круглая скобка, целочисленный порт и закрывающая круглая скобка. Встречается парами в сообщениях межсетевых экранов, где адрес и порт записаны как interface/ip(port).",
+      "purpose": "Переиспользуемое распознавание endpoint-пары 'interface/IPv4(port)' в syslog-сообщениях firewall-устройств (например, Cisco ASA access-list deny с hit-cnt), где, в отличие от формы 'interface:ip/port', интерфейс отделён косой чертой, а порт указан в круглых скобках.",
+      "tags": [
+        "cisco",
+        "asa",
+        "firewall",
+        "iface",
+        "interface",
+        "ipv4",
+        "port",
+        "endpoint",
+        "access-list",
+        "syslog",
+        "parenthesized"
+      ],
+      "examples": [
+        "signallb/215.13.22.79(57367)",
+        "inside/199.62.156.176(3544)",
+        "dmz-1/236.160.249.1(80)"
+      ],
+      "non_examples": [
+        "outside:77.53.224.176/25000",
+        "signallb/215.13.22.79",
+        "signallb 215.13.22.79(57367)",
+        "signallb/215.13.22.79 57367"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    }
+  ]
+}
