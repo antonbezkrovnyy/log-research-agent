@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "patterns": [
+    {
+      "name": "AUDITD_MSG_ID",
+      "pattern": "(?<msg_audit_key>audit\\()(?<audit_epoch>\\d+)(?<audit_dot>\\.)(?<audit_millis>\\d+)(?<audit_colon>:)(?<audit_seq>\\d+)(?<audit_close>\\): )",
+      "description": "Атомарный идентификатор сообщения в формате auditd/Linux audit: литерал 'audit(', целые секунды epoch, точка, миллисекунды, двоеточие, номер события и закрывающая последовательность '): ' с завершающим пробелом. Все служебные символы вынесены в именованные captures, чтобы элемент можно было использовать как часть grok-шаблона без потери покрытия.",
+      "purpose": "Переиспользуемое распознавание заголовка msg=audit(<epoch>.<millis>:<seq>): в auditd-подобных журналах; даёт отдельные поля для времени epoch, миллисекунд и порядкового номера события.",
+      "tags": [
+        "auditd",
+        "linux-audit",
+        "audit",
+        "message-id",
+        "epoch",
+        "milliseconds",
+        "sequence",
+        "syslog-payload"
+      ],
+      "examples": [
+        "audit(1762347627.425:25072657): ",
+        "audit(1700000000.123:42): "
+      ],
+      "non_examples": [
+        "audit(1762347627:25072657): ",
+        "msg=audit(1762347627.425:25072657):",
+        "audit(1762347627.425:25072657):"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CEF_EXT_KV_PAIR",
+      "pattern": "(?<cef_ext_key>[A-Za-z][A-Za-z0-9]*)=(?<cef_ext_value>[^=]+?)(?= [A-Za-z][A-Za-z0-9]*=|$)",
+      "description": "Атомарная пара «ключ=значение» из extension-части CEF (Common Event Format), где пары разделены одиночными пробелами, ключ начинается с буквы и состоит только из букв и цифр и отделён от значения знаком '=', а значение может содержать пробелы, дефисы, точки, двоеточия и цифры, но не содержит '=' и заканчивается там, где начинается следующий токен вида ' key=' или конец строки.",
+      "purpose": "Схемонезависимое выделение одной пары key=value из CEF extension без зашивания конкретных имён полей литералами: позволяет разбирать CEF-события с переменным набором расширений и даёт отдельные captures для ключа и значения, не оставляя разделитель '=' и пробелы вне captures.",
+      "tags": [
+        "cef",
+        "common-event-format",
+        "key-value",
+        "kv",
+        "extension",
+        "space-separated",
+        "generic",
+        "parser-builder",
+        "arcsight"
+      ],
+      "examples": [
+        "src=208.134.162.93",
+        "suser=johndoe",
+        "target=AWS Account - 733177541390",
+        "msg=Description Omitted",
+        "TrendMicroDsTenant=PayGoElectric",
+        "TrendMicroDsTenantId=24873"
+      ],
+      "non_examples": [
+        "src = 208.134.162.93",
+        "src=208.134.162.93suser=johndoe",
+        "=johndoe",
+        "src=",
+        "key: value"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CEF_PIPE_HEADER",
+      "pattern": "(?<cef_header_tag>CEF:)(?<cef_header_version>\\d+)(?<cef_header_pipe_0>\\|)(?<cef_vendor>[^|]+)(?<cef_header_pipe_1>\\|)(?<cef_product>[^|]+)(?<cef_header_pipe_2>\\|)(?<cef_product_version>[^|]+)(?<cef_header_pipe_3>\\|)(?<cef_signature_id>[^|]+)(?<cef_header_pipe_4>\\|)(?<cef_event_name>[^|]+)(?<cef_header_pipe_5>\\|)(?<cef_severity>[^|]+)(?<cef_header_pipe_6>\\|)",
+      "description": "Атомарный заголовок формата CEF (Common Event Format) до начала extension-части: литерал 'CEF:', номер версии формата, затем семь полей, разделённых символом '|' (vendor, product, device/product version, signature id, event name, severity) и завершающий '|' перед первой парой key=value. Каждый pipe-разделитель вынесен в отдельную именованную capture-группу (cef_header_pipe_0..cef_header_pipe_6), поэтому ни один байт-разделитель не остаётся вне captures. Поля заголовка не содержат '|' и потому описаны как [^|]+; event name и vendor могут содержать пробелы, точки и круглые скобки.",
+      "purpose": "Переиспользуемое выделение стандартного CEF-заголовка (ArcSight Common Event Format) без привязки к конкретному вендору и без зашивания значений полей литералами: позволяет собирать двухуровневые парсеры 'syslog envelope + CEF payload', получать отдельные captures для версии, вендора, продукта, версии продукта, идентификатора сигнатуры, имени события и severity, а также покрывать все pipe-разделители, чтобы full_coverage оставался true.",
+      "tags": [
+        "cef",
+        "common-event-format",
+        "arcsight",
+        "header",
+        "pipe-delimited",
+        "security-event",
+        "parser-builder",
+        "payload"
+      ],
+      "examples": [
+        "CEF:0|Trend Micro|Deep Security Agent|50.0.1364|1005934|Identified Suspicious Command Injection Attack|10|",
+        "CEF:0|Trend Micro|Deep Security Agent|50.0.1580|1006434|Microsoft IIS Directory Traversal Vulnerability|8|",
+        "CEF:0|Trend Micro|Deep Security Agent|50.0.1580|1000552|Generic Cross Site Scripting(XSS) Prevention|10|",
+        "CEF:0|Vendor|Product|1.0|42|Some Event Name With Spaces|5|"
+      ],
+      "non_examples": [
+        "CEF:0|Trend Micro|Deep Security Agent|50.0.1364|1005934|Identified Suspicious Command Injection Attack",
+        "CEF0|Vendor|Product|1.0|42|Name|5|",
+        "Trend Micro|Deep Security Agent|50.0.1364",
+        "CEF:0|Vendor|Product|1.0|42|Name|5| src=1.2.3.4"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "COMMA_FIELD_OPTIONAL_LABEL",
+      "pattern": "(?:(?<field_label>[A-Za-z][A-Za-z0-9 _-]*?)(?<field_label_sep>: ))?(?<field_value>\"[^\"]*\"|[^,\"]*)",
+      "description": "Атомарный элемент одного поля в плоском списке, разделённом запятыми, где подпись поля необязательна: поле состоит либо из пары «Label: value» (подпись начинается с буквы, может содержать буквы, цифры, внутренние пробелы, дефисы и подчёркивания, и отделена от значения ровно строкой ': '), либо из одного значения без подписи. Значение описывается как [^,\"]* и потому не содержит запятой и кавычки, но может содержать точки, дефисы, подчёркивания, обратные слэши, двоеточия без последующего пробела и быть пустым; альтернативно значение может быть целиком заключено в двойные кавычки, что позволяет включать внутрь запятые и последовательности ': '. Подпись вместе с разделителем ': ' и значение вынесены в отдельные именованные capture-группы, поэтому ни разделитель, ни кавычки не остаются вне захвата, а запятые-разделители полей можно учитывать отдельными группами.",
+      "purpose": "Переиспользуемое выделение одного поля в схемо-независимых списках вида 'Site: X,Server Name: Y,<свободный текст>,<значение>' и '<код>,Category: 0,CVE,\"Event Description: ..., ...\",Event time: ...', где производитель смешивает подписанные и неподписанные позиции и иногда заключает значение в кавычки из-за запятой внутри. Позволяет строить парсеры, не зашивая имена полей и не требуя обязательного наличия подписи, а также корректно покрывать поля со свободным текстом и кавычки.",
+      "tags": [
+        "key-value",
+        "kv",
+        "csv-like",
+        "comma-separated",
+        "optional-label",
+        "quoted-value",
+        "flat-list",
+        "payload",
+        "generic",
+        "parser-builder"
+      ],
+      "examples": [
+        "Site: Site OAK-SYM-V01",
+        "Server Name: OAK-SYM-V01",
+        "Category: 0",
+        "CVE",
+        "FULL-PF00BE8C",
+        "\"Event Description: Failed to connect to all GUPs, now trying to connect SEPM\"",
+        "Group Name: My Company\\Clients\\Fulton",
+        "The client has downloaded globalindex.dax"
+      ],
+      "non_examples": [
+        "Protocol: TCP, SrcIP: 1.2.3.4",
+        "Site: X,Server Name: Y",
+        "\"unterminated value",
+        "value, with comma",
+        ","
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "FIREWALL_IFNAME",
+      "pattern": "[^\\s:]+",
+      "description": "Атомарное имя сетевого интерфейса, зоны безопасности или интерфейсной группы в записях межсетевого экрана: один или более непробельных символов, среди которых нет двоеточия. Паттерн намеренно не ограничивается буквами и допускает цифры, дефисы, подчёркивания и слэши, поскольку имена интерфейсов и зон могут иметь вид 'dmz-1', 'outside', 'inside', 'PUB_DMZ', 'VQE#2-Lab' или 'J0061fw01-P/Internet'. Запрет пробелов и двоеточия позволяет использовать элемент перед парным разделителем ':<IP-адрес>' и не даёт жадным захватам поглотить двоеточие и последующий адрес.",
+      "purpose": "Переиспользуемое выделение имени интерфейса/зоны в firewall-подобных логах, где за именем сразу следует двоеточие и IP-адрес. Позволяет строить ParserSpec без зашивания конкретных имён интерфейсов литералами и без неоднозначного DATA-захвата, который может включить разделитель и следующую часть сообщения.",
+      "tags": [
+        "firewall",
+        "network",
+        "interface",
+        "zone",
+        "interface-name",
+        "atomic",
+        "parser-builder",
+        "cisco",
+        "asa",
+        "pix"
+      ],
+      "examples": [
+        "dmz-1",
+        "outside",
+        "inside",
+        "PUB_DMZ",
+        "VQE#2-Lab",
+        "J0061fw01-P/Internet"
+      ],
+      "non_examples": [
+        "dmz-1:236.160.249.1",
+        "outside 229.41.255.44",
+        "dmz 1",
+        ":outside",
+        ""
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "ICMP_TYPE_CODE_BLOCK",
+      "pattern": "(?<icmp_open> \\(type )%{INT:icmp_type}(?<icmp_code_sep>, code )%{INT:icmp_code}(?<icmp_close>\\))",
+      "description": "Атомарный блок деталей ICMP-сообщения в firewall-логах вида ' (type 3, code 3)' или ' (type 11, code 0)': ведущий пробел, открывающая круглая скобка, литерал 'type', числовой тип ICMP, разделитель ', code ', числовой код ICMP и закрывающая круглая скобка. Все структурные части (пробел+'(type ', ', code ', ')') вынесены в отдельные именованные captures icmp_open, icmp_code_sep, icmp_close, а числовые значения — в icmp_type и icmp_code, поэтому при вставке в более крупный grok-шаблон ни один байт блока не остаётся вне захвата. Значения типа и кода не фиксируются литералами: допускаются любые неотрицательные целые.",
+      "purpose": "Переиспользуемое выделение ICMP-деталей (тип и код) в записях межсетевых экранов, где решение по пакету сопровождается парой '(type N, code M)'. Позволяет строить парсеры 'envelope + payload' без зашивания конкретных чисел и без потери байтов на скобках, пробелах и запятой, а также отдельно описывать тип и код ICMP в семантическом профиле.",
+      "tags": [
+        "icmp",
+        "firewall",
+        "network",
+        "type",
+        "code",
+        "parenthesized",
+        "atomic",
+        "parser-builder",
+        "cisco",
+        "asa",
+        "pix",
+        "payload"
+      ],
+      "examples": [
+        " (type 3, code 3)",
+        " (type 11, code 0)",
+        " (type 8, code 0)",
+        " (type 0, code 0)"
+      ],
+      "non_examples": [
+        " (type 3)",
+        "type 3, code 3",
+        " (code 3, type 3)",
+        " (type 3, code )",
+        " (type three, code three)",
+        "(type 3, code 3"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "KV_COLON_PAIR_ENTRY",
+      "pattern": "(?<kv_key>[A-Za-z][A-Za-z0-9_ ]*?)(?<kv_sep>: )(?<kv_value>[^,]+)",
+      "description": "Атомарная запись списка «ключ: значение» в текстовых логах, где пары перечислены через запятую с пробелом (', ') и внутри пары ключ отделён от значения двоеточием с пробелом (': '). Ключ начинается с буквы, состоит из букв, цифр, подчёркиваний и может содержать внутренние пробелы (например 'Prefilter Policy'), но не содержит двоеточий и запятых. Значение — любые символы, кроме запятой (запятая считается границей следующей пары); внутри значения допускаются двоеточия, пробелы, скобки и точки (например 'Primary Detection Engine (64f951e6-9f47-11e5-bd5f-b27fd67bca13)', 'Risk unknown', '::').",
+      "purpose": "Переиспользуемое выделение одной пары key/value из плоских списков вида 'Protocol: TCP, SrcIP: 1.2.3.4, DstPort: 4356' без заранее известного списка ключей: позволяет строить схемонезависимые парсеры и не зашивать каждое имя поля литералом. Даёт отдельные captures для самого ключа, разделителя ': ' и значения, чтобы разделители не попадали в residue.",
+      "tags": [
+        "key-value",
+        "kv",
+        "comma-separated",
+        "colon",
+        "flat-list",
+        "payload",
+        "generic",
+        "parser-builder"
+      ],
+      "examples": [
+        "Protocol: TCP",
+        "SrcPort: 49231",
+        "Prefilter Policy: Unknown",
+        "DE: Primary Detection Engine (64f951e6-9f47-11e5-bd5f-b27fd67bca13)",
+        "URLReputation: Risk unknown",
+        "OriginalClientIP: ::"
+      ],
+      "non_examples": [
+        "Protocol: TCP, SrcIP: 139.49.191.241",
+        "Protocol TCP",
+        "=TCP",
+        "key:\tvalue",
+        ": value"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "KV_COMMA_COLON_ENTRY",
+      "pattern": "(?<kv_comma_sep>,)(?<kv_key>[A-Za-z][A-Za-z0-9 _-]*?)(?<kv_value_sep>: ?)(?<kv_value>[^,]*)",
+      "description": "Атомарная запись плоского списка, где пары разделены запятой без последующего пробела, а ключ отделён от значения двоеточием с необязательным одним пробелом. Ведущая запятая-разделитель вынесена в отдельную capture kv_comma_sep, ключ — в kv_key (начинается с буквы, допускает буквы, цифры, внутренние пробелы, дефисы и подчёркивания, например 'Local Host MAC', 'SHA-256', 'MD-5'), разделитель — в kv_value_sep (': ' или ':'), значение — в kv_value ([^,]*). Значение может быть пустым, поэтому элемент покрывает и заполненные, и незаполненные поля, а также значения с внутренними пробелами и двоеточиями ('Allow IGMP traffic', 'C:/Windows/System32/svchost.exe'). Границей значения намеренно служит только запятая, чтобы не разрывать значения, содержащие двоеточия.",
+      "purpose": "Переиспользуемое выделение одной пары «ключ: значение» в списках через запятую без пробела после разделителя, типичных для табличных/CSV-подобных payload'ов систем безопасности. Позволяет строить схемонезависимые парсеры и не зашивать имена полей литералами, при этом разделители и подписи попадают в captures и не остаются в residue.",
+      "tags": [
+        "key-value",
+        "kv",
+        "comma-separated",
+        "colon",
+        "flat-list",
+        "empty-value",
+        "payload",
+        "generic",
+        "parser-builder"
+      ],
+      "examples": [
+        ",Local Host IP: 224.0.0.251",
+        ",Rule: Allow IGMP traffic",
+        ",Application: C:/Windows/System32/svchost.exe",
+        ",MD-5: 7469CC568AD6821FD9D925542730A7D8",
+        ",MD-5:",
+        ",Remote Host Name:"
+      ],
+      "non_examples": [
+        "Local Host IP: 224.0.0.251",
+        ",Protocol: TCP, SrcIP: 1.2.3.4",
+        ",: value",
+        ", key: value",
+        ",key=value",
+        "MD-5: 7469CC568AD6821FD9D925542730A7D8"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "MAC_HEX12",
+      "pattern": "\\b[A-Fa-f0-9]{12}\\b",
+      "description": "Атомарный MAC-адрес в непрерывной 12-символьной шестнадцатеричной записи без двоеточий, дефисов или точек, например 01005E0000FC или 005056943E3B. Границы слова не позволяют паттерну совпасть с более длинной шестнадцатеричной строкой.",
+      "purpose": "Переиспользуемое выделение MAC-адреса в компактной 12-hex форме, которая встречается в сетевых журналах и отличается от COMMONMAC/CISCOMAC/WINDOWSMAC наличием разделителей; позволяет не зашивать конкретные MAC-значения литералами и получать отдельный терминальный capture для адреса.",
+      "tags": [
+        "mac",
+        "mac-address",
+        "hex",
+        "12-hex",
+        "compact",
+        "network",
+        "parser-builder"
+      ],
+      "examples": [
+        "01005E0000FC",
+        "005056943E3B",
+        "005056947E9F",
+        "005056B89979"
+      ],
+      "non_examples": [
+        "01:00:5E:00:00:FC",
+        "0100.5E00.00FC",
+        "01005E0000F",
+        "01005E0000FCZ",
+        "GGGGGGGGGGGG"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "MAC_OR_ALNUM_TOKEN",
+      "pattern": "[A-Za-z0-9]+",
+      "description": "Атомарный компактный идентификатор сетевого аппаратного адреса или похожего непрозрачного токена, записанный без двоеточий, дефисов и точек. Состоит из одной или нескольких латинских букв и/или цифр. Покрывает как обычные 12-символьные hexadecimal MAC-адреса (01005E0000FB, 33330000000C, 002B6716CB36), так и наблюдённое расширенное значение с буквами вне диапазона A-F (002B6758UMBRELLA7). Не допускает запятую, пробел и разделители полей, поэтому может безопасно использоваться в позиции значения перед запятой в плоском списке key:value.",
+      "purpose": "Переиспользуемое выделение значения поля MAC/аппаратного идентификатора в логах, где производитель допускает не только строго hexadecimal 12-символьную запись, но и компактный буквенно-цифровой токен. Позволяет не расширять каждый конкретный MAC-литерал и не терять байты при нестандартном значении.",
+      "tags": [
+        "mac",
+        "mac-address",
+        "hardware-address",
+        "compact",
+        "alphanumeric",
+        "network",
+        "parser-builder",
+        "generic"
+      ],
+      "examples": [
+        "01005E0000FB",
+        "33330000000C",
+        "002B6716CB36",
+        "002B6758UMBRELLA7"
+      ],
+      "non_examples": [
+        "01:00:5E:00:00:FB",
+        "002B-6716-CB36",
+        "0100.5E00.00FB",
+        "002B6758UMBRELLA7,Remote",
+        "002B6758 UMBRELLA7",
+        ""
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    }
+  ]
+}

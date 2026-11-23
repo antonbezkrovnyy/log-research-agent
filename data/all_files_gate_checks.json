@@ -1,0 +1,97 @@
+{
+  "sha256:f7d0966d0aa72": {
+    "issue": "unclassified_broad_capture",
+    "capture": "remaining_fields",
+    "opaque_bytes": 260
+  },
+  "sha256:be9558b83a77": {
+    "issue": "unclassified_broad_capture",
+    "capture": "cef_extension",
+    "opaque_bytes": 490
+  },
+  "sha256:c6d793b24180": {
+    "issue": "unclassified_broad_capture",
+    "capture": "record_body",
+    "opaque_bytes": 144
+  },
+  "palo_alto_anchors": {
+    "CSV:TRAFFIC:105": 171,
+    "CSV:TRAFFIC:115": 745,
+    "CSV:THREAT:111": 50,
+    "CSV:THREAT:121": 34
+  },
+  "icmp_overlap": {
+    "outcome": "ambiguous",
+    "candidates": 3
+  },
+  "palo_alto_reuse": {
+    "outcome": "rejected",
+    "reason": "unclassified_broad_capture"
+  },
+  "good_parser_control": {
+    "parser_id": "sha256:e92da9a1be1944d67fbc3f711328fb127c65a23e85837e9fa6c43b7f062ed05b",
+    "complete": true
+  },
+  "icmp_full_population": {
+    "ambiguous": 40,
+    "new_records": 0
+  },
+  "edr_sibling_revisions": {
+    "ambiguous": 918,
+    "new_records": 0
+  },
+  "capture_roles": {
+    "complete": true,
+    "structural_profile_exempt": true
+  },
+  "explicit_opaque": {
+    "complete": false,
+    "issue": "opaque_capture"
+  },
+  "palo_alto_split_required": "split_required: incompatible payload anchors CSV:THREAT:111,CSV:THREAT:121,CSV:TRAFFIC:105,CSV:TRAFFIC:115",
+  "juniper_reuse_control": {
+    "covered": 26,
+    "new_records": 0
+  },
+  "legacy_identity": {
+    "valid_records": 20,
+    "corrupt_duplicates": [
+      {
+        "stored_parser_id": "sha256:bf530d749120eea83eed7cfd33ea00f39dfb29a6d0a0e1804010e26de26461c7",
+        "computed_parser_id": "sha256:eb673b13417b69d92429b555d78b3ac81d9890ac971807626209839c0b6feb02"
+      },
+      {
+        "stored_parser_id": "sha256:f2cb1ff6b053d91a92679058816151ae790ec5f3cf6bf8fb7528182706d489b0",
+        "computed_parser_id": "sha256:db986d16f7c983ffb9d6b0d7e9b22b0a098745e23e9850d15a39fae810a6291f"
+      }
+    ]
+  },
+  "content_probes_against_false_value": {
+    "sha256:f7d0966d0aa72": {
+      "capture": "remaining_fields",
+      "issue": "structured_value_capture",
+      "message": "capture contains nested structure despite terminal role: csv"
+    },
+    "sha256:be9558b83a77": {
+      "capture": "cef_extension",
+      "issue": "structured_value_capture",
+      "message": "capture contains nested structure despite terminal role: kv"
+    },
+    "sha256:c6d793b24180": {
+      "capture": "record_body",
+      "issue": "structured_value_capture",
+      "message": "capture contains nested structure despite terminal role: key_value_colon,csv"
+    }
+  },
+  "icmp_skeleton_dedup": {
+    "candidates": 3,
+    "digest": "sha256:42563055524a276bacc1503012c0ea6687189739ce5858a4794433931fe5cb3a"
+  },
+  "subset_resolution": {
+    "first": "specific",
+    "residual": "general"
+  },
+  "good_parser_control_after_content_probes": {
+    "complete": true
+  }
+}

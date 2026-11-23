@@ -1,0 +1,62 @@
+{
+  "manifest": {
+    "run_id": "all-files-v1",
+    "resume": 7,
+    "mode": "hybrid",
+    "registry": "data/all_files_parser_registry.json",
+    "files": [
+      {
+        "path": "data/artifact_cisco_firewall.log",
+        "dataset_id": "all-files-v1:artifact_cisco_firewall"
+      },
+      {
+        "path": "data/artifact_edr_av.log",
+        "dataset_id": "all-files-v1:artifact_edr_av"
+      },
+      {
+        "path": "data/artifact_juniper.log",
+        "dataset_id": "all-files-v1:artifact_juniper"
+      },
+      {
+        "path": "data/artifact_paloalto.log",
+        "dataset_id": "all-files-v1:artifact_paloalto"
+      },
+      {
+        "path": "data/auditd_linux.log",
+        "dataset_id": "all-files-v1:auditd_linux"
+      },
+      {
+        "path": "data/crypto_kontinent.log",
+        "dataset_id": "all-files-v1:crypto_kontinent"
+      },
+      {
+        "path": "data/cybercamp_art_audit.log",
+        "dataset_id": "all-files-v1:cybercamp_art_audit"
+      },
+      {
+        "path": "data/cybercamp_art_unix.log",
+        "dataset_id": "all-files-v1:cybercamp_art_unix"
+      },
+      {
+        "path": "data/mail_communigate.log",
+        "dataset_id": "all-files-v1:mail_communigate"
+      },
+      {
+        "path": "data/os_solaris.log",
+        "dataset_id": "all-files-v1:os_solaris"
+      },
+      {
+        "path": "data/web_nginx.log",
+        "dataset_id": "all-files-v1:web_nginx"
+      }
+    ]
+  },
+  "completed_files": [],
+  "aggregate": {
+    "covered": 0,
+    "unknown": 0,
+    "ambiguous": 0,
+    "error": 0
+  },
+  "updated_at": "2026-11-20T18:29:24.211319+00:00"
+}
