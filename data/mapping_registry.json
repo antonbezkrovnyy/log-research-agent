@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "mappings": [
+    {
+      "mapping_id": "sha256:01fa07b67a7911fd8d0924136c24d67a29073db5557e35b38b7d8297f4c7f26a",
+      "parser_id": "sha256:38957b10fdef1b1568214c45ce9c8038aa58742590346bcf5d24f8e33655db73",
+      "family_id": "sha256:38957b10fdef1b1568214c45ce9c8038aa58742590346bcf5d24f8e33655db73",
+      "dictionary": "mp-siem@1",
+      "fields": [
+        {
+          "capture_key": "timestamp",
+          "taxonomy_key": "time",
+          "value": null
+        },
+        {
+          "capture_key": "host",
+          "taxonomy_key": "event_src.ip",
+          "value": null
+        },
+        {
+          "capture_key": "src_ip",
+          "taxonomy_key": "src.ip",
+          "value": null
+        },
+        {
+          "capture_key": "src_port",
+          "taxonomy_key": "src.port",
+          "value": null
+        },
+        {
+          "capture_key": "dst_ip",
+          "taxonomy_key": "dst.ip",
+          "value": null
+        },
+        {
+          "capture_key": "dst_port",
+          "taxonomy_key": "dst.port",
+          "value": null
+        },
+        {
+          "capture_key": "protocol",
+          "taxonomy_key": "protocol",
+          "value": null
+        },
+        {
+          "capture_key": "action",
+          "taxonomy_key": "action",
+          "value": "deny"
+        },
+        {
+          "capture_key": "action",
+          "taxonomy_key": "status",
+          "value": "failure"
+        },
+        {
+          "capture_key": "src_ip",
+          "taxonomy_key": "subject",
+          "value": "host"
+        },
+        {
+          "capture_key": "dst_ip",
+          "taxonomy_key": "object",
+          "value": "host"
+        },
+        {
+          "capture_key": "policy_id",
+          "taxonomy_key": "event_src.rule",
+          "value": null
+        },
+        {
+          "capture_key": "ciscotag",
+          "taxonomy_key": "msgid",
+          "value": null
+        },
+        {
+          "capture_key": "ciscotag",
+          "taxonomy_key": "event_src.vendor",
+          "value": "cisco"
+        },
+        {
+          "capture_key": "ciscotag",
+          "taxonomy_key": "event_src.title",
+          "value": "asa"
+        },
+        {
+          "capture_key": "ciscotag",
+          "taxonomy_key": "event_src.category",
+          "value": "Firewall"
+        }
+      ],
+      "status": "confirmed",
+      "interpretation": "Событие фильтрации трафика Cisco ASA (тег ASA-4-106100): попытка соединения отклонена списком доступа. Субъект — узел-источник src.ip:src.port (интерфейс Outside/outside), объект воздействия — узел назначения dst.ip:dst.port (интерфейс PUB_DMZ/entportal-qa-vip), протокол передачи — tcp. Значение action=denied преобразовано в action=deny, а status=failure фиксирует, что взаимодействие не было установлено. Имя ACL (policy_id) помещено в event_src.rule как правило, вызвавшее событие. Тег ciscotag использован для msgid и для констант источника: event_src.vendor=cisco, event_src.title=asa, event_src.category=Firewall. Метка времени конверта syslog записана в time, узел конверта — в event_src.ip. Значения hit_count, interval (first hit), hashcode1/hashcode2 и имена интерфейсов не сопоставлены с полями таксономии, поскольку их семантика из описания парсера однозначно не выводится; порты не трактуются как конкретные службы.",
+      "evidence_observation_ids": [
+        "cisco-coherence-v2:0",
+        "cisco-coherence-v2:1",
+        "cisco-coherence-v2:2",
+        "cisco-coherence-v2:3",
+        "cisco-coherence-v2:4",
+        "cisco-coherence-v2:5",
+        "cisco-coherence-v2:6",
+        "cisco-coherence-v2:7",
+        "cisco-coherence-v2:8",
+        "cisco-coherence-v2:9",
+        "cisco-coherence-v2:10",
+        "cisco-coherence-v2:11",
+        "cisco-coherence-v2:12",
+        "cisco-coherence-v2:13",
+        "cisco-coherence-v2:14",
+        "cisco-coherence-v2:15",
+        "cisco-coherence-v2:16",
+        "cisco-coherence-v2:17",
+        "cisco-coherence-v2:18",
+        "cisco-coherence-v2:19",
+        "cisco-coherence-v2:30",
+        "cisco-coherence-v2:31",
+        "cisco-coherence-v2:32",
+        "cisco-coherence-v2:33",
+        "cisco-coherence-v2:1630",
+        "cisco-coherence-v2:1631"
+      ],
+      "revision": 4
+    },
+    {
+      "mapping_id": "sha256:2b9ad1bdb654c4d38d8da8b9452115453d3a01f052e146a33b25ab29f5dc3421",
+      "parser_id": "sha256:38957b10fdef1b1568214c45ce9c8038aa58742590346bcf5d24f8e33655db73",
+      "family_id": "sha256:38957b10fdef1b1568214c45ce9c8038aa58742590346bcf5d24f8e33655db73",
+      "dictionary": "mp-siem@1",
+      "fields": [
+        {
+          "capture_key": "action",
+          "taxonomy_key": "action",
+          "value": "deny"
+        },
+        {
+          "capture_key": null,
+          "taxonomy_key": "object",
+          "value": "connection"
+        },
+        {
+          "capture_key": "timestamp",
+          "taxonomy_key": "time",
+          "value": null
+        },
+        {
+          "capture_key": "timestamp",
+          "taxonomy_key": "original_time",
+          "value": null
+        },
+        {
+          "capture_key": null,
+          "taxonomy_key": "status",
+          "value": "success"
+        },
+        {
+          "capture_key": null,
+          "taxonomy_key": "subject",
+          "value": "rule"
+        },
+        {
+          "capture_key": "policy_id",
+          "taxonomy_key": "subject.name",
+          "value": null
+        },
+        {
+          "capture_key": "src_ip",
+          "taxonomy_key": "src.ip",
+          "value": null
+        },
+        {
+          "capture_key": "src_ip",
+          "taxonomy_key": "src.host",
+          "value": null
+        },
+        {
+          "capture_key": "dst_ip",
+          "taxonomy_key": "dst.ip",
+          "value": null
+        },
+        {
+          "capture_key": "dst_ip",
+          "taxonomy_key": "dst.host",
+          "value": null
+        },
+        {
+          "capture_key": null,
+          "taxonomy_key": "event_src.vendor",
+          "value": "cisco"
+        },
+        {
+          "capture_key": null,
+          "taxonomy_key": "event_src.title",
+          "value": "asa"
+        },
+        {
+          "capture_key": null,
+          "taxonomy_key": "event_src.category",
+          "value": "Firewall"
+        },
+        {
+          "capture_key": null,
+          "taxonomy_key": "importance",
+          "value": "info"
+        }
+      ],
+      "status": "confirmed",
+      "interpretation": "Событие фильтрации трафика от Cisco ASA (тег ASA-4-106100) на узле 10.11.200.67: попытка TCP-соединения отклонена (action = denied) правилом access-list с именем CSM_FW_ACL_. Субъект воздействия — правило (subject = rule, subject.name = CSM_FW_ACL_), объект — соединение (object = connection). Источник: Outside 131.9.85.43:14015; назначение: PUB_DMZ 191.189.210.52:22. Отказ — штатный результат срабатывания правила, а не сбой, поэтому status = success, importance = info. Время взято из timestamp конверта (Feb 12 2023 13:00:30) и продублировано в original_time. Счётчик hit-cnt = 1, зафиксировано первое попадание (first hit); hex-коды 0x6921d058 и 0x00000000 не имеют однозначной семантики в таксономии и не маппятся. Адреса источника и назначения отражены в src.ip/src.host и dst.ip/dst.host; порты и имена интерфейсов оставлены без маппинга.",
+      "evidence_observation_ids": [
+        "cisco-coherence-v2:0",
+        "cisco-coherence-v2:1",
+        "cisco-coherence-v2:2",
+        "cisco-coherence-v2:3",
+        "cisco-coherence-v2:4",
+        "cisco-coherence-v2:5",
+        "cisco-coherence-v2:6",
+        "cisco-coherence-v2:7",
+        "cisco-coherence-v2:8",
+        "cisco-coherence-v2:9",
+        "cisco-coherence-v2:10",
+        "cisco-coherence-v2:11",
+        "cisco-coherence-v2:12",
+        "cisco-coherence-v2:13",
+        "cisco-coherence-v2:14",
+        "cisco-coherence-v2:15",
+        "cisco-coherence-v2:16",
+        "cisco-coherence-v2:17",
+        "cisco-coherence-v2:18",
+        "cisco-coherence-v2:19",
+        "cisco-coherence-v2:30",
+        "cisco-coherence-v2:31",
+        "cisco-coherence-v2:32",
+        "cisco-coherence-v2:33",
+        "cisco-coherence-v2:1630",
+        "cisco-coherence-v2:1631"
+      ],
+      "revision": 3
+    },
+    {
+      "mapping_id": "sha256:6df4aafd32e7513543f10d95edbf4c228d40b588d01bafccca8a57c275317612",
+      "parser_id": "sha256:38957b10fdef1b1568214c45ce9c8038aa58742590346bcf5d24f8e33655db73",
+      "family_id": "sha256:38957b10fdef1b1568214c45ce9c8038aa58742590346bcf5d24f8e33655db73",
+      "dictionary": "mp-siem@1",
+      "fields": [
+        {
+          "capture_key": "action",
+          "taxonomy_key": "action",
+          "value": "deny"
+        },
+        {
+          "capture_key": "object",
+          "taxonomy_key": "object",
+          "value": "connection"
+        },
+        {
+          "capture_key": "timestamp",
+          "taxonomy_key": "time",
+          "value": null
+        },
+        {
+          "capture_key": "timestamp",
+          "taxonomy_key": "original_time",
+          "value": null
+        },
+        {
+          "capture_key": "action",
+          "taxonomy_key": "status",
+          "value": "failure"
+        },
+        {
+          "capture_key": "protocol",
+          "taxonomy_key": "protocol",
+          "value": null
+        },
+        {
+          "capture_key": "src_ip",
+          "taxonomy_key": "src.ip",
+          "value": null
+        },
+        {
+          "capture_key": "src_port",
+          "taxonomy_key": "src.port",
+          "value": null
+        },
+        {
+          "capture_key": "dst_ip",
+          "taxonomy_key": "dst.ip",
+          "value": null
+        },
+        {
+          "capture_key": "dst_port",
+          "taxonomy_key": "dst.port",
+          "value": null
+        },
+        {
+          "capture_key": "host",
+          "taxonomy_key": "event_src.ip",
+          "value": null
+        },
+        {
+          "capture_key": "ciscotag",
+          "taxonomy_key": "event_src.title",
+          "value": "asa"
+        },
+        {
+          "capture_key": "ciscotag",
+          "taxonomy_key": "event_src.vendor",
+          "value": "cisco"
+        },
+        {
+          "capture_key": "ciscotag",
+          "taxonomy_key": "event_src.category",
+          "value": "Firewall"
+        },
+        {
+          "capture_key": "ciscotag",
+          "taxonomy_key": "importance",
+          "value": "low"
+        },
+        {
+          "capture_key": "policy_id",
+          "taxonomy_key": "subject",
+          "value": "rule"
+        },
+        {
+          "capture_key": "policy_id",
+          "taxonomy_key": "subject.name",
+          "value": null
+        }
+      ],
+      "status": "confirmed",
+      "interpretation": "Событие фильтрации трафика Cisco ASA с тегом ASA-4-106100: в 13:00:30 12 февраля 2023 года на устройстве 10.11.200.67 был отклонён TCP-сеанс (действие — deny, результат — failure) правилом access-list CSM_FW_ACL_. Источник — 131.9.85.43:14015 (интерфейс Outside), назначение — 191.189.210.52:22 (интерфейс PUB_DMZ). Соединение не было разрешено; счётчик срабатываний hit-cnt = 1, отмечено первое попадание (first hit) с hex-значениями 0x6921d058 и 0x00000000. Устройство 10.11.200.67 выступает источником события (event_src.ip), приложение — asa, производитель — cisco. Точная роль интерфейсов и назначение hex-кодов из текста не выводятся, поэтому соответствующие поля не заполнялись.",
+      "evidence_observation_ids": [
+        "cisco-coherence-v2:0",
+        "cisco-coherence-v2:1",
+        "cisco-coherence-v2:2",
+        "cisco-coherence-v2:3",
+        "cisco-coherence-v2:4",
+        "cisco-coherence-v2:5",
+        "cisco-coherence-v2:6",
+        "cisco-coherence-v2:7",
+        "cisco-coherence-v2:8",
+        "cisco-coherence-v2:9",
+        "cisco-coherence-v2:10",
+        "cisco-coherence-v2:11",
+        "cisco-coherence-v2:12",
+        "cisco-coherence-v2:13",
+        "cisco-coherence-v2:14",
+        "cisco-coherence-v2:15",
+        "cisco-coherence-v2:16",
+        "cisco-coherence-v2:17",
+        "cisco-coherence-v2:18",
+        "cisco-coherence-v2:19",
+        "cisco-coherence-v2:30",
+        "cisco-coherence-v2:31",
+        "cisco-coherence-v2:32",
+        "cisco-coherence-v2:33",
+        "cisco-coherence-v2:1630",
+        "cisco-coherence-v2:1631"
+      ],
+      "revision": 2
+    },
+    {
+      "mapping_id": "sha256:e09a4b3732b43775d9a7fc9459450e8674f60768add96e1f5afcfbc33690006e",
+      "parser_id": "sha256:38957b10fdef1b1568214c45ce9c8038aa58742590346bcf5d24f8e33655db73",
+      "family_id": "sha256:38957b10fdef1b1568214c45ce9c8038aa58742590346bcf5d24f8e33655db73",
+      "dictionary": "mp-siem@1",
+      "fields": [
+        {
+          "capture_key": "action",
+          "taxonomy_key": "action",
+          "value": "deny"
+        },
+        {
+          "capture_key": "object",
+          "taxonomy_key": "object",
+          "value": "connection"
+        },
+        {
+          "capture_key": "timestamp",
+          "taxonomy_key": "time",
+          "value": null
+        },
+        {
+          "capture_key": "ciscotag",
+          "taxonomy_key": "msgid",
+          "value": null
+        },
+        {
+          "capture_key": "host",
+          "taxonomy_key": "event_src.ip",
+          "value": null
+        },
+        {
+          "capture_key": "event_src.category",
+          "taxonomy_key": "event_src.category",
+          "value": "Firewall"
+        },
+        {
+          "capture_key": "policy_id",
+          "taxonomy_key": "event_src.rule",
+          "value": null
+        },
+        {
+          "capture_key": "protocol",
+          "taxonomy_key": "protocol",
+          "value": null
+        },
+        {
+          "capture_key": "src_ip",
+          "taxonomy_key": "src.ip",
+          "value": null
+        },
+        {
+          "capture_key": "src_port",
+          "taxonomy_key": "src.port",
+          "value": null
+        },
+        {
+          "capture_key": "dst_ip",
+          "taxonomy_key": "dst.ip",
+          "value": null
+        },
+        {
+          "capture_key": "dst_port",
+          "taxonomy_key": "dst.port",
+          "value": null
+        }
+      ],
+      "status": "confirmed",
+      "interpretation": "Событие фильтрации трафика на межсетевом экране Cisco ASA: тег ASA-4-106100 (msgid) фиксирует отказ в доступе по списку доступа с именем CSM_FW_ACL_ (event_src.rule). Источник события — узел 10.11.200.67 (event_src.ip, категория источника Firewall), время регистрации берётся из timestamp конверта (Feb 12 2023 13:00:30). Характер воздействия — deny (в capture записано 'denied', приведено к допустимому значению Enum), объект воздействия — сетевое соединение (connection). Отклонена TCP-попытка (protocol = tcp) от 131.9.85.43:14015 к 191.189.210.52:22. Счётчик hit-cnt = 1, интервал 'first hit' и hex-коды 0x6921d058 / 0x00000000 не отображены: подходящих по смыслу полей таксономии для них нет, а назначение hex-значений из текста не выводится. Имена интерфейсов Outside и PUB_DMZ не маппированы, так как единственное поле interface не позволяет однозначно отнести их к источнику или назначению.",
+      "evidence_observation_ids": [
+        "cisco-coherence-v2:0",
+        "cisco-coherence-v2:1",
+        "cisco-coherence-v2:2",
+        "cisco-coherence-v2:3",
+        "cisco-coherence-v2:4",
+        "cisco-coherence-v2:5",
+        "cisco-coherence-v2:6",
+        "cisco-coherence-v2:7",
+        "cisco-coherence-v2:8",
+        "cisco-coherence-v2:9",
+        "cisco-coherence-v2:10",
+        "cisco-coherence-v2:11",
+        "cisco-coherence-v2:12",
+        "cisco-coherence-v2:13",
+        "cisco-coherence-v2:14",
+        "cisco-coherence-v2:15",
+        "cisco-coherence-v2:16",
+        "cisco-coherence-v2:17",
+        "cisco-coherence-v2:18",
+        "cisco-coherence-v2:19",
+        "cisco-coherence-v2:30",
+        "cisco-coherence-v2:31",
+        "cisco-coherence-v2:32",
+        "cisco-coherence-v2:33",
+        "cisco-coherence-v2:1630",
+        "cisco-coherence-v2:1631"
+      ],
+      "revision": 1
+    }
+  ]
+}

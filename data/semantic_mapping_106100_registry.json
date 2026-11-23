@@ -1,0 +1,539 @@
+{
+  "schema_version": 1,
+  "mappings": [
+    {
+      "mapping_id": "sha256:14d122420acb1ad23e60800618fead89f712485d434231052ac153f3892c0a49",
+      "parser_id": "sha256:33e14985f12232dccd62641f91315a095c4e2e6f2099b55adb361008ff713003",
+      "family_id": "sha256:33e14985f12232dccd62641f91315a095c4e2e6f2099b55adb361008ff713003",
+      "dictionary": "mp-siem@1",
+      "fields": [
+        {
+          "capture_key": "timestamp",
+          "taxonomy_key": "time",
+          "value": null,
+          "rationale": "Метка времени записи датирует событие и соответствует времени события в SIEM."
+        },
+        {
+          "capture_key": "timestamp",
+          "taxonomy_key": "original_time",
+          "value": null,
+          "rationale": "Метка времени события на источнике — это время регистрации события в syslog."
+        },
+        {
+          "capture_key": "host",
+          "taxonomy_key": "event_src.ip",
+          "value": null,
+          "rationale": "host — IP-адрес syslog-устройства, от которого получено событие, то есть адрес источника события."
+        },
+        {
+          "capture_key": "",
+          "taxonomy_key": "event_src.vendor",
+          "value": "cisco",
+          "rationale": "Тег %ASA- и код сообщения 106100 указывают на syslog Cisco ASA; производитель источника приводится в нижнем регистре."
+        },
+        {
+          "capture_key": "program_tag",
+          "taxonomy_key": "event_src.title",
+          "value": "asa",
+          "rationale": "program_tag %ASA- нормализуется в название приложения-источника asa."
+        },
+        {
+          "capture_key": "",
+          "taxonomy_key": "event_src.category",
+          "value": "Firewall",
+          "rationale": "Событие представляет решение ACL о запрете TCP-трафика, то есть относится к категории источника Firewall."
+        },
+        {
+          "capture_key": "policy_id",
+          "taxonomy_key": "event_src.rule",
+          "value": null,
+          "rationale": "policy_id — имя access-list, по правилу которого на источнике зарегистрировано событие."
+        },
+        {
+          "capture_key": "message_code",
+          "taxonomy_key": "msgid",
+          "value": null,
+          "rationale": "message_code 106100 идентифицирует тип сообщения в рамках данного источника."
+        },
+        {
+          "capture_key": "action",
+          "taxonomy_key": "action",
+          "value": "deny",
+          "rationale": "Действие action=denied означает запрет доступа и соответствует значению enum deny."
+        },
+        {
+          "capture_key": "",
+          "taxonomy_key": "status",
+          "value": "failure",
+          "rationale": "Результат события — трафик не был разрешён, доступ завершился отказом."
+        },
+        {
+          "capture_key": "",
+          "taxonomy_key": "subject",
+          "value": "host",
+          "rationale": "Субъект — исходный сетевой endpoint трафика (src_interface/src_ip/src_port), то есть хост."
+        },
+        {
+          "capture_key": "",
+          "taxonomy_key": "object",
+          "value": "host",
+          "rationale": "Объект воздействия — целевой сетевой endpoint (dst_interface/dst_ip/dst_port), то есть хост назначения."
+        },
+        {
+          "capture_key": "protocol",
+          "taxonomy_key": "protocol",
+          "value": null,
+          "rationale": "protocol=tcp определяет сетевой протокол взаимодействия."
+        },
+        {
+          "capture_key": "src_ip",
+          "taxonomy_key": "src.ip",
+          "value": null,
+          "rationale": "src_ip — IP-адрес исходной стороны TCP-трафика."
+        },
+        {
+          "capture_key": "src_port",
+          "taxonomy_key": "src.port",
+          "value": null,
+          "rationale": "src_port — порт источника TCP-трафика."
+        },
+        {
+          "capture_key": "dst_ip",
+          "taxonomy_key": "dst.ip",
+          "value": null,
+          "rationale": "dst_ip — IP-адрес целевой стороны TCP-трафика."
+        },
+        {
+          "capture_key": "dst_port",
+          "taxonomy_key": "dst.port",
+          "value": null,
+          "rationale": "dst_port — порт назначения TCP-трафика."
+        }
+      ],
+      "status": "candidate",
+      "interpretation": "Событие контроля доступа на ASA-совместимом syslog-источнике: TCP-трафик от исходного хоста к целевому хосту запрещён именованным access-list. Время берётся из timestamp, источником события является syslog-host, действием — deny, результатом — failure; субъект и объект представлены сетевыми хостами.",
+      "evidence_observation_ids": [
+        "semantic-mapping-clean-106100:0",
+        "semantic-mapping-clean-106100:1",
+        "semantic-mapping-clean-106100:2",
+        "semantic-mapping-clean-106100:3",
+        "semantic-mapping-clean-106100:4"
+      ],
+      "revision": 1,
+      "semantic_profile": {
+        "event_description": "Событие контроля доступа: TCP-трафик от исходного сетевого endpoint (интерфейс/зона, IP-адрес и порт источника) к целевому endpoint (интерфейс/зона, IP-адрес и порт назначения) был помечен как denied по именованному access-list. В записи также указаны счётчик попаданий hit-cnt 1, признак first hit и пара непрозрачных значений в квадратных скобках.",
+        "fields": [
+          {
+            "capture_key": "syslog_pri",
+            "description": "Полный PRI-конверт syslog вместе с угловыми скобками; числовое значение 132 кодирует facility/priority, но конкретная расшифровка здесь не вычисляется. Стоит в начале записи перед меткой времени.",
+            "examples": [
+              "<132>"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "timestamp",
+            "description": "Метка времени события в формате месяц день год часы:минуты:секунды; датирует запись и отделена от хоста пробелом.",
+            "examples": [
+              "Feb 12 2023 13:00:30",
+              "Feb 12 2023 13:20:42"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "sep_ts_host",
+            "description": "Пробел между меткой времени и IP-адресом syslog-источника; структурный разделитель, не бизнес-значение.",
+            "examples": [
+              " "
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "host",
+            "description": "IP-адрес устройства/источника, от имени которого отправлено syslog-сообщение; значение идентифицирует адрес отправителя, но не доказывает модель или роль устройства.",
+            "examples": [
+              "10.11.200.67",
+              "10.10.124.188"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "sep_before_colon",
+            "description": "Пробел перед двоеточием, отделяющим syslog-envelope от payload; структурный разделитель.",
+            "examples": [
+              " "
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "envelope_colon",
+            "description": "Двоеточие между хостом syslog и payload; структурный разделитель формата.",
+            "examples": [
+              ":"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "sep_after_colon",
+            "description": "Пробел после двоеточия перед началом payload; структурный разделитель.",
+            "examples": [
+              " "
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "program_tag",
+            "description": "Начальный тег вложенного сообщения, в примерах %ASA-; обозначает программу или подсистему, сформировавшую payload, но точная внешняя таксономия и производитель не считаются доказанными.",
+            "examples": [
+              "%ASA-"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "capture_key": "severity",
+            "description": "Число 4 в составе встроенного тега; вероятно уровень важности/severity сообщения, однако точная семантика этого кода не подтверждена независимо.",
+            "examples": [
+              "4"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "capture_key": "tag_sep",
+            "description": "Дефис между числом severity и числовым кодом сообщения внутри встроенного тега; структурный разделитель.",
+            "examples": [
+              "-"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "message_code",
+            "description": "Числовой код типа сообщения 106100; вероятно идентифицирует шаблон события, но его точное значение не выводится из одной схемы.",
+            "examples": [
+              "106100"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "capture_key": "tag_delimiter",
+            "description": "Двоеточие, завершающее встроенный тег сообщения перед текстом access-list; структурный разделитель.",
+            "examples": [
+              ":"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "sp_after_tag",
+            "description": "Пробел между завершающим двоеточием тега и словом access-list; структурный разделитель.",
+            "examples": [
+              " "
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "acl_keyword",
+            "description": "Лексема access-list, вводящая имя списка доступа/политики; маркер того, что далее идёт ACL-политика.",
+            "examples": [
+              "access-list"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "sp_after_acl",
+            "description": "Пробел между access-list и именем политики; структурный разделитель.",
+            "examples": [
+              " "
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "policy_id",
+            "description": "Имя списка доступа или политики, по которому принято решение; в примерах CSM_FW_ACL_ и acl-global.",
+            "examples": [
+              "CSM_FW_ACL_",
+              "acl-global"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "sp_policy_action",
+            "description": "Пробел между именем политики и действием; структурный разделитель.",
+            "examples": [
+              " "
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "action",
+            "description": "Действие политики: denied. Указывает, что доступ не был разрешён; это ключевой результат события.",
+            "examples": [
+              "denied"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "sp_action_protocol",
+            "description": "Пробел между действием и названием протокола; структурный разделитель.",
+            "examples": [
+              " "
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "protocol",
+            "description": "Сетевой протокол tcp; определяет тип трафика, к которому применено решение ACL.",
+            "examples": [
+              "tcp"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "sp_protocol_src",
+            "description": "Пробел между протоколом и описанием исходного endpoint; структурный разделитель.",
+            "examples": [
+              " "
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "src_interface",
+            "description": "Метка исходного интерфейса или зоны (Outside или outside); вместе с src_ip и src_port образует исходный endpoint трафика.",
+            "examples": [
+              "Outside",
+              "outside"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "src_slash",
+            "description": "Слэш между меткой исходного интерфейса и IP-адресом источника; структурный разделитель.",
+            "examples": [
+              "/"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "src_ip",
+            "description": "IP-адрес источника трафика; совместно с src_port идентифицирует отправителя TCP-трафика.",
+            "examples": [
+              "131.9.85.43",
+              "182.67.171.242",
+              "1.10.231.61"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "src_port_open",
+            "description": "Открывающая круглая скобка перед портом источника; структурный разделитель.",
+            "examples": [
+              "("
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "src_port",
+            "description": "Порт источника TCP-трафика; в примерах 14015 и 46594.",
+            "examples": [
+              "14015",
+              "46594"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "src_port_close",
+            "description": "Закрывающая круглая скобка после порта источника; структурный разделитель.",
+            "examples": [
+              ")"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "sp_src_arrow",
+            "description": "Пробел между закрывающей скобкой порта источника и стрелкой направления; структурный разделитель.",
+            "examples": [
+              " "
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "flow_arrow",
+            "description": "Стрелка ->, обозначающая направление от исходного endpoint к целевому endpoint.",
+            "examples": [
+              "->"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "sp_arrow_dst",
+            "description": "Пробел между стрелкой направления и описанием целевого endpoint; структурный разделитель.",
+            "examples": [
+              " "
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "dst_interface",
+            "description": "Метка целевого интерфейса или зоны (PUB_DMZ или entportal-qa-vip); вместе с dst_ip и dst_port образует целевой endpoint.",
+            "examples": [
+              "PUB_DMZ",
+              "entportal-qa-vip"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "dst_slash",
+            "description": "Слэш между меткой целевого интерфейса и IP-адресом назначения; структурный разделитель.",
+            "examples": [
+              "/"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "dst_ip",
+            "description": "IP-адрес назначения трафика; совместно с dst_port идентифицирует целевую сторону соединения.",
+            "examples": [
+              "191.189.210.52",
+              "99.19.59.214"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "dst_port_open",
+            "description": "Открывающая круглая скобка перед портом назначения; структурный разделитель.",
+            "examples": [
+              "("
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "dst_port",
+            "description": "Порт назначения TCP-трафика; в примерах 22 и 13443. Не доказывает, какое приложение слушает этот порт.",
+            "examples": [
+              "22",
+              "13443"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "dst_port_close",
+            "description": "Закрывающая круглая скобка после порта назначения; структурный разделитель.",
+            "examples": [
+              ")"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "sp_dst_hit",
+            "description": "Пробел между целевым endpoint и меткой hit-cnt; структурный разделитель.",
+            "examples": [
+              " "
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "hit_keyword",
+            "description": "Лексема hit-cnt, вводящая числовой счётчик попаданий по правилу/политике; сама по себе не является числом.",
+            "examples": [
+              "hit-cnt"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "sp_hit_count",
+            "description": "Пробел между меткой hit-cnt и числовым счётчиком; структурный разделитель.",
+            "examples": [
+              " "
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "hit_count",
+            "description": "Число попаданий, зафиксированное для данного события; во всех примерах равно 1.",
+            "examples": [
+              "1"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "sp_count_interval",
+            "description": "Пробел между числом попаданий и описанием интервала; структурный разделитель.",
+            "examples": [
+              " "
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "interval",
+            "description": "Признак интервала подсчёта; first hit означает первое попадание в интервале. Паттерн также допускает вариант N-second interval.",
+            "examples": [
+              "first hit"
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "sp_interval_hash",
+            "description": "Пробел между описанием интервала и открывающей квадратной скобкой; структурный разделитель.",
+            "examples": [
+              " "
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "hash_open",
+            "description": "Открывающая квадратная скобка перед парой непрозрачных значений; структурный разделитель.",
+            "examples": [
+              "["
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "hashcode1",
+            "description": "Первый непрозрачный токен в квадратных скобках; вероятно идентификатор правила или события, но точная семантика не установлена.",
+            "examples": [
+              "0x6921d058",
+              "0x7b71e4d1"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "capture_key": "hash_comma",
+            "description": "Запятая между двумя непрозрачными токенами в квадратных скобках; структурный разделитель.",
+            "examples": [
+              ","
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "sp_hash_sep",
+            "description": "Пробел после запятой между двумя непрозрачными токенами; структурный разделитель.",
+            "examples": [
+              " "
+            ],
+            "confidence": "high"
+          },
+          {
+            "capture_key": "hashcode2",
+            "description": "Второй непрозрачный токен в квадратных скобках; в примерах 0x00000000 и 0x0. Значение не раскрыто и интерпретируется как неизвестный идентификатор/хэш.",
+            "examples": [
+              "0x00000000",
+              "0x0"
+            ],
+            "confidence": "low"
+          },
+          {
+            "capture_key": "hash_close",
+            "description": "Закрывающая квадратная скобка после второго непрозрачного токена; структурный разделитель.",
+            "examples": [
+              "]"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "source_description": "Источник записи — syslog-устройство с IP-адресом из поля host (10.11.200.67 или 10.10.124.188); payload содержит тег %ASA- и числовой код сообщения 106100, но точная роль, модель и производитель устройства по этим данным не доказаны.",
+        "action_description": "Действие — denied: доступ/соединение не было разрешено применённым access-list; это решение политики, зафиксированное в логе.",
+        "subject_description": "Субъект — исходный endpoint трафика: src_interface, src_ip и src_port, то есть сторона, от которой направлен TCP-трафик.",
+        "object_description": "Объект — целевой endpoint трафика (dst_interface, dst_ip, dst_port) и применённая политика policy_id.",
+        "outcome_description": "Результат — трафик не разрешён (denied/blocked); в записи указаны hit-cnt 1 и first hit. Точная причина отказа за пределами действия ACL не установлена."
+      }
+    }
+  ]
+}
