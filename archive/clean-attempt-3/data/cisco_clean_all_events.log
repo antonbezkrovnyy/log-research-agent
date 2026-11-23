@@ -1,0 +1,237 @@
+TOOL search_grok: {"query": "Cisco ASA syslog PRI timestamp host %ASA-severity-messageID message"}
+TOOL search_grok: {"query": "access-list denied tcp source IP port destination IP port hit-cnt"}
+TOOL search_parsers: {"query": "Cisco ASA syslog PRI timestamp host colon %ASA-4-106100 access-list denied tcp iface/IP(port) -> iface/IP(port) hit-cnt first hit hex"}
+MODEL: I'll start by searching available resources (grok registry and parser registry) before proposing a spec.
+SEARCH count=11
+SEARCH count=102
+SEARCH count=0
+TOOL execute_grok: {"spec": {"kind": "grok", "pattern": "%{CISCO_TAGGED_SYSLOG} %{CISCOFW106100}"}}
+TOOL parse_syslog: {"spec": {"kind": "syslog", "pattern": "^(?<pri><\\d+>)(?<timestamp>[A-Z][a-z]{2} +\\d+ \\d{4} \\d{2}:\\d{2}:\\d{2}) (?<host>\\S+) : (?<payload>.*)$", "payload_field": "payload", "payload": {"kind": "grok", "pattern": "%%{CISCOTAG:ciscotag}: %{CISCOFW106100}"}}}
+MODEL: I'll test grok with the discovered patterns and also try a syslog envelope approach.
+BATCH results=5
+  sample=1 outcome=matched full=False covered=145/192
+  sample=2 outcome=matched full=False covered=147/194
+  sample=3 outcome=matched full=False covered=146/193
+  sample=4 outcome=matched full=False covered=146/193
+  sample=5 outcome=matched full=False covered=148/195
+BATCH results=5
+  sample=1 outcome=matched full=False covered=143/192
+  sample=2 outcome=matched full=False covered=145/194
+  sample=3 outcome=matched full=False covered=144/193
+  sample=4 outcome=matched full=False covered=144/193
+  sample=5 outcome=matched full=False covered=146/195
+TOOL parse_syslog: {"spec": {"kind": "syslog", "pattern": "^(?<pri_open><)(?<pri>\\d+)(?<pri_close>>)(?<ts_sep> )(?<timestamp>[A-Z][a-z]{2} \\d{1,2} \\d{4} \\d{2}:\\d{2}:\\d{2})(?<host_sep> )(?<host>\\S+)(?<envelope_payload_sep> : )(?<payload>.+)$", "payload_field": "payload", "payload": {"kind": "grok", "pattern": "(?<tag_percent>%)%{CISCOTAG:ciscotag}(?<tag_sep>: )(?<message_keyword>access-list)(?<kw_sep> )(?<policy_id>%{NOTSPACE})(?<ws1> )(?<action>%{CISCO_ACTION})(?<ws2> )(?<protocol>%{WORD})(?<ws3> )(?<src_interface>[^/]+)(?<src_slash>/)(?<src_ip>%{IP})(?<src_port_open>\\()(?<src_port>%{INT})(?<src_port_close>\\))(?<arrow> -> )(?<dst_interface>[^/]+)(?<dst_slash>/)(?<dst_ip>%{IP})(?<dst_port_open>\\()(?<dst_port>%{INT})(?<dst_port_close>\\))(?<hitcnt_label> hit-cnt )(?<hit_count>%{INT})(?<ws4> )(?<interval>%{CISCO_INTERVAL})(?<ws5> )(?<hash_open>\\[)(?<hashcode1>%{DATA})(?<hash_sep>, )(?<hashcode2>%{DATA})(?<hash_close>\\])"}}}
+MODEL: Both matched but literals/separators aren't covered. I'll capture every delimiter explicitly; envelope in outer spec, ASA message body in a nested payload.
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/192
+  sample=2 outcome=no_match full=False covered=0/194
+  sample=3 outcome=no_match full=False covered=0/193
+  sample=4 outcome=no_match full=False covered=0/193
+  sample=5 outcome=no_match full=False covered=0/195
+TOOL parse_syslog: {"spec": {"kind": "syslog", "payload": {"kind": "grok", "pattern": "(?<tag_percent>%)%{CISCOTAG:ciscotag}(?<tag_sep>: )(?<message_keyword>access-list)(?<kw_sep> )(?<policy_id>%{NOTSPACE})(?<ws1> )(?<action>%{CISCO_ACTION})(?<ws2> )(?<protocol>%{WORD})(?<ws3> )(?<src_interface>[^/]+)(?<src_slash>/)(?<src_ip>%{IP})(?<src_port_open>\\()(?<src_port>%{INT})(?<src_port_close>\\))(?<arrow> -> )(?<dst_interface>[^/]+)(?<dst_slash>/)(?<dst_ip>%{IP})(?<dst_port_open>\\()(?<dst_port>%{INT})(?<dst_port_close>\\))(?<hitcnt_label> hit-cnt )(?<hit_count>%{INT})(?<ws4> )(?<interval>%{CISCO_INTERVAL})(?<ws5> )(?<hash_open>\\[)(?<hashcode1>%{DATA})(?<hash_sep>, )(?<hashcode2>%{DATA})(?<hash_close>\\])"}, "payload_field": "payload", "pattern": "^(?<pri><\\d+>)(?<ts_sep> )(?<timestamp>[A-Z][a-z]{2} \\d{1,2} \\d{4} \\d{2}:\\d{2}:\\d{2})(?<host_sep> )(?<host>\\S+)(?<envelope_payload_sep> : )(?<payload>.+)$"}}
+TOOL execute_regex: {"pattern": "^(?<pri_open><)(?<pri>\\d+)(?<pri_close>>)(?<ts_sep> )(?<timestamp>[A-Z][a-z]{2} \\d{1,2} \\d{4} \\d{2}:\\d{2}:\\d{2})(?<host_sep> )(?<host>\\S+)(?<envelope_payload_sep> : )(?<payload>.*)$"}
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/192
+  sample=2 outcome=no_match full=False covered=0/194
+  sample=3 outcome=no_match full=False covered=0/193
+  sample=4 outcome=no_match full=False covered=0/193
+  sample=5 outcome=no_match full=False covered=0/195
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/192
+  sample=2 outcome=no_match full=False covered=0/194
+  sample=3 outcome=no_match full=False covered=0/193
+  sample=4 outcome=no_match full=False covered=0/193
+  sample=5 outcome=no_match full=False covered=0/195
+TOOL execute_regex: {"pattern": "^(?<pri><\\d+>)(?<timestamp>[A-Z][a-z]{2} +\\d+ \\d{4} \\d{2}:\\d{2}:\\d{2}) (?<host>\\S+) : (?<payload>.*)$"}
+TOOL execute_regex: {"pattern": "^(?<pri><\\d+>)(?<ts_sep> )(?<timestamp>[A-Z][a-z]{2} +\\d+ \\d{4} \\d{2}:\\d{2}:\\d{2})(?<host_sep> )(?<host>\\S+)(?<envelope_payload_sep> : )(?<payload>.*)$"}
+BATCH results=5
+  sample=1 outcome=matched full=False covered=188/192
+  sample=2 outcome=matched full=False covered=190/194
+  sample=3 outcome=matched full=False covered=189/193
+  sample=4 outcome=matched full=False covered=189/193
+  sample=5 outcome=matched full=False covered=191/195
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/192
+  sample=2 outcome=no_match full=False covered=0/194
+  sample=3 outcome=no_match full=False covered=0/193
+  sample=4 outcome=no_match full=False covered=0/193
+  sample=5 outcome=no_match full=False covered=0/195
+TOOL execute_regex: {"pattern": "^(?<pri><\\d+>)(?<sep> )"}
+TOOL execute_regex: {"pattern": "^(?<pri><\\d+>) (?<timestamp>[A-Z][a-z]{2} +\\d+ \\d{4} \\d{2}:\\d{2}:\\d{2})(?<sep> )"}
+TOOL execute_regex: {"pattern": "^(?<pri><\\d+>)(?<timestamp>[A-Z][a-z]{2} +\\d+ \\d{4} \\d{2}:\\d{2}:\\d{2})(?<sep> )(?<host>\\S+)"}
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/192
+  sample=2 outcome=no_match full=False covered=0/194
+  sample=3 outcome=no_match full=False covered=0/193
+  sample=4 outcome=no_match full=False covered=0/193
+  sample=5 outcome=no_match full=False covered=0/195
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/192
+  sample=2 outcome=no_match full=False covered=0/194
+  sample=3 outcome=no_match full=False covered=0/193
+  sample=4 outcome=no_match full=False covered=0/193
+  sample=5 outcome=no_match full=False covered=0/195
+BATCH results=5
+  sample=1 outcome=matched full=False covered=38/192
+  sample=2 outcome=matched full=False covered=38/194
+  sample=3 outcome=matched full=False covered=38/193
+  sample=4 outcome=matched full=False covered=38/193
+  sample=5 outcome=matched full=False covered=39/195
+TOOL execute_regex: {"pattern": "^(?<pri><\\d+>)(?<ts_sep> )(?<timestamp>[A-Z][a-z]{2} +\\d+ \\d{4} \\d{2}:\\d{2}:\\d{2})"}
+TOOL execute_regex: {"pattern": "^(?<pri><\\d+>)(?<timestamp>[A-Z][a-z]{2} +\\d+ \\d{4} \\d{2}:\\d{2}:\\d{2})(?<sep> )(?<host>\\S+)(?<sep2> : )"}
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/192
+  sample=2 outcome=no_match full=False covered=0/194
+  sample=3 outcome=no_match full=False covered=0/193
+  sample=4 outcome=no_match full=False covered=0/193
+  sample=5 outcome=no_match full=False covered=0/195
+BATCH results=5
+  sample=1 outcome=matched full=False covered=41/192
+  sample=2 outcome=matched full=False covered=41/194
+  sample=3 outcome=matched full=False covered=41/193
+  sample=4 outcome=matched full=False covered=41/193
+  sample=5 outcome=matched full=False covered=42/195
+TOOL execute_regex: {"pattern": "^(?<pri><\\d+>) (?<ts_sep> )(?<timestamp>[A-Z][a-z]{2} +\\d+ \\d{4} \\d{2}:\\d{2}:\\d{2})"}
+TOOL execute_regex: {"pattern": "^(?<pri><\\d+>)(?<ts_sep>\\s)(?<timestamp>[A-Z][a-z]{2} +\\d+ \\d{4} \\d{2}:\\d{2}:\\d{2})"}
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/192
+  sample=2 outcome=no_match full=False covered=0/194
+  sample=3 outcome=no_match full=False covered=0/193
+  sample=4 outcome=no_match full=False covered=0/193
+  sample=5 outcome=no_match full=False covered=0/195
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/192
+  sample=2 outcome=no_match full=False covered=0/194
+  sample=3 outcome=no_match full=False covered=0/193
+  sample=4 outcome=no_match full=False covered=0/193
+  sample=5 outcome=no_match full=False covered=0/195
+TOOL execute_regex: {"pattern": "^(?<pri><\\d+>)(?<ts_sep>[ ])(?<timestamp>[A-Z][a-z]{2} +\\d+ \\d{4} \\d{2}:\\d{2}:\\d{2})"}
+TOOL execute_regex: {"pattern": "^(?<pri><\\d+>)(?<ts_sep>\\s+)(?<timestamp>[A-Z][a-z]{2} +\\d{1,2} \\d{4} \\d{2}:\\d{2}:\\d{2})"}
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/192
+  sample=2 outcome=no_match full=False covered=0/194
+  sample=3 outcome=no_match full=False covered=0/193
+  sample=4 outcome=no_match full=False covered=0/193
+  sample=5 outcome=no_match full=False covered=0/195
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/192
+  sample=2 outcome=no_match full=False covered=0/194
+  sample=3 outcome=no_match full=False covered=0/193
+  sample=4 outcome=no_match full=False covered=0/193
+  sample=5 outcome=no_match full=False covered=0/195
+TOOL execute_regex: {"pattern": "^(?<priority><\\d+>)(?<ts_sep> )(?<timestamp>[A-Z][a-z]{2} +\\d+ \\d{4} \\d{2}:\\d{2}:\\d{2})(?<sep> )(?<host>\\S+)(?<sep2> : )(?<payload>.*)$"}
+TOOL execute_regex: {"pattern": "^(?<pri><\\d+>)(?<tail>.*)$"}
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/192
+  sample=2 outcome=no_match full=False covered=0/194
+  sample=3 outcome=no_match full=False covered=0/193
+  sample=4 outcome=no_match full=False covered=0/193
+  sample=5 outcome=no_match full=False covered=0/195
+BATCH results=5
+  sample=1 outcome=matched full=True covered=192/192
+  sample=2 outcome=matched full=True covered=194/194
+  sample=3 outcome=matched full=True covered=193/193
+  sample=4 outcome=matched full=True covered=193/193
+  sample=5 outcome=matched full=True covered=195/195
+TOOL execute_regex: {"pattern": "^(?<pri><\\d+> )(?<timestamp>[A-Z][a-z]{2} +\\d+ \\d{4} \\d{2}:\\d{2}:\\d{2})(?<sep> )(?<host>\\S+)(?<sep2> : )(?<payload>.*)$"}
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/192
+  sample=2 outcome=no_match full=False covered=0/194
+  sample=3 outcome=no_match full=False covered=0/193
+  sample=4 outcome=no_match full=False covered=0/193
+  sample=5 outcome=no_match full=False covered=0/195
+TOOL execute_regex: {"pattern": "^(?<pri><\\d+>)(?:(?<ts_sep> ))(?<timestamp>[A-Z][a-z]{2} +\\d+ \\d{4} \\d{2}:\\d{2}:\\d{2})"}
+TOOL execute_regex: {"pattern": "^(?<pri><\\d+>)(?<ts_sep> |\\t)(?<timestamp>[A-Z][a-z]{2} +\\d+ \\d{4} \\d{2}:\\d{2}:\\d{2})"}
+TOOL execute_regex: {"pattern": "^(?<pri><\\d+>)(?<ts_sep>\\x20)(?<timestamp>[A-Z][a-z]{2} +\\d+ \\d{4} \\d{2}:\\d{2}:\\d{2})"}
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/192
+  sample=2 outcome=no_match full=False covered=0/194
+  sample=3 outcome=no_match full=False covered=0/193
+  sample=4 outcome=no_match full=False covered=0/193
+  sample=5 outcome=no_match full=False covered=0/195
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/192
+  sample=2 outcome=no_match full=False covered=0/194
+  sample=3 outcome=no_match full=False covered=0/193
+  sample=4 outcome=no_match full=False covered=0/193
+  sample=5 outcome=no_match full=False covered=0/195
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/192
+  sample=2 outcome=no_match full=False covered=0/194
+  sample=3 outcome=no_match full=False covered=0/193
+  sample=4 outcome=no_match full=False covered=0/193
+  sample=5 outcome=no_match full=False covered=0/195
+TOOL parse_syslog: {"spec": {"kind": "syslog", "payload": {"kind": "grok", "pattern": "(?<tag_prefix>%)%{CISCOTAG:ciscotag}(?<tag_colon>: )(?<message_keyword>access-list)(?<keyword_sep> )(?<policy_id>%{NOTSPACE})(?<ws_action> )(?<action>%{WORD})(?<ws_protocol> )(?<protocol>%{WORD})(?<ws_src> )(?<src_interface>[^/]+)(?<src_slash>/)(?<src_ip>%{IP})(?<src_port_open>\\()(?<src_port>%{INT})(?<src_port_close>\\))(?<arrow> -> )(?<dst_interface>[^/]+)(?<dst_slash>/)(?<dst_ip>%{IP})(?<dst_port_open>\\()(?<dst_port>%{INT})(?<dst_port_close>\\))(?<hitcnt_label> hit-cnt )(?<hit_count>%{INT})(?<ws_interval> )(?<interval>%{CISCO_INTERVAL})(?<ws_hash> )(?<hash_open>\\[)(?<hashcode1>%{DATA})(?<hash_sep>, )(?<hashcode2>%{DATA})(?<hash_close>\\])"}, "payload_field": "payload", "pattern": "^(?<pri><\\d+>)(?<timestamp>[A-Z][a-z]{2} +\\d{1,2} \\d{4} \\d{2}:\\d{2}:\\d{2})(?<timestamp_host_sep> )(?<host>\\S+)(?<host_payload_sep> : )(?<payload>.*)$"}}
+MODEL: My earlier patterns wrongly assumed a space after `<132>` — there is none. Let me test the corrected envelope plus a fully-delimited nested payload.
+BATCH results=5
+  sample=1 outcome=matched full=True covered=192/192
+  sample=2 outcome=matched full=True covered=194/194
+  sample=3 outcome=matched full=True covered=193/193
+  sample=4 outcome=matched full=True covered=193/193
+  sample=5 outcome=matched full=True covered=195/195
+MODEL: All five observations now match with `full_coverage=true` at both the envelope level and the nested payload level.
+
+```json
+{
+  "spec": {
+    "kind": "syslog",
+    "pattern": "^(?<pri><\\d+>)(?<timestamp>[A-Z][a-z]{2} +\\d{1,2} \\d{4} \\d{2}:\\d{2}:\\d{2})(?<timestamp_host_sep> )(?<host>\\S+)(?<host_payload_sep> : )(?<payload>.*)$",
+    "payload_field": "payload",
+    "payload": {
+      "kind": "grok",
+      "pattern": "(?<tag_prefix>%)%{CISCOTAG:ciscotag}(?<tag_colon>: )(?<message_keyword>access-list)(?<keyword_sep> )(?<policy_id>%{NOTSPACE})(?<ws_action> )(?<action>%{WORD})(?<ws_protocol> )(?<protocol>%{WORD})(?<ws_src> )(?<src_interface>[^/]+)(?<src_slash>/)(?<src_ip>%{IP})(?<src_port_open>\\()(?<src_port>%{INT})(?<src_port_close>\\))(?<arrow> -> )(?<dst_interface>[^/]+)(?<dst_slash>/)(?<dst_ip>%{IP})(?<dst_port_open>\\()(?<dst_port>%{INT})(?<dst_port_close>\\))(?<hitcnt_label> hit-cnt )(?<hit_count>%{INT})(?<ws_interval> )(?<interval>%{CISCO_INTERVAL})(?<ws_hash> )(?<hash_open>\\[)(?<hashcode1>%{DATA})(?<hash_sep>, )(?<hashcode2>%{DATA})(?<hash_close>\\])"
+    }
+  },
+  "interpretation": "Каждая строка — сообщение сетевого экрана (тег сообщения ASA-4-106100, т.е. severity 4/warning, код 106100) о срабатывании правила доступа: действие 'denied' для протокола tcp по списку доступа с идентификатором CSM_FW_ACL_ (в последней строке — acl-global). Событие зафиксировано на устройстве с адресом 10.11.200.67 (первые четыре строки, 12 Feb 2023 13:00:30) и на 10.10.124.188 (13:20:42). Отправитель указан как интерфейс/узел Outside (outside) с адресом 131.9.85.43 (182.67.171.242, 68.48.233.178, 71.90.84.226, 1.10.231.61) и портом 14015 (46594), получатель — интерфейс/узел PUB_DMZ (entportal-qa-vip) с адресом 191.189.210.52 (215.75.79.189, 157.172.24.53, 138.21.207.208, 99.19.59.214) и портом 22 (13443). В счётчике указан hit-cnt 1 и признак 'first hit', затем два хекс-значения в скобках (например 0x6921d058, 0x00000000) — вероятно внутренние идентификаторы/хэши записи о потоке. Результат события: соединение отклонено правилом; доставки трафика, судя по записи, не произошло. Неопределённости: направление трафика выводится только из формы 'src -> dst'; имена интерфейсов (Outside, PUB_DMZ, outside, entportal-qa-vip) не доказывают зон доверия; семантика двух хекс-кодов не подтверждена; сессия/пользователь в этих строках отсутствуют.",
+  "parser_description": "Двухуровневый ParserSpec: внешний kind=syslog с явным шаблоном (template через pattern), вложенный payload разбирается grok-паттерном. Envelope (обязательные части, без пробела между PRI и датой): (?<pri><\\d+>) — syslog PRI в угловых скобках (литералы '<' и '>' внутри захвата); сразу за ним (?<timestamp>[A-Z][a-z]{2} +\\d{1,2} \\d{4} \\d{2}:\\d{2}:\\d{2}) — трёхбуквенный месяц, день, четырёхзначный год и время HH:MM:SS; затем (?<timestamp_host_sep> ) — одиночный пробел-разделитель (захватывается отдельным терминальным полем); (?<host>\\S+) — адрес/имя узла-источника; (?<host_payload_sep> : ) — разделитель ' : ' из пробела, двоеточия и пробела (захватывается); (?<payload>.*) — остаток строки до конца, передаётся в payload_field=payload. Вложенный grok описывает тело сообщения целиком, все разделители и структурные литералы тоже в захватах: (?<tag_prefix>%) — знак процента перед тегом; %{CISCOTAG:ciscotag} — тег вида FAMILY-severity-msgid (например ASA-4-106100), берётся готовый registry-паттерн; (?<tag_colon>: ) — двоеточие с пробелом; (?<message_keyword>access-list) — фиксированное ключевое слово сообщения; (?<keyword_sep> ) — пробел; (?<policy_id>%{NOTSPACE}) — идентификатор ACL (может содержать дефисы/подчёркивания); (?<ws_action> ) + (?<action>%{WORD}) — действие (denied и подобные); (?<ws_protocol> ) + (?<protocol>%{WORD}) — протокол; (?<ws_src> ) — пробел перед источником; далее пара 'интерфейс/адрес(порт)' для источника: (?<src_interface>[^/]+) + (?<src_slash>/) + (?<src_ip>%{IP}) + (?<src_port_open>\\() + (?<src_port>%{INT}) + (?<src_port_close>\\)); (?<arrow> -> ) — разделитель ' -> '; такая же пара для получателя: (?<dst_interface>[^/]+) + (?<dst_slash>/) + (?<dst_ip>%{IP}) + (?<dst_port_open>\\() + (?<dst_port>%{INT}) + (?<dst_port_close>\\)); (?<hitcnt_label> hit-cnt ) — текстовая метка с окружающими пробелами; (?<hit_count>%{INT}) — счётчик попаданий; (?<ws_interval> ) — пробел; (?<interval>%{CISCO_INTERVAL}) — 'first hit' либо '<N>-second interval' (registry-паттерн); (?<ws_hash> ) — пробел; (?<hash_open>\\[) — '['; (?<hashcode1>%{DATA}) — первое хекс-значение; (?<hash_sep>, ) — ', '; (?<hashcode2>%{DATA}) — второе хекс-значение; (?<hash_close>\\]) — ']'. Вариативных частей в наблюдаемых строках нет; не покрыты редкие варианты того же сообщения с суффиксом '(fwuser)' после портов, без года в отметке времени и с 'N-second interval'. Обязательные поля: PRI, timestamp, host, host_payload_sep, тег, keyword, policy_id, action, protocol, оба endpoint'а с IP и портом, hit_count, interval и пара хекс-кодов в скобках.",
+  "based_on": null
+}
+```
+STRUCTURED: {"spec": {"kind": "syslog", "pattern": "^(?<pri><\\d+>)(?<timestamp>[A-Z][a-z]{2} +\\d{1,2} \\d{4} \\d{2}:\\d{2}:\\d{2})(?<timestamp_host_sep> )(?<host>\\S+)(?<host_payload_sep> : )(?<payload>.*)$", "payload_field": "payload", "payload": {"kind": "grok", "pattern": "(?<tag_prefix>%)%{CISCOTAG:ciscotag}(?<tag_colon>: )(?<message_keyword>access-list)(?<keyword_sep> )(?<policy_id>%{NOTSPACE})(?<ws_action> )(?<action>%{WORD})(?<ws_protocol> )(?<protocol>%{WORD})(?<ws_src> )(?<src_interface>[^/]+)(?<src_slash>/)(?<src_ip>%{IP})(?<src_port_open>\\()(?<src_port>%{INT})(?<src_port_close>\\))(?<arrow> -> )(?<dst_interface>[^/]+)(?<dst_slash>/)(?<dst_ip>%{IP})(?<dst_port_open>\\()(?<dst_port>%{INT})(?<dst_port_close>\\))(?<hitcnt_label> hit-cnt )(?<hit_count>%{INT})(?<ws_interval> )(?<interval>%{CISCO_INTERVAL})(?<ws_hash> )(?<hash_open>\\[)(?<hashcode1>%{DATA})(?<hash_sep>, )(?<hashcode2>%{DATA})(?<hash_close>\\])"}}, "interpretation": "Каждая строка — сообщение межсетевого экрана (тег ASA-4-106100, то есть severity 4/warning, код 106100) о срабатывании правила доступа: действие denied для протокола tcp по списку доступа CSM_FW_ACL_ (в последней строке — acl-global). Событие зафиксировано на узле 10.11.200.67 в 12 Feb 2023 13:00:30 (первые четыре строки) и на узле 10.10.124.188 в 13:20:42. Источник обозначен как интерфейс Outside (outside) с адресом 131.9.85.43 (182.67.171.242, 68.48.233.178, 71.90.84.226, 1.10.231.61) и портом 14015 (46594), получатель — интерфейс PUB_DMZ (entportal-qa-vip) с адресом 191.189.210.52 (215.75.79.189, 157.172.24.53, 138.21.207.208, 99.19.59.214) и портом 22 (13443). В счётчике указаны hit-cnt 1 и признак first hit, затем два шестнадцатеричных значения в скобках (например 0x6921d058, 0x00000000) — вероятно внутренние идентификаторы записи о потоке. Итог события: соединение отклонено правилом; доставки трафика, судя по записи, не произошло. Неопределённости: направление трафика выводится только из формы src -> dst; имена интерфейсов не доказывают зон доверия; семантика двух шестнадцатеричных кодов не подтверждена; сведения о сессии или пользователе в этих строках отсутствуют.", "parser_description": "Двухуровневый ParserSpec: внешний kind=syslog с явным шаблоном (template через pattern), вложенный payload разбирается grok-паттерном. Envelope: (?<pri><\\d+>) — syslog PRI в угловых скобках (литералы < и > внутри захвата); сразу за ним, без пробела, (?<timestamp>[A-Z][a-z]{2} +\\d{1,2} \\d{4} \\d{2}:\\d{2}:\\d{2}) — трёхбуквенный месяц, день, четырёхзначный год и время HH:MM:SS; затем (?<timestamp_host_sep> ) — одиночный пробел-разделитель (захватывается отдельным терминальным полем); (?<host>\\S+) — адрес или имя узла-источника; (?<host_payload_sep> : ) — разделитель «пробел-двоеточие-пробел» (захватывается); (?<payload>.*) — остаток строки, передаётся в payload_field=payload. Вложенный grok описывает тело сообщения целиком, все разделители и литералы также в захватах: (?<tag_prefix>%) — знак процента перед тегом; %{CISCOTAG:ciscotag} — тег вида FAMILY-severity-msgid (ASA-4-106100) из registry; (?<tag_colon>: ) — двоеточие с пробелом; (?<message_keyword>access-list) — фиксированное ключевое слово сообщения; (?<keyword_sep> ) — пробел; (?<policy_id>%{NOTSPACE}) — идентификатор ACL (может содержать дефисы и подчёркивания); (?<ws_action> ) и (?<action>%{WORD}) — действие (denied и подобные); (?<ws_protocol> ) и (?<protocol>%{WORD}) — протокол; (?<ws_src> ) — пробел перед источником; далее пара «интерфейс/адрес(порт)» источника: (?<src_interface>[^/]+), (?<src_slash>/), (?<src_ip>%{IP}), (?<src_port_open>\\() , (?<src_port>%{INT}), (?<src_port_close>\\)); (?<arrow> -> ) — разделитель стрелки; такая же пара для получателя: (?<dst_interface>[^/]+), (?<dst_slash>/), (?<dst_ip>%{IP}), (?<dst_port_open>\\() , (?<dst_port>%{INT}), (?<dst_port_close>\\)); (?<hitcnt_label> hit-cnt ) — текстовая метка с окружающими пробелами; (?<hit_count>%{INT}) — счётчик попаданий; (?<ws_interval> ) — пробел; (?<interval>%{CISCO_INTERVAL}) — first hit либо <N>-second interval (registry-паттерн); (?<ws_hash> ) — пробел; (?<hash_open>\\[) — открывающая скобка; (?<hashcode1>%{DATA}) — первое шестнадцатеричное значение; (?<hash_sep>, ) — запятая с пробелом; (?<hashcode2>%{DATA}) — второе шестнадцатеричное значение; (?<hash_close>\\]) — закрывающая скобка. Вариативных частей в наблюдаемых строках нет; не покрыты редкие варианты того же сообщения с суффиксом (fwuser) после портов, без года в отметке времени и с N-second interval. Обязательные поля: PRI, timestamp, host, host_payload_sep, тег, keyword, policy_id, action, protocol, оба endpoint'а с IP и портом, hit_count, interval и пара шестнадцатеричных кодов в скобках.", "based_on": null}
+TOOL search_grok: {"query": "Cisco ASA syslog header priority timestamp optional host payload ASA message ID severity source destination port access-group"}
+TOOL search_parsers: {"query": "syslog priority timestamp optional hostname Cisco ASA %ASA severity message id Deny tcp src iface IP/port dst iface IP/port by access-group quoted name hex codes"}
+SEARCH count=110
+SEARCH count=1
+TOOL execute_grok: {"spec": {"kind": "grok", "pattern": "^(?<pri><%{POSINT}>)(?<timestamp>%{CISCOTIMESTAMP})(?:(?<host_sep> )(?<host>%{IP})(?<host_suffix_sep> ))?(?<payload_sep>: )(?<payload>%{CISCOFW106023})$", "payload_field": "payload", "payload": {"kind": "grok", "pattern": "%{CISCOFW106023}", "payload_field": null, "payload": null, "options": {}}, "options": {}}}
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/155
+  sample=2 outcome=no_match full=False covered=0/156
+  sample=3 outcome=no_match full=False covered=0/153
+  sample=4 outcome=no_match full=False covered=0/154
+  sample=5 outcome=no_match full=False covered=0/171
+TOOL execute_grok: {"spec": {"kind": "grok", "pattern": "^(?<pri><%{POSINT}>)(?<timestamp>%{CISCOTIMESTAMP})(?:(?<host_sep> )(?<host>%{IP})(?<host_suffix_sep> ))?(?<payload_sep>: )(?<payload>.*)$", "payload_field": "payload", "payload": null, "options": {}}}
+BATCH results=5
+  sample=1 outcome=matched full=True covered=155/155
+  sample=2 outcome=matched full=True covered=156/156
+  sample=3 outcome=matched full=True covered=153/153
+  sample=4 outcome=matched full=True covered=154/154
+  sample=5 outcome=matched full=True covered=171/171
+TOOL execute_grok: {"spec": {"kind": "grok", "pattern": "^(?<pri><%{POSINT}>)(?<timestamp>%{CISCOTIMESTAMP})(?:(?<host_sep> )(?<host>%{IP})(?<host_suffix_sep> ))?(?<payload_sep>: )(?<payload>.*)$", "payload_field": "payload", "payload": {"kind": "grok", "pattern": "^(?<tag_prefix>%)%{CISCOTAG:ciscotag}(?<tag_colon>: )(?<rest>.*)$", "payload_field": null, "payload": null, "options": {}}, "options": {}}}
+BATCH results=5
+  sample=1 outcome=matched full=True covered=155/155
+  sample=2 outcome=matched full=True covered=156/156
+  sample=3 outcome=matched full=True covered=153/153
+  sample=4 outcome=matched full=True covered=154/154
+  sample=5 outcome=matched full=True covered=171/171
+TOOL execute_grok: {"spec": {"kind": "grok", "pattern": "^(?<pri><%{POSINT}>)(?<timestamp>%{CISCOTIMESTAMP})(?:(?<host_sep> )(?<host>%{IP})(?<host_suffix_sep> ))?(?<payload_sep>: )(?<payload>.*)$", "payload_field": "payload", "payload": {"kind": "grok", "pattern": "^(?<tag_prefix>%)%{CISCOTAG:ciscotag}(?<tag_colon>: )%{CISCOFW106023}$", "payload_field": null, "payload": null, "options": {}}, "options": {}}}
+BATCH results=5
+  sample=1 outcome=matched full=False covered=116/155
+  sample=2 outcome=matched full=False covered=117/156
+  sample=3 outcome=matched full=False covered=114/153
+  sample=4 outcome=matched full=False covered=115/154
+  sample=5 outcome=matched full=False covered=132/171
+TOOL execute_grok: {"spec": {"kind": "grok", "pattern": "^(?<pri><%{POSINT}>)(?<timestamp>%{CISCOTIMESTAMP})(?:(?<host_sep> )(?<host>%{IP})(?<host_suffix_sep> ))?(?<payload_sep>: )(?<payload>.*)$", "payload_field": "payload", "payload": {"kind": "grok", "pattern": "^(?<tag_prefix>%)(?<ciscotag>%{CISCOTAG})(?<tag_colon>: )(?<action>%{CISCO_ACTION})(?<action_protocol_sep> )(?<protocol>%{WORD})(?<src_label> src )(?<src_interface>[^:]+)(?<src_iface_sep>:)(?<src_ip>%{IP})(?<src_port_sep>/)(?<src_port>%{INT})(?<dst_label> dst )(?<dst_interface>[^:]+)(?<dst_iface_sep>:)(?<dst_ip>%{IP})(?<dst_port_sep>/)(?<dst_port>%{INT})(?<access_group_label> by access-group )(?<policy_quote_open>\")(?<policy_id>[^\"]+)(?<policy_quote_close>\")(?<hash_open> \\[)(?<hashcode1>[^,\\]]+)(?<hash_sep>, )(?<hashcode2>[^\\]]+)(?<hash_close>\\])$", "payload_field": null, "payload": null, "options": {}}, "options": {}}}
+BATCH results=5
+  sample=1 outcome=matched full=True covered=155/155
+  sample=2 outcome=matched full=True covered=156/156
+  sample=3 outcome=matched full=True covered=153/153
+  sample=4 outcome=matched full=True covered=154/154
+  sample=5 outcome=matched full=True covered=171/171
+TOOL parse_syslog: {"spec": {"kind": "syslog", "pattern": "^(?<pri><%{POSINT}>)(?<timestamp>%{CISCOTIMESTAMP})(?:(?<host_sep> )(?<host>%{IP})(?<host_suffix_sep> ))?(?<payload_sep>: )(?<payload>.*)$", "payload_field": "payload", "payload": {"kind": "grok", "pattern": "^(?<tag_prefix>%)(?<ciscotag>%{CISCOTAG})(?<tag_colon>: )(?<action>%{CISCO_ACTION})(?<action_protocol_sep> )(?<protocol>%{WORD})(?<src_label> src )(?<src_interface>[^:]+)(?<src_iface_sep>:)(?<src_ip>%{IP})(?<src_port_sep>/)(?<src_port>%{INT})(?<dst_label> dst )(?<dst_interface>[^:]+)(?<dst_iface_sep>:)(?<dst_ip>%{IP})(?<dst_port_sep>/)(?<dst_port>%{INT})(?<access_group_label> by access-group )(?<policy_quote_open>\")(?<policy_id>[^\"]+)(?<policy_quote_close>\")(?<hash_open> \\[)(?<hashcode1>[^,\\]]+)(?<hash_sep>, )(?<hashcode2>[^\\]]+)(?<hash_close>\\])$", "payload_field": null, "payload": null, "options": {}}, "options": {}}}
+BATCH results=5
+  sample=1 outcome=no_match full=False covered=0/155
+  sample=2 outcome=no_match full=False covered=0/156
+  sample=3 outcome=no_match full=False covered=0/153
+  sample=4 outcome=no_match full=False covered=0/154
+  sample=5 outcome=no_match full=False covered=0/171
+MODEL: {"spec":{"kind":"grok","pattern":"^(?<pri><%{POSINT}>)(?<timestamp>%{CISCOTIMESTAMP})(?:(?<host_sep> )(?<host>%{IP})(?<host_suffix_sep> ))?(?<payload_sep>: )(?<payload>.*)$","payload_field":"payload","payload":{"kind":"grok","pattern":"^(?<tag_prefix>%)(?<ciscotag>%{CISCOTAG})(?<tag_colon>: )(?<action>%{CISCO_ACTION})(?<action_protocol_sep> )(?<protocol>%{WORD})(?<src_label> src )(?<src_interface>[^:]+)(?<src_iface_sep>:)(?<src_ip>%{IP})(?<src_port_sep>/)(?<src_port>%{INT})(?<dst_label> dst )(?<dst_interface>[^:]+)(?<dst_iface_sep>:)(?<dst_ip>%{IP})(?<dst_port_sep>/)(?<dst_port>%{INT})(?<access_group_label> by access-group )(?<policy_quote_open>\")(?<policy_id>[^\"]+)(?<policy_quote_close>\")(?<hash_open> \\[)(?<hashcode1>[^,\\]]+)(?<hash_sep>, )(?<hashcode2>[^\\]]+)(?<hash_close>\\])$","payload_field":null,"payload":null,"options":{}},"options":{}},"interpretation":"Пять строк описывают события фильтрации трафика. В каждой строке тег ciscotag равен ASA-4-106023, действие action — Deny, протокол protocol — tcp. Первые четыре события имеют timestamp Feb 12 2023 13:21:55; в них нет отдельного host в envelope. Источник указан как интерфейс VQE#2-Lab с адресами 13.253.52.235, 189.189.140.254, 2.23.119.60 и 46.128.33.16, во всех четырёх случаях с портом 55896. Назначение — интерфейс outside с адресами 77.53.224.176, 14.93.99.183, 155.101.53.98 и 106.72.121.32, во всех случаях с портом 25000. Правило доступа указано как access-group \"VQE#2-Lab\"; в конце записаны hash-подобные значения 0x0 и 0x0. Пятое событие имеет timestamp Mar 13 2023 18:13:23 и host 10.10.124.188 в envelope; источник — inside:162.124.242.221/62391, назначение — outside:237.54.9.164/7680, access-group \"inside\", hash-подобные значения 0xb9ad77a1 и 0x0. По наблюдаемым полям результат события — отказ в передаче пакета/соединения: действие Deny, поэтому трафик, вероятно, был заблокирован правилом доступа. Участники — отправитель, получатель и межсетевой экран, сформировавший запись. Неопределённости: для первых четырёх строк host не указан, поэтому конкретный узел-источник syslog-записи по envelope не установлен; для пятой строки 10.10.124.188 является host из envelope, но не доказано, что это именно адрес интерфейса, участвующего в соединении; значения хешей и точная семантика имён интерфейсов не подтверждены; часовой пояс timestamp не указан.","parser_description":"Двухуровневый grok ParserSpec. Внешний grok описывает syslog-подобный envelope с PRI, timestamp, необязательным IPv4-host и payload: ^(?<pri><%{POSINT}>) захватывает PRI вместе с угловыми скобками; (?<timestamp>%{CISCOTIMESTAMP}) — трёхбуквенный месяц, день, год и время; далее необязательная группа (?:(?<host_sep> )(?<host>%{IP})(?<host_suffix_sep> ))? захватывает пробел перед host, сам IPv4-host и пробел после него; затем (?<payload_sep>: ) захватывает двоеточие с пробелом; (?<payload>.*) — весь остаток строки. Таким образом поддерживаются два варианта header: без host, когда после timestamp сразу идёт \": \", и с host, когда между timestamp и payload есть \" host : \". Все разделители envelope захвачены отдельными терминальными полями. Payload_field=payload передаёт остаток во вложенный grok. Вложенный payload разбирает сообщение целиком: tag_prefix=\% ; ciscotag=%{CISCOTAG} для тега вида FAMILY-severity-message_id; tag_colon=\": \"; action=%{CISCO_ACTION}; action_protocol_sep=пробел; protocol=%{WORD}; src_label=\" src \"; src_interface=[^:]+ ; src_iface_sep=\":\" ; src_ip=%{IP}; src_port_sep=\"/\" ; src_port=%{INT}; dst_label=\" dst \"; dst_interface=[^:]+ ; dst_iface_sep=\":\" ; dst_ip=%{IP}; dst_port_sep=\"/\" ; dst_port=%{INT}; access_group_label=\" by access-group \"; policy_quote_open и policy_quote_close захватывают кавычки; policy_id=[^\"]+ ; hash_open=\" [\"; hashcode1=[^,\\]]+ ; hash_sep=\", \"; hashcode2=[^\\]]+ ; hash_close=\"]\". Все литералы, разделители, кавычки и скобки являются терминальными захватами. Обязательные части payload: тег, действие, протокол, исходный и целевой интерфейсы, IP-адреса и порты, текст access-group, имя policy_id и два значения в квадратных скобках. Необязательна только часть envelope с host. Вариативные значения полей не зафиксированы как литералы.","based_on":null}

@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "patterns": [
+    {
+      "name": "CISCO_ASA_106023_BODY",
+      "pattern": "(?<action>%{WORD})(?<action_sep> )(?<protocol>%{WORD})(?<src_sep> src )(?<src_interface>[^:/ ]+)(?<src_iface_sep>:)(?<src_ip>%{IP})(?<src_port_sep>/)(?<src_port>%{INT})(?<dst_sep> dst )(?<dst_interface>[^:/ ]+)(?<dst_iface_sep>:)(?<dst_ip>%{IP})(?<dst_port_sep>/)(?<dst_port>%{INT})(?<policy_sep> by access-group \")(?<policy_id>[^\"]+)(?<policy_quote>\")(?<hash_open> \\[)(?<hashcode1>[^,\\]]+)(?<hash_sep>, )(?<hashcode2>[^\\]]+)(?<hash_close>\\])",
+      "description": "Full-coverage тело сообщения Cisco ASA с тегом 106023: вердикт, протокол, src-интерфейс:IP/порт, dst-интерфейс:IP/порт, имя access-group в кавычках и два хеш-кода в квадратных скобках. Каждый пробел, двоеточие, слэш, кавычка, открывающая скобка с пробелом, запятая и закрывающая скобка вынесены в отдельные именованные captures, поэтому каждый байт тела покрыт.",
+      "purpose": "Переиспользуемый вложенный Grok-элемент для payload ASA-106023; применяется после отдельного разбора префикса %ASA-severity-msgid и позволяет построить full_coverage ParserSpec.",
+      "tags": [
+        "cisco",
+        "asa",
+        "firewall",
+        "106023",
+        "deny",
+        "access-group",
+        "src",
+        "dst",
+        "full-coverage",
+        "payload"
+      ],
+      "examples": [
+        "Deny tcp src VQE#2-Lab:13.253.52.235/55896 dst outside:77.53.224.176/25000 by access-group \"VQE#2-Lab\" [0x0, 0x0]",
+        "Deny tcp src inside:162.124.242.221/62391 dst outside:237.54.9.164/7680 by access-group \"inside\" [0xb9ad77a1, 0x0]"
+      ],
+      "non_examples": [
+        "access-list acl denied tcp Outside/131.9.85.43(14015) -> PUB_DMZ/191.189.210.52(22) hit-cnt 1 first hit [0x6921d058, 0x00000000]",
+        "Deny inbound tcp from 10.0.0.1/1234 to 10.0.0.2/80 flags SYN on interface outside"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CISCO_ASA_106023_EXT_BODY",
+      "pattern": "(?<action>%{WORD})(?<action_sep> )(?<protocol_part>(?<protocol_kw>protocol)(?<protocol_number> %{INT})|(?<protocol_name>[A-Za-z]+))(?<src_sep> src )(?<src_interface>[^:/ ]+)(?<src_iface_sep>:)(?<src_ip>%{IP})(?<src_port_part>/%{INT})?(?<dst_sep> dst )(?<dst_interface>[^:/ ]+)(?<dst_iface_sep>:)(?<dst_ip>%{IP})(?<dst_port_part>/%{INT})?(?<policy_sep> by access-group \\\")(?<policy_id>[^\\\"]+)(?<policy_quote>\\\")(?<hash_part>(?<hash_open> \\[)(?<hashcode1>[^,\\]]+)(?<hash_sep>, )(?<hashcode2>[^\\]]+)(?<hash_close>\\]))?",
+      "description": "Full-coverage тело deny-сообщения Cisco ASA/PIX с идентификатором 106023. Разбирает вердикт, протокол в одном из двух вариантов: либо литерал 'protocol' и числовой номер после пробела, либо символьное имя протокола; затем ' src ', интерфейс/зону источника, двоеточие, IP-адрес источника и необязательный суффикс '/порт'; затем ' dst ', интерфейс/зону назначения, двоеточие, IP-адрес назначения и необязательный суффикс '/порт'; затем ' by access-group \"<имя>\"' и необязательный хвост ' [<hash1>, <hash2>]'. Каждый байт, включая пробелы, двоеточия, слэши, кавычки, квадратные скобки и запятую, входит в именованные captures или в необязательный hash_part. Паттерн не включает префикс '%ASA/PIX-severity-msgid:' и предназначен для вложенного применения после отдельного разбора тега.",
+      "purpose": "Переиспользуемый Grok-элемент для payload ASA/PIX-106023, включая варианты без портов (например, protocol 47), с портами и как с хвостом хешей, так и без него. Применяется внутри внешнего syslog-подобного envelope-парсера для получения full_coverage.",
+      "tags": [
+        "cisco",
+        "asa",
+        "pix",
+        "firewall",
+        "106023",
+        "deny",
+        "protocol",
+        "src",
+        "dst",
+        "access-group",
+        "optional-port",
+        "optional-hash",
+        "full-coverage",
+        "payload"
+      ],
+      "examples": [
+        "Deny protocol 47 src outside:132.219.121.176 dst dmz-1:241.117.15.217 by access-group \"outside_access_in\" [0x0, 0x0]",
+        "Deny tcp src inside:116.31.220.11/61449 dst outside:13.220.35.77/7680 by access-group \"inside\"",
+        "Deny tcp src VQE#2-Lab:13.253.52.235/55896 dst outside:77.53.224.176/25000 by access-group \"VQE#2-Lab\" [0x0, 0x0]"
+      ],
+      "non_examples": [
+        "access-list acl denied tcp Outside/131.9.85.43(14015) -> PUB_DMZ/191.189.210.52(22) hit-cnt 1 first hit [0x6921d058, 0x00000000]",
+        "Deny inbound tcp from 10.0.0.1/1234 to 10.0.0.2/80 flags SYN on interface outside",
+        "Deny tcp src inside:1.2.3.4/1234 dst outside:5.6.7.8/80"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CISCO_ASA_106023_ICMP_BODY",
+      "pattern": "(?<action>[A-Za-z]+)(?<action_sep> )(?<protocol>[A-Za-z]+)(?<src_sep> src )(?<src_interface>[^: ]+)(?<src_iface_sep>:)(?<src_ip>%{IP})(?<dst_sep> dst )(?<dst_interface>[^: ]+)(?<dst_iface_sep>:)(?<dst_ip>%{IP})(?<icmp_open> \\()(?<type_kw>type )(?<icmp_type>\\d+)(?<icmp_sep>, )(?<code_kw>code )(?<icmp_code>\\d+)(?<icmp_close>\\))(?<policy_sep> by access-group \")(?<policy_id>[^\"]+)(?<policy_quote>\")(?<hash_open> \\[)(?<hashcode1>[^,\\]]+)(?<hash_sep>, )(?<hashcode2>[^\\]]+)(?<hash_close>\\])",
+      "description": "Тело deny-сообщения ASA-106023 для ICMP без портов: вердикт, протокол, src-интерфейс:IP, dst-интерфейс:IP, блок '(type N, code N)', затем 'by access-group \"<name>\"' и два хеш-кода в квадратных скобках. Каждый пробел, двоеточие, скобка, кавычка и запятая вынесены в отдельные именованные captures, поэтому каждый байт тела покрыт.",
+      "purpose": "Переиспользуемый вложенный Grok-элемент для payload ASA-106023 в варианте без портов (ICMP с type/code); применяется после отдельного разбора тега %ASA-severity-msgid и даёт full_coverage.",
+      "tags": [
+        "cisco",
+        "asa",
+        "firewall",
+        "106023",
+        "deny",
+        "icmp",
+        "src",
+        "dst",
+        "access-group",
+        "full-coverage",
+        "payload"
+      ],
+      "examples": [
+        "Deny icmp src dmz-1:236.160.249.1 dst outside:234.65.116.28 (type 3, code 3) by access-group \"dmz_access_in\" [0x0, 0x0]",
+        "Deny icmp src inside:10.1.1.5 dst outside:192.0.2.7 (type 8, code 0) by access-group \"acl_out\" [0x1a2b3c, 0x0]"
+      ],
+      "non_examples": [
+        "Deny tcp src dmz-1:236.160.249.1/1234 dst outside:234.65.116.28/80 by access-group \"dmz_access_in\" [0x0, 0x0]",
+        "access-list dmz_access_in denied icmp dmz-1/236.160.249.1(0) -> outside/234.65.116.28(0) hit-cnt 1 first hit [0x0, 0x0]"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CISCO_ASA_106023_ICMP_BODY_OPT_HASH",
+      "pattern": "(?<action>[A-Za-z]+)(?<action_sep> )(?<protocol>[A-Za-z]+)(?<src_sep> src )(?<src_interface>[^: ]+)(?<src_iface_sep>:)(?<src_ip>%{IP})(?<dst_sep> dst )(?<dst_interface>[^: ]+)(?<dst_iface_sep>:)(?<dst_ip>%{IP})(?<icmp_open> \\()(?<type_kw>type )(?<icmp_type>\\d+)(?<icmp_sep>, )(?<code_kw>code )(?<icmp_code>\\d+)(?<icmp_close>\\))(?<policy_sep> by access-group \")(?<policy_id>[^\"]+)(?<policy_quote>\")(?<hash_part>(?<hash_open> \\[)(?<hashcode1>[^,\\]]+)(?<hash_sep>, )(?<hashcode2>[^\\]]+)(?<hash_close>\\]))?",
+      "description": "Тело deny-сообщения Cisco ASA/PIX с идентификатором 106023 в варианте ICMP без портов: вердикт (action), протокол, затем ' src ' + интерфейс/зона источника, двоеточие и IP источника, затем ' dst ' + интерфейс/зона назначения, двоеточие и IP назначения, затем обязательный блок '(type N, code N)' в круглых скобках, затем ' by access-group \"<name>\"' с именем политики в кавычках и НЕОБЯЗАТЕЛЬНЫЙ хвост ' [<hash1>, <hash2>]' в квадратных скобках. В отличие от CISCO_ASA_106023_ICMP_BODY хвост с хешами здесь опционален (весь hash_part — группа с '?'), поэтому элемент покрывает как записи с двумя хеш-кодами, так и записи, оканчивающиеся сразу после закрывающей кавычки имени access-group. Каждый байт, включая пробелы, двоеточия, круглые и квадратные скобки, запятую и кавычки, входит в именованные captures; элемент не включает префикс '%ASA/PIX-severity-msgid:' и предполагает вложенное применение после отдельного разбора тега и syslog-конверта.",
+      "purpose": "Переиспользуемый Grok-элемент для payload ASA/PIX-106023 с ICMP (type/code), где завершающий блок хешей '[h1, h2]' может присутствовать или отсутствовать; позволяет получить full_coverage без подгонки под конкретную строку.",
+      "tags": [
+        "cisco",
+        "asa",
+        "pix",
+        "firewall",
+        "106023",
+        "deny",
+        "icmp",
+        "src",
+        "dst",
+        "access-group",
+        "optional-hash",
+        "type-code",
+        "full-coverage",
+        "payload"
+      ],
+      "examples": [
+        "Deny icmp src outside:101.77.108.9 dst signal:209.244.189.148 (type 8, code 0) by access-group \"outside\"",
+        "Deny icmp src dmz-1:236.160.249.1 dst outside:234.65.116.28 (type 3, code 3) by access-group \"dmz_access_in\" [0x0, 0x0]"
+      ],
+      "non_examples": [
+        "Deny tcp src inside:162.124.242.221/62391 dst outside:237.54.9.164/7680 by access-group \"inside\"",
+        "access-list acl denied icmp Outside/131.9.85.43(0) -> PUB_DMZ/191.189.210.52(0) hit-cnt 1 first hit [0x6921d058, 0x00000000]",
+        "By access-group \"outside\" (Deny icmp src outside:1.1.1.1 dst inside:2.2.2.2)"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CISCO_ASA_106100_BODY",
+      "pattern": "(?<policy_kw>access-list )(?<policy_id>\\S+)(?<policy_id_sep> )(?<action>[A-Za-z]+)(?<action_sep> )(?<protocol>[A-Za-z]+)(?<protocol_sep> )(?<src_interface>[^/ ]+)(?<src_iface_sep>/)(?<src_ip>%{IP})(?<src_port_open>\\()(?<src_port>\\d+)(?<src_port_close>\\))(?<flow_arrow> -> )(?<dst_interface>[^/ ]+)(?<dst_iface_sep>/)(?<dst_ip>%{IP})(?<dst_port_open>\\()(?<dst_port>\\d+)(?<dst_port_close>\\))(?<hitcnt_sep_in> )(?<hitcnt_kw>hit-cnt)(?<hitcnt_sep_out> )(?<hit_count>\\d+)(?<interval_sep> )(?<interval>%{CISCO_INTERVAL})(?<hash_open> \\[)(?<hashcode1>[^,\\]]+)(?<hash_sep>, )(?<hashcode2>[^\\]]+)(?<hash_close>\\])",
+      "description": "Тело сообщения межсетевого экрана Cisco ASA с идентификатором 106100: элемент политики доступа (access-list), вердикт, протокол, затем пара src/dst в нотации интерфейс/IP(порт), разделённая стрелкой ' -> ', далее счётчик попаданий 'hit-cnt N', интервал CISCO_INTERVAL и два хеша в квадратных скобках. Все пробелы, слэши, круглые и квадратные скобки, стрелка и запятая вынесены в отдельные именованные captures, поэтому паттерн покрывает каждый байт своего участка без остатка.",
+      "purpose": "Переиспользуемый разбор тела deny-сообщений ASA-106100 (access-list denied <proto> iface/ip(port) -> iface/ip(port) hit-cnt N first hit [h1, h2]); используется как вложенный элемент внутри внешнего syslog/regex envelope-парсера.",
+      "tags": [
+        "cisco",
+        "asa",
+        "firewall",
+        "access-list",
+        "deny",
+        "106100",
+        "hit-cnt",
+        "interface",
+        "endpoint",
+        "full-coverage",
+        "payload"
+      ],
+      "examples": [
+        "access-list CSM_FW_ACL_ denied tcp Outside/131.9.85.43(14015) -> PUB_DMZ/191.189.210.52(22) hit-cnt 1 first hit [0x6921d058, 0x00000000]",
+        "access-list acl-global denied tcp outside/1.10.231.61(46594) -> entportal-qa-vip/99.19.59.214(13443) hit-cnt 1 first hit [0x7b71e4d1, 0x0]"
+      ],
+      "non_examples": [
+        "access-list acl for user 'user1' denied tcp Outside/1.2.3.4(1234) -> PUB_DMZ/5.6.7.8(80) hit-cnt 1 first hit [0x1, 0x0]",
+        "Deny inbound tcp from 10.0.0.1/1234 to 10.0.0.2/80 flags SYN on interface outside",
+        "%ASA-4-106023: Deny tcp src Outside:1.2.3.4/1234 dst PUB_DMZ:5.6.7.8/80 by access-group \"acl\" [0x1, 0x0]"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    }
+  ]
+}

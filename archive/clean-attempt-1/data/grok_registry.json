@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "patterns": [
+    {
+      "name": "CISCOFW106023_DELIMITED",
+      "pattern": "(?<tag_marker>%)%{CISCOTAG:ciscotag}(?<tag_colon>:)%{SPACE:after_tag}(?<action>%{CISCO_ACTION})(?<after_action> )%{WORD:protocol}(?<after_protocol> )(?<src_keyword>src)(?<after_src_keyword> )(?<src_interface>%{NOTSPACE})(?<src_interface_colon>:)(?<src_ip>%{IP})(?<src_port_slash>/)(?<src_port>%{INT})(?<before_dst_keyword> )(?<dst_keyword>dst)(?<after_dst_keyword> )(?<dst_interface>%{NOTSPACE})(?<dst_interface_colon>:)(?<dst_ip>%{IP})(?<dst_port_slash>/)(?<dst_port>%{INT})(?<before_by> )(?<by_keyword>by)(?<after_by> )(?<access_group_keyword>access-group)(?<after_access_group> )(?<policy_quote_open>\")(?<policy_id>[^\"]+)(?<policy_quote_close>\")(?<before_bracket> )(?<bracket_open>\\[)(?<hashcode1>[^,\\]]+)(?<hash_sep>,)(?<after_hash_sep> )(?<hashcode2>[^,\\]]+)(?<bracket_close>\\])",
+      "description": "Тело сообщения Cisco ASA %ASA-4-106023 (deny/allow с указанием access-group) с полным покрытием байтов. Захватываются: ведущий знак %, тег CISCOTAG (например ASA-4-106023), двоеточие после тега; действие из CISCO_ACTION, протокол; ключевые слова src и dst; интерфейсы источника и назначения как NOTSPACE; IP и порт источника и назначения с разделителями ':' и '/'; ключевые слова by access-group; имя политики в двойных кавычках; затем квадратные скобки с двумя hex-кодами через запятую и пробел. Все пробелы и структурные литералы вынесены в отдельные именованные группы.",
+      "purpose": "Переиспользуемый атомарный grok-элемент для тела syslog-сообщения Cisco ASA 106023, когда требуется full_coverage на уровне payload: интерфейсы, IP/порты, ACL и хеш-коды должны быть не только значениями, но и вкладками покрытия вместе с разделителями.",
+      "tags": [
+        "cisco",
+        "asa",
+        "firewall",
+        "106023",
+        "deny",
+        "access-group",
+        "acl",
+        "delimited",
+        "payload"
+      ],
+      "examples": [
+        "%ASA-4-106023: Deny tcp src VQE#2-Lab:13.253.52.235/55896 dst outside:77.53.224.176/25000 by access-group \"VQE#2-Lab\" [0x0, 0x0]",
+        "%ASA-4-106023: Deny tcp src inside:162.124.242.221/62391 dst outside:237.54.9.164/7680 by access-group \"inside\" [0xb9ad77a1, 0x0]"
+      ],
+      "non_examples": [
+        "%ASA-4-106100: access-list CSM_FW_ACL_ denied tcp outside/131.9.85.43(14015) -> PUB_DMZ/191.189.210.52(22) hit-cnt 1 first hit [0x6921d058, 0x00000000]",
+        "Deny tcp src inside:10.0.0.1/123 dst outside:1.1.1.1/80"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CISCOFW106100_DELIMITED",
+      "pattern": "(?<tag_marker>%)%{CISCOTAG:ciscotag}(?<tag_colon>:)%{SPACE:after_tag}(?<acl_keyword>access-list)%{SPACE:after_acl_keyword}%{NOTSPACE:policy_id}%{SPACE:after_policy_id}%{WORD:action}%{SPACE:after_action}%{WORD:protocol}%{SPACE:after_protocol}%{NOTSPACE:src_interface}(?<src_interface_sep>/)%{IP:src_ip}(?<src_port_open>\\()%{INT:src_port}(?<src_port_close>\\))%{SPACE:before_arrow}(?<arrow>->)%{SPACE:after_arrow}%{NOTSPACE:dst_interface}(?<dst_interface_sep>/)%{IP:dst_ip}(?<dst_port_open>\\()%{INT:dst_port}(?<dst_port_close>\\))%{SPACE:after_dst_port}(?<hit_cnt_keyword>hit-cnt)%{SPACE:after_hit_cnt}%{INT:hit_count}%{SPACE:after_hit_count}%{CISCO_INTERVAL:interval}%{SPACE:after_interval}(?<hash_open>\\[)%{DATA:hashcode1}(?<hash_sep>,)%{SPACE:after_hash_sep}%{DATA:hashcode2}(?<hash_close>\\])",
+      "description": "Тело сообщения %ASA-4-106100 (ASA access-list deny/allow hit) с явно захваченными разделителями: знак % и двоеточие после mnemonics-тега, ключевое слово access-list, имя ACL, действие, протокол, затем пары интерфейс/IP(порт) источника и назначения, разделённые стрелкой ->, далее hit-cnt, счётчик попаданий, интервал (first hit или N-second interval) и два hex-кода в квадратных скобках через запятую.",
+      "purpose": "Переиспользуемый синтаксический элемент для разбора тела сообщения Cisco ASA message id 106100 с полным покрытием байтов, когда требуется захватывать не только значения, но и структурные литералы и разделители.",
+      "tags": [
+        "cisco",
+        "asa",
+        "firewall",
+        "access-list",
+        "106100",
+        "hit-cnt",
+        "acl",
+        "denied",
+        "delimited"
+      ],
+      "examples": [
+        "%ASA-4-106100: access-list CSM_FW_ACL_ denied tcp Outside/131.9.85.43(14015) -> PUB_DMZ/191.189.210.52(22) hit-cnt 1 first hit [0x6921d058, 0x00000000]",
+        "%ASA-4-106100: access-list acl-global denied tcp outside/1.10.231.61(46594) -> entportal-qa-vip/99.19.59.214(13443) hit-cnt 1 first hit [0x7b71e4d1, 0x0]"
+      ],
+      "non_examples": [
+        "%ASA-6-302013: Built outbound TCP connection 12345 for outside:10.0.0.1/80 (10.0.0.1/80) to inside:10.0.0.2/54321 (10.0.0.2/54321)",
+        "access-list CSM_FW_ACL_ denied tcp 131.9.85.43(14015) -> 191.189.210.52(22)"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    }
+  ]
+}

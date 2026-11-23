@@ -1,0 +1,11 @@
+TOOL search_grok: {"query": "Cisco ASA syslog header facility severity timestamp hostname access-list denied tcp source interface IP port destination hit-cnt first hit hex"}
+TOOL search_parsers: {"query": "syslog envelope Cisco ASA firewall access-list denied tcp source interface/IP(port) -> destination interface/IP(port) hit-cnt first hit hexadecimal"}
+SEARCH count=80
+SEARCH count=0
+TOOL execute_grok: {"spec": {"kind": "grok", "pattern": "^<%{POSINT:syslog_pri}>%{CISCOTIMESTAMP:timestamp} %{IP:syslog_host} : %{GREEDYDATA:payload}$", "payload_field": "payload", "payload": {"kind": "grok", "pattern": "%%{CISCOTAG:ciscotag}: %{CISCOFW106100}"}}}
+BATCH results=5
+  sample=1 outcome=matched full=False covered=143/192
+  sample=2 outcome=matched full=False covered=145/194
+  sample=3 outcome=matched full=False covered=144/193
+  sample=4 outcome=matched full=False covered=144/193
+  sample=5 outcome=matched full=False covered=146/195

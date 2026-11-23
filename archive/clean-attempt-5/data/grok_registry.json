@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "patterns": [
+    {
+      "name": "CISCO_ICMP_TYPE_CODE",
+      "pattern": "\\(type %{INT:icmp_type}, code %{INT:icmp_code}\\)",
+      "description": "Круглые скобки с парой ICMP-атрибутов: литерал '(type ', целое число типа, литерал ', code ', целое число кода и закрывающая скобка ')'. Встречается в payload сообщений сетевых экранов при описании отклонённого/отброшенного ICMP-пакета.",
+      "purpose": "Атомарный переиспользуемый элемент для извлечения icmp_type и icmp_code из скобочной аннотации без дублирования литералов '(type ', ', code ' и ')' в каждом паттерне payload.",
+      "tags": [
+        "cisco",
+        "asa",
+        "firewall",
+        "icmp",
+        "icmp-type",
+        "icmp-code",
+        "parenthesized",
+        "deny"
+      ],
+      "examples": [
+        "(type 3, code 3)",
+        "(type 8, code 0)",
+        "(type 11, code 1)"
+      ],
+      "non_examples": [
+        "type 3, code 3",
+        "(type=3, code=3)",
+        "(icmp type 3, code 3)",
+        "(type 3; code 3)"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    },
+    {
+      "name": "CISCO_SECOND_INTERVAL",
+      "pattern": "%{INT}-second interval",
+      "description": "Числовой интервал в секундах, используемый в сообщениях сетевых экранов Cisco/PIX/ASA после счётчика hit-cnt: целое число, дефис, слово 'second', пробел и слово 'interval'.",
+      "purpose": "Атомарное переиспользуемое извлечение точной формы 'N-second interval' без захвата альтернативной формы 'first hit', которую содержит более широкий legacy-паттерн CISCO_INTERVAL.",
+      "tags": [
+        "cisco",
+        "pix",
+        "asa",
+        "firewall",
+        "hit-count",
+        "interval",
+        "second-interval"
+      ],
+      "examples": [
+        "300-second interval",
+        "60-second interval",
+        "3600-second interval"
+      ],
+      "non_examples": [
+        "first hit",
+        "300 second interval",
+        "300-seconds interval",
+        "300-second-interval",
+        "300-second interval extra"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    }
+  ]
+}
