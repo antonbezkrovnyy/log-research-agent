@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "patterns": [
+    {
+      "name": "CISCO_ICMP_TYPE_CODE",
+      "pattern": "(?<icmp_open> \\()(?<icmp_type_label>type )(?<icmp_type>%{INT})(?<icmp_comma>, )(?<icmp_code_label>code )(?<icmp_code>%{INT})(?<icmp_close>\\))",
+      "description": "Атомарный синтаксический элемент для ICMP-описания в Cisco/PIX/ASA firewall-логах: ведущий пробел, открывающая круглая скобка, литерал 'type ', целое число типа ICMP, запятая с пробелом, литерал 'code ', целое число кода ICMP и закрывающая круглая скобка. Все служебные символы и пробелы вынесены в именованные группы, чтобы элемент можно было встраивать в более крупный Grok-паттерн с полным покрытием.",
+      "purpose": "Переиспользование разбора фрагмента '(type <icmp_type>, code <icmp_code>)' в сообщениях Cisco PIX/ASA, в частности для событий фильтрации ICMP. Элемент атомарен и не включает action, протокол, адреса или имя access-group.",
+      "tags": [
+        "cisco",
+        "pix",
+        "asa",
+        "firewall",
+        "icmp",
+        "icmp_type",
+        "icmp_code",
+        "type_code",
+        "parenthetical"
+      ],
+      "examples": [
+        " (type 8, code 0)",
+        " (type 11, code 0)",
+        " (type 3, code 3)"
+      ],
+      "non_examples": [
+        "(type 8, code 0)",
+        " (type, code 0)",
+        " (type 8 code 0)",
+        " [type 8, code 0]"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    }
+  ]
+}
