@@ -1,0 +1,201 @@
+{
+  "protocol": {
+    "split": "dev",
+    "observations_per_partition": 200,
+    "llm_used": false,
+    "gold_available_to_inductor": false,
+    "negative_examples_available_to_inductor": false
+  },
+  "formats": [
+    {
+      "name": "kv_quoted",
+      "learned": {
+        "status": "candidate",
+        "error": null,
+        "metrics": {
+          "positive_acceptance": 1.0,
+          "hard_negative_acceptance": 0.0,
+          "classification_precision": 1.0,
+          "classification_recall": 1.0,
+          "classification_f1": 1.0,
+          "span_precision": 1.0,
+          "span_recall": 1.0,
+          "span_f1": 1.0,
+          "exact_observable_parse_match": 1.0,
+          "unknown_on_noise": 1.0
+        }
+      },
+      "baselines": {
+        "accept_all": {
+          "status": "rejected_by_design",
+          "metrics": {
+            "positive_acceptance": 1.0,
+            "hard_negative_acceptance": 1.0,
+            "classification_precision": 0.5,
+            "classification_recall": 1.0,
+            "classification_f1": 0.6666666666666666,
+            "span_precision": 0.0,
+            "span_recall": 0.0,
+            "span_f1": 0.0,
+            "exact_observable_parse_match": 0.0,
+            "unknown_on_noise": 0.0
+          }
+        },
+        "memorization": {
+          "status": "control",
+          "metrics": {
+            "positive_acceptance": 0.0,
+            "hard_negative_acceptance": 0.0,
+            "classification_precision": 0.0,
+            "classification_recall": 0.0,
+            "classification_f1": 0.0,
+            "span_precision": 0.0,
+            "span_recall": 0.0,
+            "span_f1": 0.0,
+            "exact_observable_parse_match": 0.0,
+            "unknown_on_noise": 1.0
+          }
+        },
+        "drain": {
+          "status": "template_control",
+          "template_count": 199,
+          "executable_parse_tree": false,
+          "span_metrics_comparable": false
+        }
+      }
+    },
+    {
+      "name": "nested",
+      "learned": {
+        "status": "candidate",
+        "error": null,
+        "metrics": {
+          "positive_acceptance": 1.0,
+          "hard_negative_acceptance": 0.0,
+          "classification_precision": 1.0,
+          "classification_recall": 1.0,
+          "classification_f1": 1.0,
+          "span_precision": 1.0,
+          "span_recall": 1.0,
+          "span_f1": 1.0,
+          "exact_observable_parse_match": 1.0,
+          "unknown_on_noise": 1.0
+        }
+      },
+      "baselines": {
+        "accept_all": {
+          "status": "rejected_by_design",
+          "metrics": {
+            "positive_acceptance": 1.0,
+            "hard_negative_acceptance": 1.0,
+            "classification_precision": 0.5,
+            "classification_recall": 1.0,
+            "classification_f1": 0.6666666666666666,
+            "span_precision": 0.0,
+            "span_recall": 0.0,
+            "span_f1": 0.0,
+            "exact_observable_parse_match": 0.0,
+            "unknown_on_noise": 0.0
+          }
+        },
+        "memorization": {
+          "status": "control",
+          "metrics": {
+            "positive_acceptance": 0.0,
+            "hard_negative_acceptance": 0.0,
+            "classification_precision": 0.0,
+            "classification_recall": 0.0,
+            "classification_f1": 0.0,
+            "span_precision": 0.0,
+            "span_recall": 0.0,
+            "span_f1": 0.0,
+            "exact_observable_parse_match": 0.0,
+            "unknown_on_noise": 1.0
+          }
+        },
+        "drain": {
+          "status": "template_control",
+          "template_count": 200,
+          "executable_parse_tree": false,
+          "span_metrics_comparable": false
+        }
+      }
+    },
+    {
+      "name": "optional_repeat",
+      "learned": {
+        "status": "candidate",
+        "error": null,
+        "metrics": {
+          "positive_acceptance": 1.0,
+          "hard_negative_acceptance": 0.0,
+          "classification_precision": 1.0,
+          "classification_recall": 1.0,
+          "classification_f1": 1.0,
+          "span_precision": 1.0,
+          "span_recall": 1.0,
+          "span_f1": 1.0,
+          "exact_observable_parse_match": 1.0,
+          "unknown_on_noise": 1.0
+        }
+      },
+      "baselines": {
+        "accept_all": {
+          "status": "rejected_by_design",
+          "metrics": {
+            "positive_acceptance": 1.0,
+            "hard_negative_acceptance": 1.0,
+            "classification_precision": 0.5,
+            "classification_recall": 1.0,
+            "classification_f1": 0.6666666666666666,
+            "span_precision": 0.0,
+            "span_recall": 0.0,
+            "span_f1": 0.0,
+            "exact_observable_parse_match": 0.0,
+            "unknown_on_noise": 0.0
+          }
+        },
+        "memorization": {
+          "status": "control",
+          "metrics": {
+            "positive_acceptance": 0.0,
+            "hard_negative_acceptance": 0.0,
+            "classification_precision": 0.0,
+            "classification_recall": 0.0,
+            "classification_f1": 0.0,
+            "span_precision": 0.0,
+            "span_recall": 0.0,
+            "span_f1": 0.0,
+            "exact_observable_parse_match": 0.0,
+            "unknown_on_noise": 1.0
+          }
+        },
+        "drain": {
+          "status": "template_control",
+          "template_count": 86,
+          "executable_parse_tree": false,
+          "span_metrics_comparable": false
+        }
+      }
+    }
+  ],
+  "macro_learned_metrics": {
+    "positive_acceptance": 1.0,
+    "hard_negative_acceptance": 0.0,
+    "classification_precision": 1.0,
+    "classification_recall": 1.0,
+    "classification_f1": 1.0,
+    "span_precision": 1.0,
+    "span_recall": 1.0,
+    "span_f1": 1.0,
+    "exact_observable_parse_match": 1.0,
+    "unknown_on_noise": 1.0
+  },
+  "gates": {
+    "span_f1_at_least_0_90": true,
+    "hard_negative_acceptance_at_most_0_05": true,
+    "unknown_on_all_noise": true,
+    "all_candidates_constructed": true
+  },
+  "decision": "expand"
+}
