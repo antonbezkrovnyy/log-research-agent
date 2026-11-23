@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "patterns": [
+    {
+      "name": "CISCO_ASA_SYSLOGHOST",
+      "pattern": "[A-Za-z0-9][A-Za-z0-9._/-]*",
+      "description": "Атомарный токен имени syslog-хоста в стиле Cisco ASA: начинается с буквы или цифры и может содержать буквы, цифры, точку, подчёркивание, дефис и прямой слэш. Не содержит пробелов и двоеточий, поэтому не поглощает разделитель ':' между заголовком syslog и payload.",
+      "purpose": "Переиспользуемое выделение поля sysloghost в заголовках ASA, где имя устройства может содержать слэш (например, суффикс интерфейса), а стандартный SYSLOGHOST/IPORHOST такое имя не покрывает.",
+      "tags": [
+        "cisco",
+        "asa",
+        "syslog",
+        "hostname",
+        "host",
+        "firewall",
+        "header"
+      ],
+      "examples": [
+        "J0061fw01-P/Internet",
+        "fw01.example.com",
+        "10.10.124.188"
+      ],
+      "non_examples": [
+        "J0061 fw01",
+        "host:name",
+        ":"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    }
+  ]
+}
