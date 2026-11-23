@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "patterns": [
+    {
+      "name": "CISCO_ASA_TAGGED_SYSLOG_OPT_ORIGIN",
+      "pattern": "^<%{POSINT:syslog_pri}>%{CISCOTIMESTAMP:timestamp}(?: %{NOTSPACE:syslog_origin})? ?: ?%%{CISCOTAG:ciscotag}:",
+      "description": "Cisco ASA tagged-syslog envelope prefix with an optional space-delimited origin token (which may contain a slash, e.g. hostname/context) and either '<timestamp> <origin> : %TAG:' or '<timestamp>: %TAG:'. Captures PRI, timestamp, optional origin, and CISCOTAG.",
+      "purpose": "Reusable header recognizer for ASA-style syslog lines where the origin/hostname may be absent or may include a slash; separates the envelope from the message payload.",
+      "tags": [
+        "cisco",
+        "asa",
+        "syslog",
+        "envelope",
+        "pri",
+        "timestamp",
+        "ciscotag",
+        "optional-origin"
+      ],
+      "examples": [
+        "<133>Mar 13 2023 18:13:24 J0061fw01-P/Internet : %ASA-5-106100:",
+        "<164>Aug 15 2023 14:27:31: %ASA-4-106023:"
+      ],
+      "non_examples": [
+        "<34>Oct 11 22:14:15 mymachine su: 'su root' failed for lonvick",
+        "<165>1 2003-10-11T22:14:15.003Z mymachine.example.com app - - - message"
+      ],
+      "source": "agent",
+      "status": "candidate",
+      "revision": 1
+    }
+  ]
+}
