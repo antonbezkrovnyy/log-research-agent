@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "source": "https://github.com/logstash-plugins/logstash-patterns-core/tree/main/patterns/legacy",
+  "repository": "https://github.com/logstash-plugins/logstash-patterns-core",
+  "commit": "74a4098582d3331a2b9b18c04d2446f2c0efb648",
+  "archive_sha256": "ed42d3217aac54851f6215f6b6a35a821a31458d7056d3587bf97196d3b508d0",
+  "license": "Apache-2.0",
+  "files": {
+    "aws": "2201c1683474101c24d5dfc587046071182ad71b81dfc6b12cfb315c49c945b1",
+    "bacula": "1db6481c2db73f64f7634a5aef6b443ef24d2bec453c8b98bbca8df77690afcd",
+    "bind": "2bf0cf4fc1740222a0b985c8cd09fd67f7d913d73758a72c1abcd4ef4102583f",
+    "bro": "b63f9da72f4ea344a4aa26ba5aafaad031a8ed109aeca350ad5e9f104b950592",
+    "exim": "1c0f16cd8082a761f9bb96d7327ee116e61b15987784e56de2d037bb3d4b5016",
+    "firewalls": "15133c16d134aad8c7d2fea541f31c718a5b01628b9b18162e2e18f0c76418b1",
+    "grok-patterns": "233b5fd4dabebbb003533dff41625694d3f90d4969e66fc630e4f9d3f60fcaa9",
+    "haproxy": "209358833aebf845e35a6006cd81780164794571dfa39f1483ab6cd10ea9f735",
+    "httpd": "65ac69016aa28ae4a5d04a495aa5e7fbb5d5e051b98882952bf76dc35600476e",
+    "java": "7bbf3984ef131708074353f6ee2388a4de12fd9224c641dfaf5a8afe6723d6f5",
+    "junos": "686ddf95052b85a86bc4b19dea12582b0fca8ffce2f128e2281a200216ef1505",
+    "LICENSE": "7f11abf94ab761bc849033573542324e8a46332cafbf6fda21ceb43c92c4902e",
+    "linux-syslog": "22d0e8c67a3f4d80612cd59673ac4bbff1ba222c38481bad520eef378847b080",
+    "maven": "263f86681aec70bec50adc19f8c168ada61d743a4c7f1be902b512e2cb0f2639",
+    "mcollective": "d16a48eadac0bb5fb12a0ca61bf641231b74023e2b3dec0de64ffa13e4f28dcb",
+    "mcollective-patterns": "dc03593ac409f50d8ed1e02bd0e8dde58b05ebe4b48c2bc322c052e31bcc438a",
+    "mongodb": "f3fad75e351dbda10457ccb4081411d0e2a87d7cb1f9e276376cfad194f442a8",
+    "nagios": "938145f393d5169c7f70d599207157c8e2daf08469880cd64e12d337239fd3a8",
+    "postgresql": "6ca7f86becf6e12d37ea75b9d96274268090550e2c0f5f35e0a87793485ae61a",
+    "rails": "990ced6c8a0512bb651c500ed20e0991eb4babf4ae61b1f01607306f82ca751f",
+    "redis": "2fb70d56b876d6b5675e5dceee40c1154c3c758b199339d0badde0d47229ba18",
+    "ruby": "c403e753934b55345d5c46078bd4bb6281cdd1cf725691c1a7f19215e28d7bc8",
+    "squid": "859fa770e4a7d2805096f486187ce41349b0999f4d7c6369b97b926845a07e21"
+  }
+}

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#52627a"/>
+    </marker>
+    <style>
+      .title { font: 700 32px Arial, sans-serif; fill: #172033; }
+      .subtitle { font: 18px Arial, sans-serif; fill: #52627a; }
+      .heading { font: 700 22px Arial, sans-serif; fill: #172033; }
+      .body { font: 18px Arial, sans-serif; fill: #25324a; }
+      .small { font: 16px Arial, sans-serif; fill: #52627a; }
+      .mono { font: 18px Consolas, monospace; fill: #172033; }
+      .mono-small { font: 16px Consolas, monospace; fill: #172033; }
+      .box { stroke-width: 2; rx: 18; }
+      .line { stroke: #52627a; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1200" fill="#f5f7fb"/>
+  <text x="80" y="60" class="title">Как MVP превращает сырой лог в нормализованное событие</text>
+  <text x="80" y="94" class="subtitle">LLM предлагает структуру и смысл. Код проверяет, исполняет и сохраняет результат.</text>
+
+  <rect x="80" y="130" width="1440" height="116" class="box" fill="#ffffff" stroke="#b7c3d5"/>
+  <text x="110" y="168" class="heading">1. Вход: неизвестная RAW-строка</text>
+  <text x="110" y="210" class="mono">failed login user=alice src=10.0.0.1 port=00443</text>
+
+  <path d="M800 246 L800 282" class="line"/>
+
+  <rect x="80" y="292" width="400" height="230" class="box" fill="#eeeaff" stroke="#9c82d9"/>
+  <text x="110" y="330" class="heading">2. ParserSpec</text>
+  <text x="110" y="361" class="small">LLM предлагает captures</text>
+  <text x="110" y="399" class="mono-small">event = failed login</text>
+  <text x="110" y="429" class="mono-small">user  = alice</text>
+  <text x="110" y="459" class="mono-small">src   = 10.0.0.1</text>
+  <text x="110" y="489" class="mono-small">port  = 00443</text>
+
+  <rect x="600" y="292" width="400" height="230" class="box" fill="#e7f2ff" stroke="#70a8dc"/>
+  <text x="630" y="330" class="heading">3. Проверка кода</text>
+  <text x="630" y="365" class="body">На всех строках Population</text>
+  <text x="630" y="400" class="body">OK: spans совпадают с RAW</text>
+  <text x="630" y="433" class="body">OK: нет остатка и конфликтов</text>
+  <text x="630" y="466" class="body">STOP: непрозрачный остаток</text>
+  <text x="630" y="499" class="body">STOP: competing parsers</text>
+
+  <rect x="1120" y="292" width="400" height="230" class="box" fill="#e9f7ef" stroke="#71b790"/>
+  <text x="1150" y="330" class="heading">4. Family Registry</text>
+  <text x="1150" y="369" class="body">reuse — уже существует</text>
+  <text x="1150" y="402" class="body">extend — совместимо</text>
+  <text x="1150" y="435" class="body">new_root — другая схема</text>
+  <text x="1150" y="468" class="body">ambiguous — не угадывать</text>
+  <text x="1150" y="501" class="small">Evidence + revision + parser_id</text>
+
+  <path d="M480 407 L586 407" class="line"/>
+  <path d="M1000 407 L1106 407" class="line"/>
+  <path d="M1320 522 L1320 563" class="line"/>
+
+  <rect x="1120" y="573" width="400" height="218" class="box" fill="#eeeaff" stroke="#9c82d9"/>
+  <text x="1150" y="611" class="heading">5. SemanticProfile</text>
+  <text x="1150" y="650" class="body">user — учётная запись</text>
+  <text x="1150" y="684" class="body">src — инициатор входа</text>
+  <text x="1150" y="718" class="body">port — порт инициатора</text>
+  <text x="1150" y="752" class="body">failed login — неуспешный вход</text>
+
+  <rect x="600" y="573" width="400" height="218" class="box" fill="#fff1df" stroke="#d9a55d"/>
+  <text x="630" y="611" class="heading">6. MP SIEM 8.0</text>
+  <text x="630" y="650" class="mono-small">action = login</text>
+  <text x="630" y="682" class="mono-small">object = session</text>
+  <text x="630" y="714" class="mono-small">status = failure</text>
+  <text x="630" y="746" class="mono-small">subject.name = alice</text>
+  <text x="630" y="778" class="small">Поиск по описаниям таксономии</text>
+
+  <rect x="80" y="573" width="400" height="218" class="box" fill="#e7f2ff" stroke="#70a8dc"/>
+  <text x="110" y="611" class="heading">7. Нормализация</text>
+  <text x="110" y="654" class="body">Детерминированные transforms</text>
+  <text x="110" y="696" class="mono">"00443" → 443</text>
+  <text x="110" y="734" class="body">IP → IPAddress</text>
+  <text x="110" y="768" class="body">дата и время → UTC</text>
+
+  <path d="M1120 682 L1014 682" class="line"/>
+  <path d="M600 682 L494 682" class="line"/>
+  <path d="M280 791 L280 839" class="line"/>
+
+  <rect x="80" y="849" width="720" height="258" class="box" fill="#e9f7ef" stroke="#71b790"/>
+  <text x="110" y="887" class="heading">8. Результат исследования</text>
+  <text x="110" y="923" class="mono">covered + mapping candidate</text>
+  <text x="110" y="960" class="mono-small">action = login, object = session</text>
+  <text x="110" y="990" class="mono-small">status = failure</text>
+  <text x="110" y="1020" class="mono-small">subject.name = alice</text>
+  <text x="110" y="1050" class="mono-small">src.ip = 10.0.0.1, src.port = 443</text>
+  <text x="110" y="1084" class="small">Фрагмент: time, id, event_src.* и importance требуют контекста.</text>
+
+  <rect x="850" y="849" width="670" height="258" class="box" fill="#ffffff" stroke="#b7c3d5"/>
+  <text x="880" y="887" class="heading">Три разных доказательства</text>
+  <text x="880" y="926" class="body">1. RAW span: мы точно нашли «00443».</text>
+  <text x="880" y="963" class="body">2. Transform: мы превратили «00443» в 443.</text>
+  <text x="880" y="1000" class="body">3. Semantic role: это порт источника.</text>
+  <text x="880" y="1045" class="body">Одно доказательство не заменяет другие.</text>
+
+  <text x="80" y="1152" class="small">MVP = Discovery, не Production. Новый чистый прогон всех файлов после quality gates ещё не выполнен.</text>
+</svg>

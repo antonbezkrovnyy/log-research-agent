@@ -1,0 +1,1313 @@
+ .   
+
+                   
+.  «»           .
+
+                                                    275.   
+
+                    -                         
+                                            
+alert.context
+alert.key             
+assets
+                    String                        
+attacking_assets
+                    String                         
+correlation_name
+correlation_type   StringList                 IP-   ,   .    
+count.subevents                               ,      -
+                                              
+
+                   StringList                 IP-   ,   .   -
+                                                ,     -
+                                               
+
+                    String                       (     -
+
+                                              )
+
+                    Enum                         : event --  -
+                                              ; incident --    
+
+                    Number                     ,     -
+
+                                                 
+
+ .                                                             420
+                          -                         
+     detect                                       
+     labels
+     subevents            String                     
+     subevents.time
+                          String                      
+     category.generic
+     category.high       UUIDList                     ,    -
+     category.low                                       
+
+     assigned_src_host   StringList                   ,    
+     assigned_src_ip                                   
+
+     assigned_src_port      
+     src.asset
+     src.fqdn             String                      generic (.  )
+
+ .                        String                      high
+
+                          String                      low
+
+                             
+
+                          String                      ,  IP-,  -
+
+                                                    
+
+                          IPAddress IP-,  .    , -
+
+                                                    , DHCP-,    NAT   -
+
+                                                      VPN
+
+                          Number                    ,     NAT
+
+                          UUID                       ,   
+
+                          String                       -    (
+
+                                                     FQDN)
+
+                                                                         421
+                      -                         
+                                              
+src.geo.asn
+src.geo.city          Number                       -   
+src.geo.country
+src.geo.org           String                     -   
+
+src.host              String                     -   
+
+src.hostname          String                    ,   -,  
+src.ip
+src.mac                                         
+
+src.port              String                           
+
+event_src.asset                                 -- src.ip  src.hostname
+event_src.category
+                      String                          (  )
+event_src.fqdn
+event_src.host        IPAddress IP-     (IPv4  IPv6)
+
+                      MACAddre MAC-    
+
+                      ss
+
+                      Number                        
+
+                      ,   
+
+                      UUID                       ,   
+
+                     - Enum                        (.  ),  IDS/IPS,
+                                                Firewall, Mail server
+
+                      String                       -  (  FQDN)
+
+                     String                      .     
+                                                event_src.hostname, event_src.ip, recv_ipv4, recv_ipv6
+
+ .                                                                                                      422
+                         -      
+event_src.hostname      
+event_src.id        
+event_src.ip            String      (  )
+event_src.rule      
+event_src.subsys        String     
+event_src.title
+                        IPAddress IP-   (IPv4  IPv6)
+event_src.vendor
+                     -  String   ,   ,    -
+assigned_dst_host                 
+assigned_dst_ip
+assigned_dst_port    -  String    ,     
+dst.asset                       
+
+                        String    (),   .
+                                     ,  windows, asa,
+                                ios
+                    
+                        String    (),   -
+                                .      , 
+                                microsoft, cisco
+
+                          
+
+                        String    ,  IP-,  
+                                 
+
+                        IPAddress IP-,      NAT
+
+                        Number  ,      NAT
+
+                        UUID     ,   
+
+ .                                                     423
+                         -      
+     dst.fqdn           
+     dst.geo.asn      
+     dst.geo.city       String          (
+     dst.geo.country             FQDN)
+     dst.geo.org
+     dst.host           Number         -
+     dst.hostname               
+     dst.ip           
+     dst.mac            String       
+     dst.port         
+                        String       
+     action           
+     chain_id           String  ,    ,  -
+     direction                   
+
+ .                      String         
+                                -- dst.ip  dst.hostname
+                      
+                        String        (  )
+                      
+                        IPAddress IP- (IPv4  IPv6)    
+
+                        MACAddre MAC-    
+                        ss
+
+                        Number   
+
+                         
+
+                        Enum        (.  )
+
+                        String    
+
+                        String     (,  
+                                ,     )
+
+                                                        424
+                           -        
+     duration             
+     importance                        
+                          Number         . -
+     logon_auth_method               :
+     logon_service        Enum      -- info --  ,
+                                    -- low -- ,
+     logon_type           Enum      -- medium -- ,
+     protocol                       -- high -- 
+     protocol.layer7      String         : local -- -
+     reason                         ; remote -- 
+                          Number      (),      -
+     start_time                     ,    (),   -
+     status               String      
+                                       
+ .                        String      
+                                       (  OSI)
+                          String     ,     (, 
+                                    ,    ,  -
+                          DateTime  )
+                          Enum           
+                                      
+
+                                    425
+                              -                         
+                                                      
+subject
+subject.account.contact       ,    
+
+subject.account.dn            Enum                       
+subject.account.domain
+subject.account.fullname      String                       ,    
+
+subject.account.group                                    
+
+subject.account.id            String                        (Distinguished Name)
+subject.account.name
+subject.account.privileges    String                      
+subject.account.session_id
+subject.domain                String                    ,    ,    
+subject.group
+subject.id                                              
+subject.name
+subject.privileges            String                     ,     ,   ,
+
+                                                          « | »
+
+                              String                      
+
+                              String                      
+
+                              String                        
+
+                              String                     ,  Logon ID
+
+                              String                      
+
+                              String                     ,    
+
+                              String                     
+
+                              String                     
+
+                              String                     
+
+ .                                                                                426
+                                -      
+                               
+subject.process.cmdline        String     ( )
+subject.process.cwd            String    
+subject.process.fullpath       String        (   -
+                                        subject.process.path  subject.process.name)
+subject.process.guid           String  GUID 
+subject.process.hash                      -     -
+                               String  : < 1>:<C 1> ... < N>:<C N>.  -
+                                          
+subject.process.id             String  PID 
+                               String       : Description:<-
+subject.process.meta           String  > | Product:<> | Company:<>
+                               String     
+subject.process.name           String     ,    -
+                               String  
+subject.process.original_nam               ( )
+e                              String
+                                              (-
+subject.process.parent.cmdli               subject.process.parent.path 
+ne                                     subject.process.parent.name)
+                                       GUID  
+subject.process.parent.fullp 
+ath
+
+subject.process.parent.guid 
+
+ .                                     427
+                               -                         
+                                                       
+subject.process.parent.hash
+                               String                       -   
+subject.process.parent.id
+subject.process.parent.name                                : < 1>:< 1> ... < N>:<-
+subject.process.parent.path
+subject.process.path                                      N>.     
+subject.process.version
+subject.state                  String                    PID  
+subject.type
+subject.version                String                        
+
+object                         String                          ( )
+object.account.contact
+                               String                         ( )
+object.account.dn
+                               String                       
+object.account.domain
+                               String                     
+
+                               String                     
+
+                               String                     
+
+                               ,    
+
+                               Enum                       
+
+                               String                         ( 
+
+                                                            )
+
+                               String                       Active Directory    (Distinguished
+
+                                                         Name)
+
+                               String                      
+
+ .                                                                                              428
+                              -      
+                             
+object.account.fullname              ,    ,    
+                             String  
+object.account.group                  ,     .  
+                             String          -
+object.account.id                     « | »
+object.account.name          String    
+object.account.privileges              
+object.account.session_id    String      
+object.domain                           ,  Logon ID
+object.fullpath              String    
+                                         (    object.path 
+object.group                 String  object.name)
+object.hash                           ,    
+object.id                    String  - 
+object.name                           
+object.new_value             String   
+object.num_value                         
+object.path                  String       ( )
+                                       
+                             String
+
+                             String
+
+                             String
+
+                             String
+
+                             Number
+
+                             String
+
+ .                                   429
+                                -      
+                               
+object.process.cmdline         String     
+object.process.cwd             String    
+object.process.fullpath        String        (   -
+                                        object.process.path  object.process.name)
+object.process.guid            String  GUID 
+object.process.hash                       -     -
+                               String  : < 1>:< 1> ... < N>:<C N>.  -
+                                          
+object.process.id              String    (PID)
+                               String       : Description:<-
+object.process.meta                    > | Product:<> | Company:<>. 
+                                              « | »
+object.process.name            String     
+                               String     ,    -
+object.process.original_name   String    
+                               String      
+object.process.parent.cmdlin 
+e                              String         (-
+                                           object.process.parent.path 
+object.process.parent.fullpa           object.process.parent.name)
+th                                     GUID  
+
+object.process.parent.guid  
+
+ .                                     430
+                               -      
+                              
+object.process.parent.hash               -   
+                              String    : < 1>:< 1> ... < N>:<C-
+object.process.parent.id               N>.     
+object.process.parent.name    String     (PID)
+object.process.parent.path                
+                              String    ,      
+object.process.path                   
+object.process.version        String    ,      
+object.property                          
+object.query                  String    
+object.state                           
+object.storage.fullpath       String   
+                                            (   
+object.storage.id             String  object.storage.name  object.storage.path)
+                                         ,    
+object.storage.name           String  (,      )
+object.storage.path                       (   )
+object.type                   String       (   )
+                                       
+                              String
+
+                              String
+
+                              String
+
+                              String
+
+                              String
+
+ .                                                                               431
+                           -        
+                          
+     object.value       
+     object.vendor        String       
+     object.version     
+                          String     
+     recv_asset         
+     recv_host            String     
+     recv_ipv4          
+     recv_ipv6                       
+     recv_time          
+                          UUID       ,   
+     asset_ids          
+     count                String     ,    
+     count.bytes        
+     count.bytes_in       IPAddress IPv4- ,    
+     count.bytes_out    
+     count.packets        IPAddress IPv6- ,    
+     count.packets_in   
+     count.packets_out    DateTime    MP 10 Collector (   UTC+0)
+
+ .                         
+
+                          UUIDList      
+
+                          Number      
+
+                          Number         
+
+                          Number      
+
+                          Number      
+
+                          Number      
+
+                          Number      
+
+                          Number      
+
+                                                                  432
+                   -         
+                             ,      
+datafield1
+...               String
+datafield10
+external_link     String             
+incorrect_time    Bool
+                               .    original_time 
+interface         String             historical =
+                             false,  ,     
+msgid             String     (incorrect_time = true).      
+                             (incorrect_time = false)
+nas_fqdn          String
+numfield1                      ,    -
+...               Number     
+numfield5
+nas_ip                         ,      -
+original_time                
+
+                                (FQDN) NAS-
+
+                              ,      
+
+                  IPAddress  IP- NAS-
+                  DateTime       
+
+ .                                     433
+                       -        
+tcp_flag              
+time              
+                      String        TCP (ACK, URG, FIN).    -
+agent_id                           
+aggregation_name   -
+body              .   DateTime     MaxPatrol SIEM (   UTC+0).  time
+event_type                      = original_time,    time = recv_time.
+generator          
+generator.type                   ,    original_time    -
+                                      historical = false, 
+                                incorrect_time = true  time = recv_time.
+                  
+                                .       -
+                                    siem.conf   normalizer  -
+                                 expected_event_time_deviation
+
+                               
+
+                      UUID       MP 10 Collector,  
+
+                      String      
+
+                      String         UTF-8
+
+                      String     
+
+                      String     
+
+                      Enum       ,  :
+
+                                -- logollector --    ,
+
+                                -- correlationengine --  ,
+
+ .                                                                        434
+                     -                         
+                                             
+generator.version                              -- srcmonitoring --  ,
+historical           String                    -- iocengine --  batcheventprocessing
+id                   Bool                       ,  
+                                                   historical,   
+input_id             String                      : true --  , false --  -
+job_id                                         
+mime                 UUID                         :
+                     UUID                      --    --
+                     String
+                                                   < >_<>_< >_<
+                                                   >_< >;
+                                               --    --
+                                                   < >_SIEM_<  >
+                                                 
+                                                 MP 10 Collector   
+                                               MIME-   :
+                                               -- text/plain --  ,
+                                               -- application/json --  JSON,
+                                               -- application/x-pt-eventlog --   Windows,
+
+ .                                             435
+                       -                         
+                                               
+normalized                                       -- text/csv --     JSON,
+origin_app_id         Bool                       -- text/xml -- XML
+primary_siem_app_id                                : true --   -
+remote                UUID                        , false --  
+                                                  ,    
+scope_id               UUID                      
+siem_id                Bool                       ,   
+site_id                                            : true --    
+tag                    UUID                              , false --
+task_id                UUID                         
+taxonomy_version       UUID                          MaxPatrol SIEM
+tenant_id              String                     MP SIEM Server
+type                   UUID                       
+                       String                      MP 10 Collector,   
+                       UUID                          
+                       String                       
+                                                      
+                                                  
+
+ .                                               436
+          -    
+uuid     
+                .     -
+         UUID         UUID
+
+ .                          437
+ .     
+Enum
+
+  action, object, status  subject   ,  
+ .
+
+                                                                         276.   action
+access
+alert       
+allow        
+apply        
+assign      
+backup      
+bind            
+call         
+check        IP-,    
+clean       
+close       
+configure   
+connect     
+copy        
+create      
+decrypt     
+deescalate  
+deliver     
+deny            
+detect      
+disable     
+disconnect  
+down        
+download    
+enable          down ()
+            
+            
+
+ .      Enum                             438
+            
+encrypt     
+escalate        
+exclude     
+execute     
+extract     
+grant        , 
+info        ,   ,   -
+             
+initiate    
+inject        
+install     
+leak         
+lock        
+login         
+logout        
+modify      
+move        
+open        
+print       
+protect     
+quarantine  
+read           
+receive     
+reject      
+remove      
+rename      
+request           
+             
+reset           
+restart     
+restore     
+revoke       , 
+
+ .      Enum           439
+             
+rollback        
+scan         
+search       
+send         
+start        
+state          (     )
+stop         
+sync         
+terminate     
+truncate        (  )
+unassign          
+unbind          ,  IP-
+uninstall     
+unlock       
+up               up ()
+update        ()
+upgrade       ()
+upload       
+validate     
+view         
+
+                    277.   object
+account
+alert        
+application   
+arp_table    
+attack       
+certificate   ARP
+check        
+client       
+             
+             
+
+ .      Enum            440
+                 
+cmdlet           
+command          
+compliance         
+computer         
+configuration    
+connection       
+database          
+db_object          
+device           
+ds_object          
+file             
+file_object        
+flow              
+handle                 ( )
+host             ,     IP-  MAC-
+infected_object   
+interface        
+ip_address       IP-
+link             
+log                 
+logging          
+mailbox           
+malware           
+message          
+mode             
+module           
+network          
+node              
+package           
+packet           
+policy           
+
+ .      Enum                      441
+                 
+port             
+process          
+profile          
+reg_object         
+report           
+request          
+resource         
+rule             
+scan              
+service          
+session          
+socket               
+system           
+table            
+task             
+thread            
+transaction      
+translation         (   NAT)
+trust              (,  )
+tunnel           
+update           
+user_group        
+virtual_key       ,     (
+                      )
+virtual_machine   
+volume           
+vulnerability    
+
+                     278.   status
+failure
+success          
+                  
+                  
+
+ .      Enum                  442
+             
+ongoing          .   
+             
+
+account                                                                 279.   subject
+application
+host         
+process       (     )
+rule         
+service      
+system       
+             
+             
+             
+
+ .      Enum  443
+ .   
+event_src.category
+
+     event_src.category  
+     .
+
+                                                              280.   event_src.category
+AAA
+Anti-virus         
+Application        , ,  
+security             
+Application         
+server
+Backup server        (, SAP)
+Certification
+authority              
+Database server      (, Microsoft Windows CA, OpenSSL)
+DHCP server
+Directory service    
+                    DHCP
+DLP                  (, Microsoft AD, Novell eDirectory,
+DNS server         OpenLDAP)
+DPI                DLP
+File service        DNS
+Firewall            DPI
+Honeypot             (, Samba)
+Host security       
+IDS/IPS            Honeypot
+Mail server         
+Mobile             IDS/IPS
+Network device      
+Network             
+monitoring system   
+                     
+
+ .    event_src.category  444
+                   
+Network security    
+Operating system    
+Other              
+Physical security     (, , )
+Proxy server       -
+SCADA               SCADA
+SIEM                SIEM
+Storage device       
+Telecom             
+Terminal services    (, Microsoft AD, Novell eDirectory,
+                   OpenLDAP)
+Virtualization      
+Voice over IP      IP-
+VPN                VPN
+Web security        
+Web server         -
+Wireless            
+
+ .    event_src.category                                  445
+ .   
+category.generic, category.high, category.low
+
+       
+   .
+
+               281.    category.generic, category.high, category.low
+
+Generic       High                Low
+Access        Authentication      Default Credentials
+                                  Host
+Accounting    Authorization       Local
+                                  Remote
+Anomaly       Network Accounting  Service
+                                  Unknown Type
+              User Accounting     Host
+                                  Network
+              Network Anomaly     Object
+              System Anomaly      User
+              User Behavior       Address Translation
+              Anomaly             Connections & Sessions
+                                  Firewall Rules Usage
+                                  Traffic
+                                  Administrative Privilege Use
+                                  Application & Component Launching
+                                  Command Execution
+                                  Data Usage
+                                  System Accounts Use
+                                  System Application Launching
+                                  Detection
+
+ .    category.generic, category.high,                               446
+
+category.low
+Generic              High              Low
+                                       Activation
+Asset & Asset Group  Asset Group       Creation
+Management           Management        Deactivation
+                                       Deletion
+                     Asset Management  Modification
+                                       Domain Activation
+                                       Domain Creation
+                                       Domain Data Collection
+                                       Domain Deactivation
+                                       Domain Deletion
+                                       Host Activation
+                                       Host Creation
+                                       Host Data Collection
+                                       Host Deactivation
+                                       Host Deletion
+                                       Hypervisor Activation
+                                       Hypervisor Creation
+                                       Hypervisor Data Collection
+                                       Hypervisor Deactivation
+                                       Hypervisor Deletion
+                                       Link Activation
+                                       Link Creation
+                                       Link Data Collection
+                                       Link Deactivation
+                                       Link Deletion
+                                       Network Activation
+                                       Network Creation
+                                       Network Data Collection
+                                       Network Deactivation
+                                       Network Deletion
+                                       Virtual Host Activation
+
+ .    category.generic, category.high,                             447
+
+category.low
+Generic          High                             Low
+                                                  Virtual Host Creation
+Attacks & Recon  Attack                           Virtual Host Data Collection
+                                                  Virtual Host Deactivation
+                                   Recon          Virtual Host Deletion
+                                                  Bruteforce
+Business Continuity Backup/Restore                Complex Attack
+                                   Cluster Nodes  DDoS
+                                                  DoS
+                                                  HIPS Alert
+                                                  Identity Theft
+                                                  IDS/IPS Alert
+                                                  Miscellaneous
+                                                  Network Attack
+                                                  Post Compromise
+                                                  Potential Attack
+                                                  Privilege Escalation
+                                                  Spam Attack
+                                                  Vulnerability Exploitation
+                                                  Crawling/Dictionary Bruteforce
+                                                  Enumeration
+                                                  Fingerprinting
+                                                  Network Scan
+                                                  OS Discovery
+                                                  Port Discovery
+                                                  Service Discovery
+                                                  Backup Jobs
+                                                  Backup Schedule
+                                                  Restore Jobs
+                                                  Connection
+                                                  Creation
+                                                  Deletion
+
+ .    category.generic, category.high,                                            448
+
+category.low
+Generic        High               Low
+Compliance     Replication        Replication
+               Policy Violation   Data
+Configuration                     Heartbeat
+Management     Network            Settings
+               Configuration      Application Policy Violation
+               Rights Management  AV Policy Violation
+                                  Confidentiality Policy Violation
+                                  Database Policy Violation
+                                  IM Policy Violation
+                                  IP Access Policy Violation
+                                  Mail Policy Violation
+                                  P2P Policy Violation
+                                  Remote Access Policy Violation
+                                  System Update Policy Violation
+                                  Web Policy Violation
+                                  Access Rule Modification
+                                  Interface Modification
+                                  Link Modification
+                                  Port Detection
+                                  Port State Change
+                                  Routing Changes
+                                  Critical Privileges
+                                  Group Assignment
+                                  Group Creation
+                                  Group Deletion
+                                  Group Modification
+                                  Object Rights Modification
+                                  Rights Assignment
+                                  Rights Revocation
+                                  Role Assignment
+                                  Role Creation
+
+ .    category.generic, category.high,                              449
+
+category.low
+Generic       High                  Low
+Hacktool                            Role Deletion
+              System Configuration  Role Modification
+              Management            Role Revocation
+                                    User Membership Modification
+              User Management       Application Object Modification
+                                    Application Settings Modification
+              Bruteforcer           Network Service Detection
+              DoS                   Network Service Modification
+              Encryption            Network Service Resumption
+              Enumeration           Network Service Stoppage
+              Exploit Kit           OS Service Detection
+              Fingerprint           OS Service Modification
+              Miscellaneous         OS Service Resumption
+              MITM                  OS Service Stoppage
+                                    OS Settings Modification
+                                    Security Settings Modification
+                                    Creation
+                                    Deletion
+                                    Detection
+                                    External User Connection
+                                    Locking
+                                    Modification
+                                    Unlocking
+                                    Deletion
+                                    Detection
+                                    Exploitation
+                                    Installation
+
+ .    category.generic, category.high,                                 450
+
+category.low
+Generic              High                              Low
+Hardware Management  Remote Shell
+                     Scanner                           CPU Detection
+                     Shellcode                         CPU Resources Change
+                     Sniffer                           Bluetooth pairing
+                     Spoofing                          Mobile device
+                     Tunnel                            Printer
+                     Web Scanner                       Scanner
+                     CPU Management                    USB Device
+                                                       External Disk Detection
+                     External Device                   External Disk Mounting
+                     Management                        External Disk Unmounting
+                                                       SAN/NAS Detection
+                     External Storage                  SAN/NAS Mounting
+                     Management                        SAN/NAS Unmounting
+                                                       Hardware Configuration Errors
+                                   Hardware inventory  Hardware Detection
+                                                       Hardware Installation
+                                   Memory Management   Hardware Removal
+                                   Storage Management  Memory Resizing
+Incident Management Incident                           Local Storage
+                                                       Network Storage
+                                                       Creation
+                                                       Deletion
+                                                       Detection
+                                                       Modification
+
+ .    category.generic, category.high,                                                451
+
+category.low
+Generic       High                  Low
+Information   Data Loss             Remediation
+Management    Data Modification     Accidental
+              Information Access    Deliberate
+Malware       Control               By System
+Monitoring                          By User
+              Information Labeling  Assignment
+              Information Leak      Object Access
+              Leakage Channel       Settings
+                                    Label Assignment
+              Backdoor              Label Management
+              Bootkit               Confidential Information
+              Botnet                Critical Information
+              Miscellaneous         External Drive
+              Rootkit               Mail
+              Trojan                Mobile Device
+              Virus                 Printer
+              Worm                  Web
+              Errors                Curing
+                                    Detection
+              Network Monitoring    Epidemic
+                                    Mitigation
+
+                                    Application
+                                    Hardware
+                                    Network
+                                    System
+                                    Interface State
+                                    Performance
+
+ .    category.generic, category.high,                        452
+
+category.low
+Generic        High                                    Low
+               System Monitoring                       Notification
+                                                       Performance
+Network Interaction Network Interaction                Processes
+                                                       System State
+Software Management Operating System                   Application
+                                   Management          Database
+                                                       File transfer
+                                   Patch Management    Mail transfer
+                                   Security Software   Remote Management
+                                   Management          Suspicious
+                                                       Unknown
+                                   Software Inventory  VPN
+                                                       Web
+Vulnerability  Vulnerability                           Deletion
+Management                                             Detection
+                                                       Installation
+                                                       Update
+                                                       Deletion
+                                                       Installation
+                                                       Deletion
+                                                       Detection
+                                                       Installation
+                                                       Update
+                                                       Deletion
+                                                       Detection
+                                                       Installation
+                                                       Update
+                                                       Knowledge Base Updates
+                                                       Potential Exploit Detection
+                                                       Vulnerability Detection
+                                                       Vulnerability Exception
+
+ .    category.generic, category.high,                                              453
+
+category.low
+Generic       High  Low
+                    Vulnerability Remediation
+
+ .    category.generic, category.high,         454
+
+category.low
+ .     category  type
+
+        category     type.    «»    
+.
+
+                         282.    category, type    
+
+category    type                                
+Attack      BotNetCC      -  BotNetInfo         C&C
+                             BotNetServers      -
+            BotNetNode   -   BotNetType         
+                             BotNetInfo         C&C
+            BruteForce       BotNetServers      -
+                             BotNetType          --
+                             BytesPerSecond      
+                                                 --
+                             PacketsPerSecond    
+                                                
+            DoSDDoS          ProtocolType       
+                             AttackType          --
+                             BytesPerSecond      
+
+ .     category  type                                455
+category    type                  
+                                PacketsPerSecond
+            MaliciousResourc    MaliciousHashSum         --
+            es                  MaliciousResource        
+                                MaliciousResourceType
+            NetworkScan         MaliciousSoftwareIds   - 
+                                MaliciousSoftwareType
+            Phishing            ScanMethods             -
+                                ScanPorts              
+            Spam                LegitimateResource
+                                MaliciousResources      
+                                SpamMailCount          
+
+                                                       
+                                                        
+
+                                                        
+                                                       
+
+                                                        -
+                                                       
+
+                                                        
+                                                       
+
+                                                        -
+                                                       
+
+                                                        -
+                                                       
+
+                                                        -
+                                                        
+
+ .     category  type                                  456
+category         type                      
+                                         UnauthorizedAccessEffect
+                 UnauthorizedAcce   (-   UnauthorizedAccessProtocol   
+                 ss                 )    UnauthorizedAccessType
+                                                                     
+                 VulnerabilityExp   VulnerabilityExploitationE
+                                                                      
+                 loitation               ffect                       
+
+                                         VulnerabilityExploitationT   -
+                                         ype                          
+
+                                                                      
+
+DataSecurit      DataLeakage             --
+
+y                UnauthorizedData  - --
+
+                 Change             
+
+                 UnauthorizedData        --
+
+                 Deletion           
+
+Malfunction   -  BackupMalfunctio  - --
+             -
+                 n                    -
+
+                                    
+
+                 DOSAttack           «  - --
+                                   »
+
+                 ProtectionMalfun        --
+
+                 ction              
+
+                 ServiceMalfuncti  - --
+
+                 on                 
+
+ .     category  type                                                457
+category         type                    
+MalwareDete                         -  --
+ction            SoftwareMalfunct      --
+                 ion                   --
+PolicyViola                            --
+tion          -  HackToolsDetecti      --
+                 on                    --
+Unauthorize                            --
+dAccess      -   TrojanHorseDetec      --
+                 tion                  --
+                                    -
+                 VirusDetection        --
+                                       --
+                 WormDetection      
+                                    
+                 ForbiddenService  
+                 Usage              
+                                   
+                 PatchPolicyViola
+                 tion               /
+
+                 PermissionViolat    
+                 ion
+
+                 SoftwareInstalla
+                 tionPolicyViolat
+                 ion
+
+                 HostOrSoftCompro
+                 mising
+
+                 ProtectionBypass
+                 ing
+
+ .     category  type                      458
+category         type                     
+                 SecurityPerimete       --
+Undefined        rBreach             -  --
+              -  UserCompromising       --
+Vulnerabili                             --
+tyManagemen      SoftwareSuspicio   -   --
+t                usActivity             --
+                 Undefined
+                 CriticalVulnerab   
+                 ilityDetection     
+                 SecurityBackdoor
+                 Detection          
+
+                                    
+                                    
+
+                                    
+
+ .     category  type                       459
+ 
+
+              A
+
+!=,      23   aggregate,            114
+
+#,       28   aggregator-cli,       188
+
+&&,      25   and,                  25
+
+*,       21   and,                  142
+
+*,       145  append,               57
+
+*,       79   as,                   148
+
+-,       20   avg,                  131, 168
+
+'...',   28   B
+
+?,       144
+
+?,       79   BASE64,               81
+
+[...],   29   bool,                 39
+
+[N,M],   145  buffer_from_base64,   40
+
+|,       80
+
+||,      26   C
+
++,       20   clear_table,               161
+              close,                    150
++,       144  coalesce,                  60
+              COND,                       76
++,       78   correlator-cli,          200
+              count,                131, 168
+<,       24   CSV, 
+              csv,                        81
+<=,      25                               46
+              D
+=,       19
+
+=,       78
+
+==,      23
+
+>,       24
+
+->,      142
+
+>=,      25   DATETIME,             82
+
+              datetime,             32
+
+              datetime_to_epoch,    33
+
+                                    460
+
